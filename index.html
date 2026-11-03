@@ -135,6 +135,14 @@ svg.figsvg{width:100%;height:100%;display:block}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
 .fig img.gif,.bigfig img.gif{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit;background:#fff}
 .wk .thumbs{display:flex;gap:6px}
+.mytr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;border-color:#23463B;background:linear-gradient(120deg,rgba(61,220,151,.1),var(--surface))}
+.mytr .ti{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.backcoach{align-self:flex-start}
+.pw{position:relative;display:block}.pw input{width:100%;padding-right:44px}
+.pwtog{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:8px}
+.creds b{font-family:var(--display);font-size:1.3rem;letter-spacing:.02em}
+.credtxt{white-space:pre-wrap;font:inherit;font-size:.82rem;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin:0;user-select:all}
+#lgForm{gap:12px;margin-top:6px}
 .atl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;color:var(--ink);width:100%}
 .av{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.25rem;flex:0 0 auto}
 .av.lg{width:56px;height:56px;border-radius:16px;font-size:1.8rem}
@@ -679,18 +687,19 @@ function barChart(bars,{unit='',h=160,color='var(--accent)'}={}){
 /* ---------- onboarding ---------- */
 const OBJ=[['Perder gordura','Emagrecer preservando músculo','fire'],['Ganhar força','Subir as cargas com segurança','dumb'],['Condicionamento','Mais fôlego no dia a dia','heart'],['Saúde geral','Mexer o corpo com constância','leaf']];
 function vOnboarding(){
+  const bk=ROLE.treinador&&DB.online?`<button class="btn ghost sm backcoach" id="toCoach">${ic('back',16)} Meus atletas</button>`:'';
   const dots=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=ob.step?'on':''}"></i>`).join('')}</div>`;
-  if(ob.step===0)return `<div class="ob"><div class="splash">
+  if(ob.step===0)return `<div class="ob">${bk}<div class="splash">
      <div class="logo">${ic('dumb',36)}</div>
      <h1>Meu<span class="acc">Treino</span></h1>
      <p class="muted" style="font-size:1.05rem;max-width:30ch">Treine com plano. Recupere com dados. Evolua toda semana.</p></div>
      <button class="btn wide" id="obNext">Começar</button></div>`;
-  if(ob.step===1)return `<div class="ob">${dots}
+  if(ob.step===1)return `<div class="ob">${bk}${dots}
      <div class="stack" style="gap:6px"><div class="eyebrow">Passo 1 de 2</div><h2>Qual é o seu objetivo principal?</h2></div>
      <div class="stack" style="gap:10px">${OBJ.map(o=>`<button class="opt" data-obj="${o[0]}" aria-pressed="${ob.objetivo===o[0]}"><span class="oi">${ic(o[2])}</span><span>${o[0]}<small>${o[1]}</small></span><span class="ck"></span></button>`).join('')}</div>
      <div class="grow"></div>
      <div class="row" style="flex-wrap:nowrap"><button class="btn ghost" id="obBack">${ic('back',18)}</button><button class="btn wide" id="obNext" ${ob.objetivo?'':'disabled style="opacity:.4"'}>Próximo</button></div></div>`;
-  return `<div class="ob">${dots}
+  return `<div class="ob">${bk}${dots}
      <div class="stack" style="gap:6px"><div class="eyebrow">Passo 2 de 2</div><h2>Seu ponto de partida</h2><p class="muted">Esses números viram a linha de base dos seus gráficos.</p></div>
      <div class="stack" style="gap:8px"><span class="eyebrow">Experiência com academia</span>
       <div class="chips">${['Iniciante','Intermediário','Avançado'].map(n=>`<button class="chip" data-niv="${n}" aria-pressed="${ob.nivel===n}">${n}</button>`).join('')}</div></div>
@@ -715,6 +724,7 @@ function vHoje(){
   const ps=isGym&&!PLAN[d.k]?wd_.ex:null;
   const T=tips();
   return `<div class="stack">
+   ${ROLE.treinador&&DB.online?`<button class="btn ghost sm backcoach" id="toCoach">${ic('back',16)} Meus atletas</button>`:''}
    <div class="top"><div class="hello"><div class="eyebrow">Semana ${w} do plano</div><h2>${sauda}${nome?', '+esc(nome):''}</h2></div>
     <button class="iconbtn" id="openCfg" aria-label="Ajustes">${ic('gear')}</button></div>
    ${installCard()}
@@ -780,7 +790,7 @@ function vTreinosAtleta(){
 function vTreinos(){
   if(!CAN_PLAN())return vTreinosAtleta();
   const w=weekNo(),p=presc(w),cm=cardioMin(w);
-  return `<div class="stack"><div><div class="eyebrow">Plano, seus treinos e modelos</div><h2>Treinos</h2></div>
+  return `<div class="stack">${ROLE.treinador&&DB.online?`<button class="btn ghost sm backcoach" id="toCoach">${ic('back',16)} Meus atletas</button>`:''}<div><div class="eyebrow">Plano, seus treinos e modelos</div><h2>Treinos</h2></div>
    <div class="seg" role="group" aria-label="Tipo de treino">${[['semana','Semana'],['meus','Meus treinos'],['modelos','Modelos']].map(x=>`<button data-tv="${x[0]}" aria-pressed="${tView===x[0]}">${x[1]}</button>`).join('')}</div>
    ${tView==='meus'?`<button class="btn wide" id="openGen">${ic('bolt',18)} Gerar programa automático</button>${TREINOS.length?TREINOS.map(w=>wCard(w,'meu')).join(''):`<div class="panel empty"><h3>Nenhum treino montado</h3><p>Monte do zero escolhendo exercícios por grupo muscular, ou copie um modelo pronto e ajuste.</p></div>`}
      <button class="btn ghost wide" id="newW">+ Montar treino à mão</button>`
@@ -905,8 +915,8 @@ const exBtn=(x,inner,cls='fig')=>`<button class="${cls}" ${x.plan?`data-ex="${x.
 function workoutDef(k){if(PLAN[k])return{nm:PLAN[k].nm,ex:PLAN[k].ex.map(id=>({id}))};return [...TREINOS,...MODELOS].find(t=>t.id===k)||null}
 function wGroups(w){return [...new Set(w.ex.map(e=>exInfo(e.id).gp).filter(Boolean))].slice(0,4)}
 function wCard(w,kind,extra=''){
-  const xs=w.ex.map(e=>exInfo(e.id)),mineLib=kind==='lib'&&(w.autorEmail===ROLE.email||ROLE.admin);
-  const sub=kind==='lib'?`por ${esc(w.autorEmail===ROLE.email?'você':firstName(w.autorNome)||'treinador')} · ${w.ex.length} exercícios`:`${w.ex.length} exercícios${w.obs?' · '+esc(w.obs):''}`;
+  const xs=w.ex.map(e=>exInfo(e.id)),mineLib=kind==='lib'&&(w.autorUser===ROLE.user||ROLE.admin);
+  const sub=kind==='lib'?`por ${esc(w.autorUser===ROLE.user?'você':firstName(w.autorNome)||'treinador')} · ${w.ex.length} exercícios`:`${w.ex.length} exercícios${w.obs?' · '+esc(w.obs):''}`;
   let btns;
   if(kind==='lib')btns=`<button class="btn wide" data-assign="lib:${w.id}">Atribuir</button><button class="btn ghost wide" data-libcopy="lib:${w.id}">Copiar</button>${mineLib?`<button class="btn ghost wide" data-libedit="${w.id}">Editar</button>`:''}`;
   else if(kind==='cmod')btns=`<button class="btn wide" data-assign="mod:${w.id}">Atribuir</button><button class="btn ghost wide" data-libcopy="mod:${w.id}">Copiar para a biblioteca</button>`;
@@ -1136,8 +1146,9 @@ function openEx(id){
 function openCfg(){
   if(MODE==='coach'){$('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="in">
    <div class="row between"><h2>Ajustes</h2><button class="btn ghost sm" id="shx">Fechar</button></div>
-   <p class="muted" style="font-size:.85rem">Conectado como ${esc(ROLE.email)} · ${ROLE.admin?'Administrador':'Treinador'}</p>
-   ${ROLE.atleta?`<button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`:''}
+   <p class="muted" style="font-size:.85rem">Conectado como ${ROLE.admin?'administrador (Google)':esc(ROLE.user)} · ${ROLE.admin?'Administrador':'Treinador'}</p>
+   ${ROLE.atleta?`<button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`:`<button class="btn ghost wide" id="selfAtl">${ic('dumb',18)} Criar meu treino</button>`}
+   ${ROLE.google?'':'<button class="btn ghost wide" id="chPass">Trocar minha senha</button>'}
    ${isStandalone()?'':'<button class="btn wide" id="cfgInstall">Instalar o app no celular</button>'}
    <button class="btn ghost wide" id="logout">Sair da conta</button></div></div>`;
    $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});return}
@@ -1145,7 +1156,8 @@ function openCfg(){
    <div class="row between"><h2>Ajustes</h2><button class="btn ghost sm" id="shx">Fechar</button></div>
    <label class="fld" for="startIn">Início do plano<input type="date" id="startIn" value="${start}"></label>
    <div class="stack" style="gap:8px"><span class="eyebrow">Objetivo</span><div class="chips" style="flex-wrap:wrap">${OBJ.map(o=>`<button class="chip" data-cobj="${o[0]}" aria-pressed="${PERFIL&&PERFIL.objetivo===o[0]}">${o[0]}</button>`).join('')}</div></div>
-   <p class="muted" style="font-size:.85rem">${USER?`Conectado como ${esc(USER.email)}. Seus dados ficam salvos na sua conta.`:'Modo local: os dados ficam só neste navegador.'}</p>
+   <p class="muted" style="font-size:.85rem">${USER?`Conectado como ${ROLE.admin?'administrador':esc(ROLE.user)}. Seus dados ficam salvos na sua conta.`:'Modo local: os dados ficam só neste navegador.'}</p>
+   ${USER&&!ROLE.google?'<button class="btn ghost wide" id="chPass">Trocar minha senha</button>':''}
    ${ROLE.treinador?`<button class="btn ghost wide" id="toCoach">${ic('body',18)} Abrir painel do treinador</button>`:''}
    ${isStandalone()?'':'<button class="btn wide" id="cfgInstall">Instalar o app no celular</button>'}
    ${DB.online?'<button class="btn ghost wide" id="logout">Sair da conta</button>':''}</div></div>`;
@@ -1192,13 +1204,13 @@ function openInstallHelp(){
    Treinos da biblioteca ficam em treinos/{id}, visíveis para todos os treinadores; só o autor edita.
    O atleta recebe cópias (snapshots) dos treinos em atletas/{email}.treinos e a semana em .agenda.
    ===================================================================== */
-let MODE='atleta',ROLE={admin:false,treinador:false,atleta:false,email:'',nome:''},ATL=null;
+let trLegacy=null,MODE='atleta',ROLE={admin:false,treinador:false,atleta:false,email:'',nome:''},ATL=null;
 const COACH={atletas:[],treinos:[],treinadores:[],loaded:false};
 let A_CUR=null,aTab='semana',libTab='todos',libQ='',libShowT=10,atlQ='',aHistShow=8,aProgEx=null,atlEdit=null,treEdit=null;
 const fsdb=()=>firebase.firestore();
 const IDADE=n=>{if(!n)return null;const d=new Date(n+'T12:00'),h=new Date();let a=h.getFullYear()-d.getFullYear();if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate()))a--;return a>0&&a<120?a:null};
 const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
-const SELF_COACH=()=>MODE==='atleta'&&ROLE.treinador&&ATL&&(ROLE.admin||ATL.treinadorEmail===ROLE.email);
+const SELF_COACH=()=>MODE==='atleta'&&ROLE.treinador&&ATL&&(ROLE.admin||ATL.treinadorUser===ROLE.user);
 const CAN_PLAN=()=>!DB.online||SELF_COACH();
 const agoDias=ts=>{if(!ts)return null;const d=Math.floor((Date.now()-ts)/DAY);return d<=0?'hoje':d===1?'ontem':`há ${d} dias`};
 function lastSetsIn(hist,id){for(const h of hist||[]){if(h.det){const f=h.det.find(x=>x.id===id);if(f&&f.sets.some(s=>s.kg))return f.sets}}return null}
@@ -1217,8 +1229,8 @@ function libDef(ref){ // 'lib:<id>' | 'mod:<id>' | 'plan:A'
 /* ---------- dados do treinador ---------- */
 const CDB={
   async loadAll(){
-    const me=ROLE.email,qs=[fsdb().collection('treinos').get(),
-      ROLE.admin?fsdb().collection('atletas').get():fsdb().collection('atletas').where('treinadorEmail','==',me).get()];
+    const me=ROLE.user,qs=[fsdb().collection('treinos').get(),
+      ROLE.admin?fsdb().collection('atletas').get():fsdb().collection('atletas').where('treinadorUser','==',me).get()];
     if(ROLE.admin)qs.push(fsdb().collection('treinadores').get());
     const [t,a,tr]=await Promise.all(qs);
     COACH.treinos=t.docs.map(d=>({...d.data(),id:d.id})).sort((x,y)=>(y.atualizado||0)-(x.atualizado||0));
@@ -1236,7 +1248,7 @@ const CDB={
   },
   saveAtleta(email,data){const i=COACH.atletas.findIndex(x=>x.email===email);if(i>=0)Object.assign(COACH.atletas[i],data);if(A_CUR&&A_CUR.email===email)Object.assign(A_CUR,data);
     return fsdb().collection('atletas').doc(email).set(data,{merge:true}).catch(e=>{toast('Não foi possível salvar. Verifique a internet.');throw e})},
-  saveTreino(w){const now=Date.now(),doc={...cleanW(w),autorEmail:w.autorEmail||ROLE.email,autorNome:w.autorNome||ROLE.nome,criado:w.criado||now,atualizado:now};
+  saveTreino(w){const now=Date.now(),doc={...cleanW(w),autorUser:w.autorUser||ROLE.user,autorNome:w.autorNome||ROLE.nome,criado:w.criado||now,atualizado:now};
     const i=COACH.treinos.findIndex(x=>x.id===w.id);const full={...doc,id:w.id};if(i>=0)COACH.treinos[i]=full;else COACH.treinos.unshift(full);
     return fsdb().collection('treinos').doc(w.id).set(doc).then(()=>full).catch(e=>{toast('Não foi possível salvar o treino.');throw e})},
   delTreino(id){COACH.treinos=COACH.treinos.filter(t=>t.id!==id);return fsdb().collection('treinos').doc(id).delete()},
@@ -1254,18 +1266,20 @@ function coachHeader(eyebrow,title){
   return `<div class="top"><div class="hello"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2></div><button class="iconbtn" id="openCfg" aria-label="Ajustes">${ic('gear')}</button></div>`;
 }
 function vAtletas(){
-  const q=norm(atlQ.trim()),list=COACH.atletas.filter(a=>!q||norm(a.nome+' '+a.email).includes(q));
-  const tr=e=>{const t=COACH.treinadores.find(x=>x.email===e);return e===ROLE.email?'você':t?firstName(t.nome):e};
+  const mine=COACH.atletas.find(a=>a.email===ROLE.user),q=norm(atlQ.trim()),list=COACH.atletas.filter(a=>a.email!==ROLE.user&&(!q||norm(a.nome+' '+a.email).includes(q)));
+  const tr=e=>{const t=COACH.treinadores.find(x=>x.email===e);return e===ROLE.user?'você':t?firstName(t.nome):e};
   return `<div class="stack">${coachHeader(ROLE.admin?'Administrador · Painel do treinador':'Painel do treinador','Atletas')}
-   ${ROLE.atleta?`<button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`:''}
-   <div class="stats"><div><b>${COACH.atletas.length}</b><span>atletas</span></div><div><b>${COACH.atletas.filter(a=>a.ultimo&&Date.now()-a.ultimo.ts<7*DAY).length}</b><span>treinaram na semana</span></div><div><b>${COACH.treinos.length}</b><span>treinos na biblioteca</span></div></div>
+   <section class="panel mytr"><span class="ti">${ic('dumb')}</span><div style="min-width:0"><b>Meu treino</b><p class="muted" style="font-size:.82rem">${ROLE.atleta?(mine&&mine.ultimo?`Último: ${esc(mine.ultimo.nm)} · ${agoDias(mine.ultimo.ts)}`:'Sua semana, seus treinos e suas cargas.'):'Crie seu perfil para treinar pelo app também.'}</p></div>
+    ${ROLE.atleta?`<button class="btn sm" id="toAtleta">Abrir</button>`:`<button class="btn sm" id="selfAtl">Criar</button>`}
+    ${ROLE.atleta&&mine?`<button class="link" data-atl="${esc(ROLE.user)}" style="grid-column:2/-1;justify-self:start;padding:0">Montar minha semana e meus treinos</button>`:''}</section>
+   <div class="stats"><div><b>${COACH.atletas.length-(mine?1:0)}</b><span>atletas</span></div><div><b>${COACH.atletas.filter(a=>a.ultimo&&Date.now()-a.ultimo.ts<7*DAY).length}</b><span>treinaram na semana</span></div><div><b>${COACH.treinos.length}</b><span>treinos na biblioteca</span></div></div>
    ${COACH.atletas.length>4?`<input class="search" id="atlQ" type="search" placeholder="Buscar atleta" value="${esc(atlQ)}">`:''}
    ${list.length?list.map(a=>{const P=a.perfil||{},dias=(a.agenda||[]).filter(k=>k&&!['descanso','cardio','leve'].includes(k)).length;
      return `<button class="panel atl" data-atl="${esc(a.email)}"><span class="av">${esc(firstName(a.nome).slice(0,1).toUpperCase()||'?')}</span>
-      <span style="min-width:0;display:grid;gap:3px"><b>${esc(a.nome||a.email)}</b><span class="muted" style="font-size:.78rem">${esc(P.objetivo||'Sem objetivo')} · ${esc(P.nivel||'Iniciante')}${ROLE.admin?' · treinador: '+esc(tr(a.treinadorEmail)):''}</span>
+      <span style="min-width:0;display:grid;gap:3px"><b>${esc(a.nome||a.email)}</b><span class="muted" style="font-size:.78rem">${esc(P.objetivo||'Sem objetivo')} · ${esc(P.nivel||'Iniciante')}${ROLE.admin?' · treinador: '+esc(tr(a.treinadorUser)):''}</span>
       <span style="font-size:.8rem">${a.ultimo?`Último: ${esc(a.ultimo.nm)} · <span class="${Date.now()-a.ultimo.ts>5*DAY?'warnc':'acc'}">${agoDias(a.ultimo.ts)}</span>`:'<span class="muted">Ainda sem treino registrado</span>'}</span></span>
       <span class="pill ${dias?'ok':'none'}">${dias?dias+'x/semana':'sem semana'}</span></button>`}).join('')
-    :`<div class="panel empty"><h3>${COACH.atletas.length?'Nenhum atleta encontrado':'Nenhum atleta cadastrado'}</h3><p>Cadastre o atleta com o e-mail Google dele. Ele entra no MeuTreino com esse e-mail e já vê os treinos que você montar.</p></div>`}
+    :`<div class="panel empty"><h3>${COACH.atletas.length?'Nenhum atleta encontrado':'Nenhum atleta cadastrado'}</h3><p>Cadastre o atleta e o app cria o usuário e a senha provisória dele. Ele entra no MeuTreino e já vê os treinos que você montar.</p></div>`}
    <button class="btn wide" id="newAtl">+ Cadastrar atleta</button></div>`;
 }
 function vAtlForm(){
@@ -1276,8 +1290,11 @@ function vAtlForm(){
    <div><div class="eyebrow">${isNew?'Novo atleta':'Editar ficha'}</div><h1>${isNew?'Cadastrar atleta':esc(a.nome)}</h1></div>
    <section class="panel stack">
     <label class="fld" for="afNome">Nome completo<input id="afNome" maxlength="60" value="${esc(a.nome||'')}" placeholder="ex.: Maria Souza"></label>
-    <label class="fld" for="afEmail">E-mail Google do atleta<input id="afEmail" type="email" inputmode="email" autocomplete="off" maxlength="80" value="${esc(a.email0||a.email||'')}" ${isNew?'':'disabled'} placeholder="nome@gmail.com"></label>
-    ${isNew?'<p class="muted" style="font-size:.8rem">É com esse e-mail que o atleta entra no app. Não dá para trocar depois.</p>':''}
+    ${isNew?`<div class="fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+     <label class="fld" for="afUser">Usuário de acesso<input id="afUser" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" value="${esc(a.user||'')}" placeholder="ex.: maria.souza"></label>
+     <label class="fld" for="afPass">Senha provisória<span class="pw"><input id="afPass" autocomplete="off" maxlength="30" value="${esc(a.pass||genPass())}"><button type="button" class="pwtog" id="afPassNew" aria-label="Gerar outra senha">${ic('bolt',16)}</button></span></label></div>
+     <p class="muted" style="font-size:.8rem">O atleta entra com esse usuário e essa senha, e cria a própria senha no primeiro acesso. O usuário não muda depois.</p>`
+    :`<div class="frow" style="border:0;padding:0"><span class="muted">Usuário de acesso</span><b>${esc(a.email0)}</b></div>`}
     <div class="fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
      <label class="fld" for="afNasc">Nascimento<input id="afNasc" type="date" value="${esc(a.nascimento||'')}"></label>
      <label class="fld" for="afAlt">Altura (cm)<input id="afAlt" inputmode="numeric" value="${esc(a.altura||'')}" placeholder="ex.: 178"></label>
@@ -1333,9 +1350,10 @@ function vAtleta(){
      ${h.length>aHistShow?`<button class="btn ghost wide" id="aMoreHist">Ver mais (${h.length-aHistShow})</button>`:''}`;
   }else{
     const row=(l,v)=>`<div class="frow"><span class="muted">${l}</span><b>${v}</b></div>`;
-    body=`<section class="panel stack" style="gap:2px">${row('E-mail',esc(a.email))}${row('Idade',idade?idade+' anos':'--')}${row('Altura',a.altura?esc(a.altura)+' cm':'--')}${row('Peso inicial',P.pesoInicial?br(P.pesoInicial)+' kg':'--')}${row('Objetivo',esc(P.objetivo||'--'))}${row('Nível',esc(P.nivel||'--'))}${row('Início do plano',a.inicio?new Date(a.inicio+'T12:00').toLocaleDateString('pt-BR'):'--')}</section>
+    body=`<section class="panel stack" style="gap:2px">${row('Usuário de acesso',a.email==='admin'?'administrador (Google)':esc(a.email))}${row('Idade',idade?idade+' anos':'--')}${row('Altura',a.altura?esc(a.altura)+' cm':'--')}${row('Peso inicial',P.pesoInicial?br(P.pesoInicial)+' kg':'--')}${row('Objetivo',esc(P.objetivo||'--'))}${row('Nível',esc(P.nivel||'--'))}${row('Início do plano',a.inicio?new Date(a.inicio+'T12:00').toLocaleDateString('pt-BR'):'--')}</section>
      ${a.obs?`<section class="panel"><div class="eyebrow">Restrições e observações</div><p style="margin-top:6px;white-space:pre-wrap">${esc(a.obs)}</p></section>`:''}
-     <button class="btn wide" id="atlEditBtn">Editar ficha</button>`;
+     <button class="btn wide" id="atlEditBtn">Editar ficha</button>
+     ${a.email===ROLE.user||a.email==='admin'?'':a.semAcesso?`<button class="btn ghost wide" data-reset="${esc(a.email)}" data-papel="atleta">Criar acesso (usuário ${esc(a.email)})</button>`:`<button class="btn ghost wide" data-reset="${esc(a.email)}" data-papel="atleta">Gerar nova senha</button>`}`;
   }
   return `<div class="stack">
    <div class="row between"><button class="btn ghost sm" id="aBack">${ic('back',16)} Atletas</button><span class="muted" style="font-size:.8rem">Semana ${wk} do plano</span></div>
@@ -1345,7 +1363,7 @@ function vAtleta(){
    <div class="seg" role="group" aria-label="Seções do atleta">${segs.map(s=>`<button data-at="${s[0]}" aria-pressed="${aTab===s[0]}">${s[1]}</button>`).join('')}</div>${body}</div>`;
 }
 function vBiblioteca(){
-  const q=norm(libQ.trim()),mine=t=>t.autorEmail===ROLE.email;
+  const q=norm(libQ.trim()),mine=t=>t.autorUser===ROLE.user;
   let list=libTab==='modelos'?MODELOS:COACH.treinos.filter(t=>libTab!=='meus'||mine(t));
   if(q)list=list.filter(t=>norm(t.nm+' '+(t.autorNome||'')+' '+t.ex.map(e=>exInfo(e.id).nm).join(' ')).includes(q));
   return `<div class="stack">${coachHeader('Compartilhada entre todos os treinadores','Biblioteca')}
@@ -1356,21 +1374,22 @@ function vBiblioteca(){
    ${list.length>libShowT?`<button class="btn ghost wide" id="moreLibT">Ver mais (${list.length-libShowT})</button>`:''}</div>`;
 }
 function vEquipe(){
+  const leg=t=>t.email.includes('@'),cnt=u=>COACH.atletas.filter(a=>a.treinadorUser===u&&a.email!==u).length,L=trLegacy&&COACH.treinadores.find(x=>x.email===trLegacy)||null;
   return `<div class="stack">${coachHeader('Administrador','Equipe')}
    <section class="panel stack"><h3>Treinadores</h3>
-    <div class="trow"><span style="min-width:0"><b>${esc(ROLE.nome||'Você')}</b><div class="muted" style="font-size:.78rem">${esc(ROLE.email)}</div></span><span class="pill ok">Administrador</span></div>
-    ${COACH.treinadores.map(t=>`<div class="trow"><span style="min-width:0"><b>${esc(t.nome||t.email)}</b><div class="muted" style="font-size:.78rem">${esc(t.email)} · ${COACH.atletas.filter(a=>a.treinadorEmail===t.email).length} atletas</div></span>
-      <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-trtog="${esc(t.email)}">${t.ativo?'Bloquear':'Liberar'}</button><button class="btn ghost sm" data-trdel="${esc(t.email)}">Remover</button></span>
-      ${t.ativo?'':'<span class="pill low" style="grid-column:1/-1;justify-self:start">bloqueado</span>'}</div>`).join('')}
+    <div class="trow"><span style="min-width:0"><b>${esc(ROLE.nome||'Você')}</b><div class="muted" style="font-size:.78rem">entra com Google · ${cnt('admin')} atletas</div></span><span class="pill ok">Administrador</span></div>
+    ${COACH.treinadores.map(t=>`<div class="trow"><span style="min-width:0"><b>${esc(t.nome||t.email)}</b><div class="muted" style="font-size:.78rem">${leg(t)?'cadastro antigo, ainda sem usuário':'usuário: '+esc(t.email)} · ${cnt(t.email)} atletas</div></span>
+      ${leg(t)?`<button class="btn sm" data-trleg="${esc(t.email)}">Criar acesso</button>`
+       :`<span class="row" style="gap:6px;grid-column:1/-1"><button class="btn ghost sm" data-reset="${esc(t.email)}" data-papel="treinador">Nova senha</button><button class="btn ghost sm" data-trtog="${esc(t.email)}">${t.ativo===false?'Liberar':'Bloquear'}</button><button class="btn ghost sm" data-trdel="${esc(t.email)}">Remover</button></span>`}
+      ${t.ativo===false?'<span class="pill low" style="grid-column:1/-1;justify-self:start">bloqueado</span>':''}</div>`).join('')}
    </section>
-   <section class="panel stack"><h3>Cadastrar treinador</h3>
-    <label class="fld" for="trNome">Nome<input id="trNome" maxlength="60" placeholder="ex.: Carlos Lima"></label>
-    <label class="fld" for="trEmail">E-mail Google<input id="trEmail" type="email" inputmode="email" maxlength="80" placeholder="nome@gmail.com"></label>
-    <p class="muted" style="font-size:.8rem">O treinador entra no MeuTreino com esse e-mail, cadastra os próprios atletas e usa a biblioteca compartilhada.</p>
-    <button class="btn wide" id="trAdd">Cadastrar treinador</button></section>
-   <section class="panel stack"><h3>Meu treino pessoal</h3>
-    ${ROLE.atleta?`<p class="muted" style="font-size:.88rem">Você também está cadastrado como atleta.</p><button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`
-     :`<p class="muted" style="font-size:.88rem">Crie seu perfil de atleta para treinar pelo app. Os treinos, cargas, medidas e a semana que você já registrou são trazidos junto.</p><button class="btn wide" id="selfAtl">Criar meu perfil de atleta</button>`}</section></div>`;
+   <section class="panel stack" id="trFormBox"><h3>${L?'Criar acesso para '+esc(L.nome||''):'Cadastrar treinador'}</h3>
+    <label class="fld" for="trNome">Nome<input id="trNome" maxlength="60" placeholder="ex.: Carlos Lima" value="${esc(L?L.nome||'':'')}"></label>
+    <div class="fields" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+     <label class="fld" for="trUser">Usuário<input id="trUser" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ex.: carlos.lima" value="${esc(L?sugUser(L.nome):'')}"></label>
+     <label class="fld" for="trPass">Senha provisória<span class="pw"><input id="trPass" autocomplete="off" maxlength="30" value="${genPass()}"><button type="button" class="pwtog" id="trPassNew" aria-label="Gerar outra senha">${ic('bolt',16)}</button></span></label></div>
+    <p class="muted" style="font-size:.8rem">O treinador entra com esse usuário e essa senha, cria a própria senha no primeiro acesso, cadastra os atletas dele e usa a biblioteca compartilhada.</p>
+    <button class="btn wide" id="trAdd">${L?'Criar acesso':'Cadastrar treinador'}</button>${L?'<button class="btn ghost wide" id="trLegCancel">Cancelar</button>':''}</section></div>`;
 }
 /* folha: atribuir um treino a um atleta */
 function openAssign(ref){
@@ -1390,35 +1409,35 @@ function openAssignPick(){
   $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});
 }
 async function enterCoach(){
-  APP_READY=true;MODE='coach';try{localStorage.setItem('mt_mode','coach')}catch(e){}
+  APP_READY=true;MODE='coach';try{localStorage.setItem('mt_mode_'+ROLE.user,'coach')}catch(e){}
   stopRest();session=null;tab='atletas';
   $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Carregando o painel...</div>';buildNav();
   try{await CDB.loadAll()}catch(e){toast('Não foi possível carregar o painel. Verifique a internet.')}
   render();
 }
 async function enterAtleta(){
-  APP_READY=true;MODE='atleta';try{localStorage.setItem('mt_mode','atleta')}catch(e){}
-  tab='hoje';DB.ref=fsdb().collection('atletas').doc(ROLE.email);buildNav();
+  APP_READY=true;MODE='atleta';try{localStorage.setItem('mt_mode_'+ROLE.user,'atleta')}catch(e){}
+  tab='hoje';DB.ref=fsdb().collection('atletas').doc(ROLE.user);buildNav();
   $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Carregando seus treinos...</div>';
   try{await DB.load()}catch(e){toast('Sem conexão. Mostrando dados deste aparelho.')}
   render();
 }
 /* cria o perfil de atleta do próprio treinador, trazendo os dados da conta antiga (usuarios/{uid}) */
 async function createSelfAtleta(){
-  const me=ROLE.email,ref=fsdb().collection('atletas').doc(me);
+  const me=ROLE.user,ref=fsdb().collection('atletas').doc(me);
   toast('Criando seu perfil...');
   let old={},hist=[],med=[];
-  try{const u=fsdb().collection('usuarios').doc(USER.uid),d=await u.get();if(d.exists)old=d.data();
+  if(ROLE.admin)try{const u=fsdb().collection('usuarios').doc(USER.uid),d=await u.get();if(d.exists)old=d.data();
     const [h,m]=await Promise.all([u.collection('historico').get(),u.collection('medidas').get()]);hist=h.docs.map(x=>x.data());med=m.docs.map(x=>x.data())}catch(e){}
   const tre=Array.isArray(old.treinos)?old.treinos:[];
-  const data={nome:ROLE.nome||USER.displayName||me,treinadorEmail:me,criado:Date.now(),perfil:old.perfil||null,inicio:old.inicio||ymd(new Date()),
+  const data={nome:ROLE.nome||USER.displayName||me,treinadorUser:me,criado:Date.now(),perfil:old.perfil||null,inicio:old.inicio||ymd(new Date()),
     agenda:Array.isArray(old.agenda)&&old.agenda.length===7?old.agenda:AGENDA_PADRAO,treinos:tre,rascunho:old.rascunho||null};
   if(hist.length){const u=[...hist].sort((a,b)=>tsOf(b)-tsOf(a))[0];data.ultimo={ts:tsOf(u),nm:u.nm}}
   await ref.set(data);
   for(let i=0;i<hist.length;i+=400){const b=fsdb().batch();hist.slice(i,i+400).forEach(x=>b.set(ref.collection('historico').doc(),x));await b.commit()}
   for(let i=0;i<med.length;i+=400){const b=fsdb().batch();med.slice(i,i+400).forEach(x=>b.set(ref.collection('medidas').doc(),x));await b.commit()}
-  ROLE.atleta=true;COACH.atletas.push({...data,email:me});
-  toast(hist.length?`Perfil criado com ${hist.length} treinos importados`:'Perfil de atleta criado');
+  ROLE.atleta=true;
+  toast(hist.length?`Perfil criado com ${hist.length} treinos importados`:'Seu perfil de treino foi criado');
 }
 function buildNav(){
   const nav=document.querySelector('nav.tabs');
@@ -1427,14 +1446,12 @@ function buildNav(){
   nav.style.gridTemplateColumns=`repeat(${items.length},1fr)`;
   nav.innerHTML=items.map(([k,i,l])=>`<button data-tab="${k}">${ic(i)} ${l}</button>`).join('');
 }
-function blockedScreen(email){
+function blockedScreen(msg){
   APP_READY=false;
   document.querySelector('nav.tabs').hidden=true;
   $('#app').innerHTML=`<div class="ob"><div class="splash"><div class="logo">${ic('dumb',36)}</div><h1>Meu<span class="acc">Treino</span></h1>
-   <div class="panel stack"><h3>Acesso ainda não liberado</h3><p class="muted">Seu e-mail não está cadastrado. Peça ao seu treinador para cadastrar este endereço no MeuTreino:</p>
-    <div class="copyrow"><b id="myMail">${esc(email)}</b><button class="btn ghost sm" id="copyMail">Copiar</button></div>
-    <p class="muted" style="font-size:.82rem">Depois do cadastro, é só entrar de novo.</p></div></div>
-   <button class="btn ghost wide" id="logout">Sair e entrar com outra conta</button></div>`;
+   <div class="panel stack"><h3>Não foi possível entrar</h3><p class="muted">${esc(msg||'Acesso não liberado.')}</p></div></div>
+   <button class="btn ghost wide" id="logout">Sair e entrar com outro usuário</button></div>`;
 }
 
 /* ---------- render ---------- */
@@ -1483,10 +1500,10 @@ document.addEventListener('click',e=>{
     DB.perfil(PERFIL);DB.start(ini);DB.addMed({date:ymd(new Date()),peso,cintura:cint});
     tab='hoje';render();toast('Tudo pronto. Bom treino!');return}
   /* painel do treinador */
+  if(t.id==='chPass'){openChangePass();return}
   if(t.id==='toAtleta'){$('#layer').innerHTML='';enterAtleta();return}
   if(t.id==='toCoach'){$('#layer').innerHTML='';enterCoach();return}
-  if(t.id==='copyMail'){const v=$('#myMail').textContent;try{navigator.clipboard.writeText(v).then(()=>toast('E-mail copiado'),()=>toast(v))}catch(err){toast(v)}return}
-  if(t.id==='newAtl'){atlEdit={};go('atlForm');return}
+  if(t.id==='newAtl'){atlEdit={pass:genPass()};go('atlForm');return}
   if(t.dataset.atl){const em=t.dataset.atl;A_CUR=COACH.atletas.find(a=>a.email===em)?{...COACH.atletas.find(a=>a.email===em),hist:[],med:[]}:null;aTab='semana';aHistShow=8;go('atleta');
     CDB.atleta(em).then(()=>{if(tab==='atleta')render()}).catch(()=>toast('Não foi possível abrir o atleta'));return}
   if(t.id==='aBack'){go('atletas');return}
@@ -1495,24 +1512,31 @@ document.addEventListener('click',e=>{
   if(t.dataset.apex){aProgEx=t.dataset.apex;render();return}
   if(t.id==='atlEditBtn'){atlEdit={...A_CUR,email0:A_CUR.email};go('atlForm');return}
   if(t.id==='afBack'){const back=atlEdit&&atlEdit.email0?'atleta':'atletas';atlEdit=null;go(back);return}
-  if(t.id==='afSave'){const nome=$('#afNome').value.trim(),isNew=!atlEdit.email0,email=(isNew?$('#afEmail').value:atlEdit.email0).trim().toLowerCase();
+  if(t.id==='afPassNew'){$('#afPass').value=genPass();return}
+  if(t.id==='afSave'){const nome=$('#afNome').value.trim(),isNew=!atlEdit.email0,email=isNew?normUser($('#afUser').value):atlEdit.email0,pass=isNew?$('#afPass').value.trim():'';
     if(!nome){toast('Informe o nome');$('#afNome').focus();return}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast('E-mail inválido');$('#afEmail').focus();return}
+    if(isNew&&!validUser(email)){toast('Usuário inválido: use de 3 a 30 letras, números, ponto ou traço');$('#afUser').focus();return}
+    if(isNew&&pass.length<6){toast('A senha provisória precisa ter pelo menos 6 caracteres');$('#afPass').focus();return}
     const peso=num($('#afPeso').value),ini=$('#afIni').value||ymd(new Date());
     const perfil={...(atlEdit.perfil||{}),objetivo:$('#afObj').value,nivel:$('#afNiv').value,pesoInicial:peso,inicio:ini};
     const data={nome,nascimento:$('#afNasc').value||null,altura:num($('#afAlt').value),obs:$('#afObs').value.trim()||null,perfil,inicio:ini};
     t.disabled=true;
     (async()=>{try{
-      if(isNew){let ex=null;try{ex=await fsdb().collection('atletas').doc(email).get()}catch(err){ex={exists:true,data:()=>({})}}
-        if(ex.exists){t.disabled=false;toast(ex.data().treinadorEmail===ROLE.email?'Você já cadastrou este atleta':'Este e-mail já está cadastrado por outro treinador');return}
-        const full={...data,treinadorEmail:ROLE.email,criado:Date.now(),agenda:DESC7,treinos:[]};
+      if(isNew){let taken=true;try{taken=await userTaken(email)}catch(err){}
+        if(taken){t.disabled=false;toast('Este usuário já existe. Escolha outro.');$('#afUser').focus();return}
+        const full={...data,treinadorUser:ROLE.user,criado:Date.now(),agenda:DESC7,treinos:[]};
         await fsdb().collection('atletas').doc(email).set(full);
         if(peso)await fsdb().collection('atletas').doc(email).collection('medidas').add({date:ymd(new Date()),peso,cintura:null,ts:Date.now()});
         COACH.atletas.push({...full,email});COACH.atletas.sort((x,y)=>String(x.nome).localeCompare(String(y.nome),'pt'));
-        atlEdit=null;A_CUR={...full,email,hist:[],med:[]};aTab='treinos';go('atleta');toast(nome.split(' ')[0]+' cadastrado. Agora atribua os treinos.');CDB.atleta(email).then(()=>tab==='atleta'&&render()).catch(()=>{})}
+        atlEdit=null;A_CUR={...full,email,hist:[],med:[]};aTab='treinos';go('atleta');
+        try{await createLogin(email,pass,'atleta',nome);showCreds(nome,email,pass)}catch(err){toast('Atleta salvo, mas o acesso não foi criado ('+AUTH_ERR(err)+'). Use "Gerar nova senha" na ficha.')}CDB.atleta(email).then(()=>tab==='atleta'&&render()).catch(()=>{})}
       else{await CDB.saveAtleta(email,data);atlEdit=null;aTab='ficha';go('atleta');toast('Ficha salva')}
     }catch(err){t.disabled=false;toast('Não foi possível salvar. Verifique a internet.')}})();return}
-  if(t.id==='afDel'){if(t.dataset.sure){CDB.delAtleta(atlEdit.email0).then(()=>{atlEdit=null;A_CUR=null;go('atletas');toast('Atleta excluído')}).catch(()=>toast('Não foi possível excluir'))}else{t.dataset.sure='1';t.textContent='Toque de novo para excluir o atleta e o histórico dele'}return}
+  if(t.dataset.reset){const user=t.dataset.reset,papel=t.dataset.papel,pass=genPass(),nm=papel==='atleta'?(A_CUR&&A_CUR.nome)||user:((COACH.treinadores.find(x=>x.email===user)||{}).nome||user);
+    if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar: a senha atual deixa de funcionar';return}t.disabled=true;
+    createLogin(user,pass,papel,nm).then(()=>{if(papel==='atleta'&&A_CUR&&A_CUR.semAcesso)CDB.saveAtleta(user,{semAcesso:false});showCreds(nm,user,pass,'Nova senha provisória');render()}).catch(err=>{t.disabled=false;toast(AUTH_ERR(err))});return}
+  if(t.id==='copyCred'){copyText($('#credTxt').textContent,'Mensagem copiada');return}
+  if(t.id==='afDel'){if(t.dataset.sure){const u0=atlEdit.email0;removeLogin(u0).catch(()=>{}).then(()=>CDB.delAtleta(u0)).then(()=>{atlEdit=null;A_CUR=null;go('atletas');toast('Atleta excluído')}).catch(()=>toast('Não foi possível excluir'))}else{t.dataset.sure='1';t.textContent='Toque de novo para excluir o atleta e o histórico dele'}return}
   if(t.id==='genAtl'){gen.atleta=A_CUR.email;gen.res=null;go('gerar');return}
   if(t.id==='genLib'){gen.atleta='';gen.res=null;go('gerar');return}
   if(t.id==='assignOpen'){openAssignPick();return}
@@ -1531,13 +1555,24 @@ document.addEventListener('click',e=>{
   if(t.id==='newLib'){edit={id:null,nm:'',ex:[],ctx:'lib'};go('montar');return}
   if(t.dataset.libedit){const w=COACH.treinos.find(x=>x.id===t.dataset.libedit);if(!w)return;edit=JSON.parse(JSON.stringify({id:w.id,nm:w.nm,ex:w.ex}));edit.ctx='lib';go('montar');return}
   if(t.dataset.libcopy){const w=libDef(t.dataset.libcopy);if(!w)return;edit=JSON.parse(JSON.stringify({id:null,nm:w.nm+' (cópia)',ex:w.ex}));edit.ctx='lib';go('montar');return}
-  if(t.id==='trAdd'){const nome=$('#trNome').value.trim(),email=$('#trEmail').value.trim().toLowerCase();
-    if(!nome||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast('Informe nome e e-mail válidos');return}
-    if(email===ROLE.email){toast('Você já é o administrador');return}
-    CDB.saveTreinador(email,{nome,ativo:true,criado:Date.now()}).then(()=>{render();toast(firstName(nome)+' cadastrado como treinador')}).catch(()=>toast('Não foi possível cadastrar'));return}
-  if(t.dataset.trtog){const tr=COACH.treinadores.find(x=>x.email===t.dataset.trtog);CDB.saveTreinador(tr.email,{ativo:!tr.ativo}).then(()=>{render();toast(tr.ativo?'Acesso liberado':'Acesso bloqueado')}).catch(()=>{});return}
-  if(t.dataset.trdel){if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar';return}CDB.delTreinador(t.dataset.trdel).then(()=>{render();toast('Treinador removido')}).catch(()=>{});return}
-  if(t.id==='selfAtl'){t.disabled=true;createSelfAtleta().then(render).catch(()=>{t.disabled=false;toast('Não foi possível criar o perfil')});return}
+  if(t.id==='trPassNew'){$('#trPass').value=genPass();return}
+  if(t.dataset.trleg){trLegacy=t.dataset.trleg;render();setTimeout(()=>{const b=$('#trFormBox');b&&b.scrollIntoView({behavior:'smooth'})},50);return}
+  if(t.id==='trLegCancel'){trLegacy=null;render();return}
+  if(t.id==='trAdd'){const nome=$('#trNome').value.trim(),user=normUser($('#trUser').value),pass=$('#trPass').value.trim();
+    if(!nome){toast('Informe o nome');return}
+    if(!validUser(user)){toast('Usuário inválido: use de 3 a 30 letras, números, ponto ou traço');return}
+    if(pass.length<6){toast('A senha provisória precisa ter pelo menos 6 caracteres');return}
+    t.disabled=true;
+    (async()=>{try{
+      if(await userTaken(user)){t.disabled=false;toast('Este usuário já existe. Escolha outro.');return}
+      const old=trLegacy;await CDB.saveTreinador(user,{nome,ativo:true,criado:Date.now()});
+      await createLogin(user,pass,'treinador',nome);
+      if(old){await migrarTreinador(old,user);COACH.treinadores=COACH.treinadores.filter(x=>x.email!==old);trLegacy=null;await CDB.loadAll()}
+      render();showCreds(nome,user,pass);
+    }catch(err){t.disabled=false;toast('Não foi possível cadastrar: '+AUTH_ERR(err))}})();return}
+  if(t.dataset.trtog){const tr=COACH.treinadores.find(x=>x.email===t.dataset.trtog);fsdb().collection('logins').doc(tr.email).set({ativo:tr.ativo===false},{merge:true}).catch(()=>{});CDB.saveTreinador(tr.email,{ativo:tr.ativo===false}).then(()=>{render();toast(tr.ativo?'Acesso liberado':'Acesso bloqueado')}).catch(()=>{});return}
+  if(t.dataset.trdel){if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar';return}removeLogin(t.dataset.trdel).catch(()=>{});CDB.delTreinador(t.dataset.trdel).then(()=>{render();toast('Treinador removido')}).catch(()=>{});return}
+  if(t.id==='selfAtl'){$('#layer').innerHTML='';t.disabled=true;createSelfAtleta().then(()=>CDB.loadAll()).then(render).catch(()=>{t.disabled=false;toast('Não foi possível criar o perfil')});return}
   /* navegação */
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.id==='openCfg'){openCfg();return}
@@ -1616,6 +1651,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='afNome'&&$('#afUser')&&!$('#afUser').dataset.touched){$('#afUser').value=sugUser(t.value);return}
+  if(t.id==='afUser'){t.dataset.touched='1';return}
+  if(t.id==='trNome'&&$('#trUser')&&!$('#trUser').dataset.touched){$('#trUser').value=sugUser(t.value);return}
+  if(t.id==='trUser'){t.dataset.touched='1';return}
   if(t.id==='libQ'){libQ=t.value;libShowT=10;const pos=t.selectionStart;render();const n=$('#libQ');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id==='atlQ'){atlQ=t.value;const pos=t.selectionStart;render();const n=$('#atlQ');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id==='q'){query=t.value;libShow=12;const pos=t.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos);return}
@@ -1668,37 +1707,170 @@ const DB={
   start(v){store.set('start',v);if(this.online)this.ref.set({inicio:v},{merge:true}).catch(()=>{})},
   logout(){$('#layer').innerHTML='';firebase.auth().signOut()}
 };
+/* ---------- contas com usuário e senha (sem Google) ----------
+   logins/{usuario}  -> e-mail técnico da conta no Firebase Auth (usuario@dominio, ou usuario.vN@dominio depois de trocar a senha pelo treinador)
+   contas/{uid}      -> { user, papel: 'treinador' | 'atleta', trocar }
+   O treinador ou o administrador cria a conta num app Firebase secundário, sem sair da própria sessão. */
+const LOGIN_DOMAIN='meutreino.joaorosapsi.com.br';
+const SITE_URL='https://meutreino.joaorosapsi.com.br';
+const normUser=u=>String(u||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'.').replace(/[^a-z0-9._-]/g,'').replace(/\.{2,}/g,'.').replace(/^[._-]+|[._-]+$/g,'');
+const validUser=u=>/^[a-z0-9][a-z0-9._-]{2,29}$/.test(u)&&!['admin','administrador'].includes(u);
+function sugUser(nome){const p=normUser(nome).split('.').filter(Boolean);return(p.length>1?p[0]+'.'+p[p.length-1]:p[0]||'').slice(0,30)}
+function genPass(){const c='abcdefghjkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint32Array(8));let s='';for(const x of r)s+=c[x%c.length];return s.slice(0,4)+'-'+s.slice(4)}
+let AUXAPP=null;
+async function auxAuth(){if(!AUXAPP)AUXAPP=firebase.initializeApp(FB_CONFIG,'contas');const a=AUXAPP.auth();try{await a.setPersistence(firebase.auth.Auth.Persistence.NONE)}catch(e){}return a}
+async function userTaken(user){if(!validUser(user))return true;const d=await fsdb().collection('logins').doc(user).get();return d.exists}
+async function createLogin(user,pass,papel,nome){
+  const ref=fsdb().collection('logins').doc(user),cur=await ref.get(),ver=cur.exists?(cur.data().ver||1)+1:1;
+  const email=`${user}${ver>1?'.v'+ver:''}@${LOGIN_DOMAIN}`;
+  const aux=await auxAuth();const cred=await aux.createUserWithEmailAndPassword(email,pass);const uid=cred.user.uid;
+  try{await aux.signOut()}catch(e){}
+  const b=fsdb().batch();
+  b.set(fsdb().collection('contas').doc(uid),{user,papel,trocar:true,criado:Date.now()});
+  b.set(ref,{email,uid,papel,ver,ativo:true,nome:nome||null,atualizado:Date.now()});
+  if(cur.exists&&cur.data().uid&&cur.data().uid!==uid)b.delete(fsdb().collection('contas').doc(cur.data().uid));
+  await b.commit();return{user,pass};
+}
+async function removeLogin(user){const ref=fsdb().collection('logins').doc(user),d=await ref.get();const b=fsdb().batch();
+  if(d.exists&&d.data().uid)b.delete(fsdb().collection('contas').doc(d.data().uid));b.delete(ref);await b.commit()}
+function credText(nome,user,pass){return `MeuTreino\nSite: ${SITE_URL}\nUsuário: ${user}\nSenha provisória: ${pass}\nNo primeiro acesso você vai criar a sua própria senha.`}
+function showCreds(nome,user,pass,titulo){
+  $('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Acesso criado"><div class="in">
+   <div class="row between" style="flex-wrap:nowrap"><div style="min-width:0"><div class="eyebrow">${esc(titulo||'Acesso criado')}</div><h2>${esc(nome)}</h2></div><button class="btn ghost sm" id="shx">Fechar</button></div>
+   <section class="panel stack creds"><div class="frow"><span class="muted">Site</span><b>${esc(SITE_URL.replace('https://',''))}</b></div><div class="frow"><span class="muted">Usuário</span><b>${esc(user)}</b></div><div class="frow"><span class="muted">Senha provisória</span><b class="acc">${esc(pass)}</b></div></section>
+   <p class="muted" style="font-size:.85rem">Envie esses dados para ${esc(firstName(nome))}. No primeiro acesso, o app pede para criar uma senha nova. Esta senha provisória não aparece de novo depois que você fechar.</p>
+   <pre class="credtxt" id="credTxt">${esc(credText(nome,user,pass))}</pre>
+   <button class="btn wide" id="copyCred">Copiar mensagem</button></div></div>`;
+  $('#sh').addEventListener('click',ev=>{if(ev.target.id==='shx')$('#layer').innerHTML=''});
+}
+function copyText(v,ok){try{navigator.clipboard.writeText(v).then(()=>toast(ok||'Copiado'),()=>selectCred())}catch(e){selectCred()}}
+function selectCred(){const el=$('#credTxt');if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Texto selecionado. Copie pelo menu do celular.')}
+const AUTH_ERR=e=>{const c=e&&e.code||'';if(/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c))return'Usuário ou senha incorretos.';
+  if(/too-many-requests/.test(c))return'Muitas tentativas. Aguarde alguns minutos e tente de novo.';if(/network/.test(c))return'Sem conexão com a internet.';
+  if(/weak-password/.test(c))return'A senha precisa ter pelo menos 6 caracteres.';if(/operation-not-allowed/.test(c))return'O login por senha ainda não foi ativado no Firebase.';return'Não foi possível entrar. Tente de novo.'};
+
+/* migração dos cadastros antigos (chaveados por e-mail Google) para usuários */
+async function migrarAntigos(){
+  const f=fsdb(),leg=x=>String(x||'').includes('@'),map=e=>e===DONO?'admin':e;
+  const [at,tr,tw]=await Promise.all([f.collection('atletas').get(),f.collection('treinadores').get(),f.collection('treinos').get()]);
+  let n=0;
+  for(const d of tw.docs){const x=d.data();if(!x.autorUser&&x.autorEmail){await d.ref.set({autorUser:map(x.autorEmail)},{merge:true});n++}}
+  const usados=new Set([...at.docs.map(d=>d.id),...tr.docs.map(d=>d.id)]);
+  for(const d of at.docs){const x=d.data();
+    if(!leg(d.id)){if(!x.treinadorUser&&x.treinadorEmail){await d.ref.set({treinadorUser:map(x.treinadorEmail)},{merge:true});n++}continue}
+    let id=d.id===DONO?'admin':sugUser(x.nome)||'atleta';if(id!=='admin'){let k=2,base=id;while(usados.has(id)||!(await f.collection('logins').doc(id).get().then(s=>!s.exists)))id=base+k++}
+    usados.add(id);const nova=f.collection('atletas').doc(id);
+    const data={...x,treinadorUser:map(x.treinadorUser||x.treinadorEmail||DONO)};delete data.treinadorEmail;if(id!=='admin')data.semAcesso=true;
+    await nova.set(data);
+    for(const c of ['historico','medidas']){const s=await d.ref.collection(c).get();for(const h of s.docs){await nova.collection(c).doc(h.id).set(h.data());await h.ref.delete()}}
+    await d.ref.delete();n++;
+  }
+  return n;
+}
+async function migrarTreinador(old,user){
+  const f=fsdb(),[tw,at]=await Promise.all([f.collection('treinos').where('autorUser','==',old).get(),f.collection('atletas').where('treinadorUser','==',old).get()]);
+  for(const d of tw.docs)await d.ref.set({autorUser:user},{merge:true});
+  for(const d of at.docs)await d.ref.set({treinadorUser:user},{merge:true});
+  await f.collection('treinadores').doc(old).delete();
+}
+
+/* telas de login */
 function loginScreen(msg){
-  APP_READY=false;
-  document.querySelector('nav.tabs').hidden=true;
+  APP_READY=false;document.querySelector('nav.tabs').hidden=true;
   $('#app').innerHTML=`<div class="ob"><div class="splash">
     <div class="logo">${ic('dumb',36)}</div>
     <h1>Meu<span class="acc">Treino</span></h1>
-    <p class="muted" style="font-size:1.05rem;max-width:32ch">Treinadores montam e acompanham. Atletas treinam, registram cargas e evoluem. Entre com a sua conta Google.</p>
-    ${msg?`<div class="warn">${msg}</div>`:''}</div>
-    <button class="btn wide" id="gLogin">Entrar com Google</button></div>`;
+    <p class="muted" style="font-size:1rem;max-width:32ch">Treinadores montam e acompanham. Atletas treinam, registram cargas e evoluem.</p>
+    <form class="panel stack" id="lgForm" autocomplete="on">
+     <label class="fld" for="lgUser">Usuário<input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex.: maria.souza" required></label>
+     <label class="fld" for="lgPass">Senha<span class="pw"><input id="lgPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtog" id="pwTog" aria-label="Mostrar senha">${ic('info',18)}</button></span></label>
+     ${msg?`<div class="warn" id="lgMsg">${esc(msg)}</div>`:'<div id="lgMsg"></div>'}
+     <button class="btn wide" id="lgGo" type="submit">Entrar</button>
+     <p class="muted" style="font-size:.8rem">Esqueceu a senha? Peça ao seu treinador para gerar uma senha nova.</p></form></div>
+    <button class="link" id="gLogin" style="align-self:center">Sou o administrador: entrar com Google</button></div>`;
+  $('#lgForm').addEventListener('submit',async ev=>{ev.preventDefault();
+    const user=normUser($('#lgUser').value),pass=$('#lgPass').value,btn=$('#lgGo'),out=$('#lgMsg');
+    if(!user||!pass){out.className='warn';out.textContent='Informe usuário e senha.';return}
+    btn.disabled=true;btn.textContent='Entrando...';
+    try{const d=await fsdb().collection('logins').doc(user).get();
+      if(!d.exists)throw{code:'auth/invalid-credential'};
+      if(d.data().ativo===false){out.className='warn';out.textContent='Este acesso está bloqueado. Fale com o administrador.';btn.disabled=false;btn.textContent='Entrar';return}
+      await firebase.auth().signInWithEmailAndPassword(d.data().email,pass);
+    }catch(e){out.className='warn';out.textContent=AUTH_ERR(e);btn.disabled=false;btn.textContent='Entrar'}});
+  $('#pwTog').onclick=()=>{const i=$('#lgPass');i.type=i.type==='password'?'text':'password'};
   $('#gLogin').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();
-    try{await firebase.auth().signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')firebase.auth().signInWithRedirect(p);else loginScreen('Não foi possível entrar. Tente de novo.')}};
+    try{await firebase.auth().signInWithPopup(p)}catch(e){if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')firebase.auth().signInWithRedirect(p);else loginScreen('Não foi possível entrar com Google.')}};
 }
+function newPassScreen(first){
+  APP_READY=false;document.querySelector('nav.tabs').hidden=true;
+  $('#app').innerHTML=`<div class="ob"><div class="splash"><div class="logo">${ic('dumb',36)}</div>
+   <div><div class="eyebrow">Olá, ${esc(firstName(ROLE.nome)||ROLE.user)}</div><h1 style="font-size:2.6rem">Crie sua senha</h1></div>
+   <p class="muted">${first?'Este é o seu primeiro acesso. Troque a senha provisória por uma só sua.':'Escolha a nova senha.'}</p>
+   <form class="panel stack" id="npForm"><input type="text" name="username" autocomplete="username" value="${esc(ROLE.user)}" hidden>
+    <label class="fld" for="np1">Nova senha<input id="np1" type="password" autocomplete="new-password" minlength="6" required placeholder="mínimo 6 caracteres"></label>
+    <label class="fld" for="np2">Repita a senha<input id="np2" type="password" autocomplete="new-password" minlength="6" required></label>
+    <div id="npMsg"></div><button class="btn wide" id="npGo" type="submit">Salvar senha e continuar</button></form></div>
+   <button class="btn ghost wide" id="logout">Sair</button></div>`;
+  $('#npForm').addEventListener('submit',async ev=>{ev.preventDefault();const a=$('#np1').value,b=$('#np2').value,out=$('#npMsg');
+    if(a.length<6){out.className='warn';out.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+    if(a!==b){out.className='warn';out.textContent='As duas senhas não são iguais.';return}
+    $('#npGo').disabled=true;
+    try{await USER.updatePassword(a);await fsdb().collection('contas').doc(USER.uid).set({trocar:false},{merge:true});if(CONTA)CONTA.trocar=false;const r=store.get('role',null);if(r){r.trocar=false;store.set('role',r)}toast('Senha criada');routeAfterLogin()}
+    catch(e){$('#npGo').disabled=false;out.className='warn';out.textContent=/requires-recent-login/.test(e.code||'')?'Por segurança, saia e entre de novo com a senha provisória.':AUTH_ERR(e)}});
+}
+function openChangePass(){
+  $('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Trocar senha"><div class="in">
+   <div class="row between"><h2>Trocar senha</h2><button class="btn ghost sm" id="shx">Fechar</button></div>
+   <form class="stack" id="cpForm"><input type="text" name="username" autocomplete="username" value="${esc(ROLE.user)}" hidden>
+    <label class="fld" for="cp0">Senha atual<input id="cp0" type="password" autocomplete="current-password" required></label>
+    <label class="fld" for="cp1">Nova senha<input id="cp1" type="password" autocomplete="new-password" minlength="6" required placeholder="mínimo 6 caracteres"></label>
+    <label class="fld" for="cp2">Repita a nova senha<input id="cp2" type="password" autocomplete="new-password" minlength="6" required></label>
+    <div id="cpMsg"></div><button class="btn wide" type="submit" id="cpGo">Salvar nova senha</button></form></div></div>`;
+  $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});
+  $('#cpForm').addEventListener('submit',async ev=>{ev.preventDefault();const o=$('#cp0').value,a=$('#cp1').value,b=$('#cp2').value,out=$('#cpMsg');
+    if(a.length<6){out.className='warn';out.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+    if(a!==b){out.className='warn';out.textContent='As duas senhas não são iguais.';return}
+    $('#cpGo').disabled=true;
+    try{await USER.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(USER.email,o));await USER.updatePassword(a);$('#layer').innerHTML='';toast('Senha alterada')}
+    catch(e){$('#cpGo').disabled=false;out.className='warn';out.textContent=/wrong-password|invalid-credential/.test(e.code||'')?'A senha atual está incorreta.':AUTH_ERR(e)}});
+}
+let CONTA=null;
+function routeAfterLogin(){
+  if(!ROLE.treinador&&!ROLE.atleta){blockedScreen();return}
+  if(CONTA&&CONTA.trocar){newPassScreen(true);return}
+  let m=null;try{m=localStorage.getItem('mt_mode_'+ROLE.user)}catch(e){}
+  if(m==='coach'&&!ROLE.treinador)m=null;if(m==='atleta'&&!ROLE.atleta)m=null;
+  if(!m)m=ROLE.treinador?'coach':'atleta';
+  if(m==='coach')enterCoach();else enterAtleta();
+}
+
 async function boot(){
   if(!DB.ready()){await DB.load();render();return}
   firebase.initializeApp(FB_CONFIG);
   try{firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
   firebase.auth().onAuthStateChanged(async u=>{
     if(!u){USER=null;DB.online=false;loginScreen();return}
-    USER=u;DB.online=true;const email=String(u.email||'').toLowerCase();
-    ROLE={admin:email===DONO,treinador:email===DONO,atleta:false,email,nome:u.displayName||''};
+    USER=u;DB.online=true;CONTA=null;const email=String(u.email||'').toLowerCase();
+    const google=(u.providerData||[]).some(x=>x&&x.providerId==='google.com');
+    ROLE={admin:false,treinador:false,atleta:false,user:'',nome:u.displayName||'',google};
     $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Entrando...</div>';
+    if(google&&email!==DONO){await firebase.auth().signOut();loginScreen('O login com Google é só para o administrador. Entre com seu usuário e senha.');return}
     try{
-      if(!ROLE.admin){const tr=await fsdb().collection('treinadores').doc(email).get();ROLE.treinador=tr.exists&&tr.data().ativo!==false;if(tr.exists&&tr.data().nome)ROLE.nome=tr.data().nome}
-      const at=await fsdb().collection('atletas').doc(email).get();ROLE.atleta=at.exists;
-      store.set('role',{email,treinador:ROLE.treinador,atleta:ROLE.atleta,nome:ROLE.nome});
-    }catch(e){const r=store.get('role',null);if(r&&r.email===email){ROLE.treinador=ROLE.admin||r.treinador;ROLE.atleta=r.atleta;ROLE.nome=r.nome||ROLE.nome}}
-    if(!ROLE.treinador&&!ROLE.atleta){blockedScreen(email);return}
-    let m=null;try{m=localStorage.getItem('mt_mode')}catch(e){}
-    if(m==='coach'&&!ROLE.treinador)m=null;if(m==='atleta'&&!ROLE.atleta)m=null;
-    if(!m)m=ROLE.treinador?'coach':'atleta';
-    if(m==='coach')enterCoach();else enterAtleta();
+      if(google){ROLE.admin=true;ROLE.treinador=true;ROLE.user='admin';ROLE.nome=u.displayName||'Administrador';
+        try{const n=await migrarAntigos();if(n)toast('Cadastros antigos atualizados')}catch(e){}}
+      else{const c=await fsdb().collection('contas').doc(u.uid).get();
+        if(!c.exists){blockedScreen('Este acesso foi substituído por uma senha nova ou removido. Entre com os dados mais recentes que seu treinador enviou.');return}
+        CONTA=c.data();ROLE.user=CONTA.user;
+        const lg=await fsdb().collection('logins').doc(CONTA.user).get();
+        if(lg.exists&&lg.data().ativo===false){blockedScreen('Este acesso está bloqueado. Fale com o administrador.');return}
+        if(lg.exists&&lg.data().nome)ROLE.nome=lg.data().nome;
+        if(CONTA.papel==='treinador'){const tr=await fsdb().collection('treinadores').doc(CONTA.user).get();ROLE.treinador=tr.exists&&tr.data().ativo!==false;if(tr.exists&&tr.data().nome)ROLE.nome=tr.data().nome}}
+      const at=await fsdb().collection('atletas').doc(ROLE.user).get();ROLE.atleta=at.exists;if(at.exists&&!ROLE.treinador&&at.data().nome)ROLE.nome=at.data().nome;
+      store.set('role',{uid:u.uid,user:ROLE.user,admin:ROLE.admin,treinador:ROLE.treinador,atleta:ROLE.atleta,nome:ROLE.nome,trocar:!!(CONTA&&CONTA.trocar)});
+    }catch(e){const r=store.get('role',null);if(r&&r.uid===u.uid){Object.assign(ROLE,{user:r.user,admin:r.admin,treinador:r.treinador,atleta:r.atleta,nome:r.nome});CONTA={user:r.user,trocar:r.trocar}}
+      else{blockedScreen('Sem conexão com a internet. Conecte-se e tente de novo.');return}}
+    if(!ROLE.treinador&&!ROLE.atleta){blockedScreen(CONTA&&CONTA.papel==='treinador'?'Este acesso de treinador está bloqueado. Fale com o administrador.':'Seu cadastro de atleta não foi encontrado. Fale com o seu treinador.');return}
+    routeAfterLogin();
   });
 }
 (()=>{const q=new URLSearchParams(location.search).get('tab');if(q==='medidas'){tab='progresso';progTab='medidas'}else if(['hoje','treinos','corpo','progresso','exercicios'].includes(q))tab=q})();

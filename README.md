@@ -1,17 +1,17 @@
 # MeuTreino
 
-App de treino (academia e cardio) de João Vitor Riau Rosa, com painel do treinador e área do atleta. Arquivo único em HTML, login com Google, dados no Firestore, instalável no celular (PWA). Publicado em meutreino.joaorosapsi.com.br via GitHub Pages.
+App de treino (academia e cardio) de João Vitor Riau Rosa, com painel do treinador e área do atleta. Arquivo único em HTML, login com usuário e senha (o administrador entra com Google), dados no Firestore, instalável no celular (PWA). Publicado em meutreino.joaorosapsi.com.br via GitHub Pages.
 
 Enquanto o Firebase não estiver configurado, o app funciona em **modo local** (dados salvos só no navegador).
 
 ## 1. Firebase (já configurado)
 
-Projeto `meutreino-324ac`: login com Google ativo, domínio autorizado, Firestore em São Paulo com as regras do `firestore.rules` publicadas, e configuração já colada no `index.html`.
+Projeto `meutreino-324ac`: login com Google (administrador) e com e-mail/senha (usuários) ativos, domínio autorizado, Firestore em São Paulo com as regras do `firestore.rules` publicadas, e configuração já colada no `index.html`.
 
 ### Para recriar do zero
 
 1. Acesse console.firebase.google.com e clique em **Adicionar projeto**. Nome: `meutreino`.
-2. **Authentication** > Começar > **Método de login** > ative **Google**.
+2. **Authentication** > Começar > **Método de login** > ative **Google** e **E-mail/senha**.
 3. **Authentication** > Configurações > **Domínios autorizados** > adicione `meutreino.joaorosapsi.com.br`.
 4. **Firestore Database** > Criar banco de dados > modo de produção > região `southamerica-east1` (São Paulo).
 5. Em **Firestore > Regras**, cole o conteúdo do arquivo `firestore.rules` e publique.
@@ -41,27 +41,32 @@ Arquivos do PWA: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`
 
 ## Perfis e acesso
 
-- **Administrador** (joaovitorriaurosa2003@gmail.com): cadastra e bloqueia treinadores na aba **Equipe**, vê todos os atletas e pode editar qualquer treino da biblioteca. Também é treinador.
-- **Treinador**: entra com o e-mail Google cadastrado pelo administrador. Cadastra os próprios atletas, monta e gera treinos, define a semana de cada atleta e acompanha o progresso. Só vê os atletas que cadastrou.
-- **Atleta**: entra com o e-mail Google que o treinador cadastrou. Vê a semana e os treinos enviados, registra cargas, cardio e medidas. Não edita os treinos.
-- **Biblioteca compartilhada**: todo treino montado ou gerado por um treinador fica visível para todos os treinadores. Só o autor (ou o administrador) edita ou exclui; os outros podem atribuir ou copiar.
-- Ao atribuir, o atleta recebe uma cópia do treino. Ajustes feitos para um atleta não mudam a biblioteca. Se o autor atualizar o treino, aparece a opção "Atualizar para a versão nova".
-- Quem é treinador e atleta ao mesmo tempo alterna em Ajustes ("Abrir meu treino" / "Abrir painel do treinador").
-- E-mail sem cadastro vê a tela "Acesso ainda não liberado" com o próprio e-mail para enviar ao treinador.
+- **Administrador** (joaovitorriaurosa2003@gmail.com): entra com Google ("Sou o administrador: entrar com Google"). Cadastra treinadores na aba **Equipe** (nome, usuário e senha provisória), gera nova senha, bloqueia ou remove. Vê todos os atletas e edita qualquer treino da biblioteca.
+- **Treinador**: entra com **usuário e senha**, sem Google. Cadastra os próprios atletas (o app cria o usuário e a senha provisória do atleta), monta e gera treinos, define a semana e acompanha o progresso. Só vê os atletas que cadastrou.
+- **Meu treino (treinador)**: no topo da tela Atletas, o card **Meu treino** cria e abre o treino do próprio treinador. Dentro dele, o botão **Meus atletas** volta para o painel. O link "Montar minha semana e meus treinos" abre o próprio perfil como se fosse um atleta, para atribuir treinos da biblioteca.
+- **Atleta**: entra com **usuário e senha** que o treinador enviou. Vê a semana e os treinos, registra cargas, cardio e medidas. Não edita os treinos.
+- **Primeiro acesso**: com a senha provisória, o app obriga a criar uma senha própria (mínimo 6 caracteres). Depois dá para trocar em Ajustes > **Trocar minha senha**.
+- **Esqueci a senha**: o treinador (para atletas) ou o administrador (para treinadores) toca em **Gerar nova senha**. A senha antiga para de funcionar na hora e o app mostra uma mensagem pronta para enviar.
+- **Biblioteca compartilhada**: todo treino de qualquer treinador fica visível para todos. Só o autor (ou o administrador) edita; os outros atribuem ou copiam.
 
 ## Estrutura dos dados
 
 ```
-treinadores/{email}            nome, ativo, criado
-treinos/{id}                   nm, ex[], gen, autorEmail, autorNome, criado, atualizado
-atletas/{email}                nome, nascimento, altura, obs, treinadorEmail, perfil{objetivo,nivel,pesoInicial,inicio},
-                               inicio, agenda[7], treinos[] (cópias), rascunho, ultimo{ts,nm}
-atletas/{email}/historico/{id} date, nm, k, det[] (cargas) ou mod, min (cardio), ts
-atletas/{email}/medidas/{id}   date, peso, cintura, ts
-usuarios/{uid}                 dados antigos do uso pessoal (só leitura, importados em Equipe > Meu treino pessoal)
+logins/{usuario}               email técnico (usuario@meutreino.joaorosapsi.com.br ou usuario.vN@...), uid, papel, ver, ativo, nome
+contas/{uid}                   user, papel (treinador | atleta), trocar (precisa criar senha)
+treinadores/{usuario}          nome, ativo, criado
+treinos/{id}                   nm, ex[], gen, autorUser, autorNome, criado, atualizado
+atletas/{usuario}              nome, nascimento, altura, obs, treinadorUser, perfil{...}, inicio, agenda[7], treinos[], rascunho, ultimo{ts,nm}
+atletas/{usuario}/historico    date, nm, k, det[] (cargas) ou mod, min (cardio), ts
+atletas/{usuario}/medidas      date, peso, cintura, ts
+atletas/admin                  treino pessoal do administrador
 ```
 
-As regras em `firestore.rules` garantem: só o administrador grava treinadores; só treinadores leem a biblioteca; o atleta lê só o próprio documento e altera apenas rascunho, perfil, início e último treino; o treinador só acessa os atletas dele.
+O e-mail técnico nunca recebe mensagens: serve só para o Firebase Auth. Ao gerar nova senha, o app cria uma conta nova (`.v2`, `.v3`...) ligada ao mesmo usuário e desliga a anterior, então nenhum dado se perde.
+
+As regras em `firestore.rules` garantem: o administrador (Google) pode tudo; treinador só lê e grava os atletas dele e os próprios treinos da biblioteca; atleta só lê o próprio cadastro e grava rascunho, perfil, início, último treino, histórico e medidas; contas antigas (substituídas por nova senha) perdem o acesso.
+
+Na primeira entrada do administrador depois desta versão, os cadastros antigos (por e-mail Google) são convertidos para usuários. Treinadores antigos aparecem em Equipe com o botão **Criar acesso**.
 
 ## Biblioteca de exercícios (`exercicios.json`)
 
@@ -86,4 +91,4 @@ Coloque os arquivos em `gifs/` com o id do exercício (ex.: `gifs/legpress.gif`)
 
 ## Ao publicar uma nova versão
 
-Troque a versão (`meutreino-v5`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.
+Troque a versão (`meutreino-v7`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.

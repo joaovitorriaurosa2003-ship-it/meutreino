@@ -2,53 +2,81 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ---------- papéis ----------
-    function signed() { return request.auth != null && request.auth.token.email_verified == true; }
-    function em() { return request.auth.token.email.lower(); }
-    function isAdmin() { return signed() && em() == 'joaovitorriaurosa2003@gmail.com'; }
-    function trPath() { return /databases/$(database)/documents/treinadores/$(em()); }
-    function isTreinador() {
-      return signed() && (isAdmin() || (exists(trPath()) && get(trPath()).data.ativo == true));
+    // ---------- quem está logado ----------
+    // Administrador: conta Google do dono. Treinadores e atletas: usuário e senha,
+    // ligados ao usuário pelo documento contas/{uid}.
+    function signed() { return request.auth != null; }
+    function isAdmin() {
+      return signed() && request.auth.token.email == 'joaovitorriaurosa2003@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
-    function coachOf(d) { return isTreinador() && (isAdmin() || d.treinadorEmail == em()); }
+    function contaPath() { return /databases/$(database)/documents/contas/$(request.auth.uid); }
+    function hasConta() { return signed() && exists(contaPath()); }
+    function conta() { return get(contaPath()).data; }
+    function isTrConta() {
+      return hasConta() && conta().papel == 'treinador'
+        && get(/databases/$(database)/documents/treinadores/$(conta().user)).data.ativo == true;
+    }
+    function isTreinador() { return isAdmin() || isTrConta(); }
+    // usuário "dono" de um registro (o admin aparece como 'admin')
+    function souEu(u) { return (isAdmin() && u == 'admin') || (isTrConta() && conta().user == u); }
+    function coachOf(d) { return isAdmin() || (isTrConta() && d.treinadorUser == conta().user); }
+    function souAtleta(u) { return hasConta() && conta().user == u; }
+    function atl(u) { return get(/databases/$(database)/documents/atletas/$(u)).data; }
+
+    // administrador pode tudo
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---------- login: usuário -> e-mail técnico da conta ----------
+    match /logins/{u} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if isTrConta()
+        && exists(/databases/$(database)/documents/atletas/$(u)) && coachOf(atl(u))
+        && (request.resource == null || request.resource.data.papel == 'atleta');
+    }
+
+    // ---------- contas/{uid}: liga a conta do Firebase ao usuário ----------
+    match /contas/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow create: if isTrConta() && request.resource.data.papel == 'atleta'
+        && coachOf(atl(request.resource.data.user));
+      allow delete: if isTrConta() && resource.data.papel == 'atleta' && coachOf(atl(resource.data.user));
+      // o próprio usuário só pode marcar que já trocou a senha provisória
+      allow update: if signed() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trocar'])
+        && request.resource.data.trocar == false;
+    }
 
     // ---------- treinadores: só o administrador cadastra ----------
-    match /treinadores/{email} {
-      allow read: if isAdmin() || (signed() && em() == email);
-      allow write: if isAdmin();
+    match /treinadores/{u} {
+      allow get: if hasConta() && conta().user == u;
     }
 
     // ---------- biblioteca de treinos: todos os treinadores leem, só o autor edita ----------
     match /treinos/{id} {
       allow read: if isTreinador();
-      allow create: if isTreinador() && request.resource.data.autorEmail == em();
-      allow update: if isTreinador() && (resource.data.autorEmail == em() || isAdmin())
-                    && request.resource.data.autorEmail == resource.data.autorEmail;
-      allow delete: if isTreinador() && (resource.data.autorEmail == em() || isAdmin());
+      allow create: if isTrConta() && souEu(request.resource.data.autorUser);
+      allow update: if isTrConta() && souEu(resource.data.autorUser)
+        && request.resource.data.autorUser == resource.data.autorUser;
+      allow delete: if isTrConta() && souEu(resource.data.autorUser);
     }
 
     // ---------- atletas: o próprio atleta e o treinador dele ----------
-    match /atletas/{email} {
-      allow read: if (signed() && em() == email) || (resource != null && coachOf(resource.data)) || isAdmin();
-      allow create: if isTreinador() && email == email.lower()
-                    && request.resource.data.treinadorEmail == em();
-      // treinador do atleta altera tudo (sem passar o atleta para outro treinador, exceto o admin)
-      // o atleta só altera rascunho, perfil, início do plano e último treino
-      allow update: if (coachOf(resource.data) && (isAdmin() || request.resource.data.treinadorEmail == em()))
-                    || (signed() && em() == email
-                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rascunho','perfil','inicio','ultimo']));
-      allow delete: if coachOf(resource.data);
+    match /atletas/{u} {
+      allow get: if souAtleta(u) || (resource != null && coachOf(resource.data));
+      allow list: if isTrConta() && resource.data.treinadorUser == conta().user;
+      allow create: if isTrConta() && souEu(request.resource.data.treinadorUser);
+      allow update: if (isTrConta() && coachOf(resource.data) && request.resource.data.treinadorUser == resource.data.treinadorUser)
+        || (souAtleta(u) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rascunho','perfil','inicio','ultimo']));
+      allow delete: if isTrConta() && coachOf(resource.data);
 
       match /{sub}/{doc} {
-        allow read, write: if (signed() && em() == email)
-                           || coachOf(get(/databases/$(database)/documents/atletas/$(email)).data);
+        allow read, write: if souAtleta(u) || coachOf(atl(u));
       }
-    }
-
-    // ---------- dados antigos do uso pessoal (só leitura para migrar) ----------
-    match /usuarios/{uid}/{document=**} {
-      allow read: if signed() && request.auth.uid == uid && isAdmin();
-      allow write: if false;
     }
   }
 }
