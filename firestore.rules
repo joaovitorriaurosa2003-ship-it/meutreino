@@ -3,8 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ---------- quem está logado ----------
-    // Administrador: conta Google do dono. Treinadores e atletas: usuário e senha,
-    // ligados ao usuário pelo documento contas/{uid}.
+    // Administrador: conta Google do dono. Treinadores, fisioterapeutas e atletas/pacientes:
+    // usuário e senha, ligados ao usuário pelo documento contas/{uid}.
     function signed() { return request.auth != null; }
     function isAdmin() {
       return signed() && request.auth.token.email == 'joaovitorriaurosa2003@gmail.com'
@@ -18,12 +18,23 @@ service cloud.firestore {
       return hasConta() && conta().papel == 'treinador'
         && get(/databases/$(database)/documents/treinadores/$(conta().user)).data.ativo == true;
     }
+    function isFiConta() {
+      return hasConta() && conta().papel == 'fisio'
+        && get(/databases/$(database)/documents/fisios/$(conta().user)).data.ativo == true;
+    }
     function isTreinador() { return isAdmin() || isTrConta(); }
+    function isFisio() { return isAdmin() || isFiConta(); }
     // usuário "dono" de um registro (o admin aparece como 'admin')
     function souEu(u) { return (isAdmin() && u == 'admin') || (isTrConta() && conta().user == u); }
     function coachOf(d) { return isAdmin() || (isTrConta() && d.treinadorUser == conta().user); }
+    function fisioOf(d) { return isAdmin() || (isFiConta() && d.get('fisioUser', '') == conta().user); }
     function souAtleta(u) { return hasConta() && conta().user == u; }
     function atl(u) { return get(/databases/$(database)/documents/atletas/$(u)).data; }
+    // o registro de quem é? (treinador ou fisioterapeuta responsável)
+    function cuidaDe(u) {
+      return exists(/databases/$(database)/documents/atletas/$(u))
+        && ((isTrConta() && coachOf(atl(u))) || (isFiConta() && fisioOf(atl(u))));
+    }
 
     // administrador pode tudo
     match /{document=**} {
@@ -34,25 +45,26 @@ service cloud.firestore {
     match /logins/{u} {
       allow get: if true;
       allow list: if false;
-      allow create, update, delete: if isTrConta()
-        && exists(/databases/$(database)/documents/atletas/$(u)) && coachOf(atl(u))
+      allow create, update, delete: if cuidaDe(u)
         && (request.resource == null || request.resource.data.papel == 'atleta');
     }
 
     // ---------- contas/{uid}: liga a conta do Firebase ao usuário ----------
     match /contas/{uid} {
       allow get: if signed() && request.auth.uid == uid;
-      allow create: if isTrConta() && request.resource.data.papel == 'atleta'
-        && coachOf(atl(request.resource.data.user));
-      allow delete: if isTrConta() && resource.data.papel == 'atleta' && coachOf(atl(resource.data.user));
+      allow create: if request.resource.data.papel == 'atleta' && cuidaDe(request.resource.data.user);
+      allow delete: if resource.data.papel == 'atleta' && cuidaDe(resource.data.user);
       // o próprio usuário só pode marcar que já trocou a senha provisória
       allow update: if signed() && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trocar'])
         && request.resource.data.trocar == false;
     }
 
-    // ---------- treinadores: só o administrador cadastra ----------
+    // ---------- treinadores e fisioterapeutas: só o administrador cadastra ----------
     match /treinadores/{u} {
+      allow get: if hasConta() && conta().user == u;
+    }
+    match /fisios/{u} {
       allow get: if hasConta() && conta().user == u;
     }
 
@@ -65,17 +77,48 @@ service cloud.firestore {
       allow delete: if isTrConta() && souEu(resource.data.autorUser);
     }
 
-    // ---------- atletas: o próprio atleta e o treinador dele ----------
+    // ---------- modelos de protocolo da fisioterapia: a equipe lê, só o autor edita ----------
+    match /fisio_modelos/{id} {
+      allow read: if isFisio();
+      allow create: if isFiConta() && request.resource.data.autorUser == conta().user;
+      allow update: if isFiConta() && resource.data.autorUser == conta().user
+        && request.resource.data.autorUser == resource.data.autorUser;
+      allow delete: if isFiConta() && resource.data.autorUser == conta().user;
+    }
+
+    // ---------- atletas / pacientes: o próprio usuário, o treinador e o fisioterapeuta dele ----------
     match /atletas/{u} {
-      allow get: if souAtleta(u) || (resource != null && coachOf(resource.data));
-      allow list: if isTrConta() && resource.data.treinadorUser == conta().user;
-      allow create: if isTrConta() && souEu(request.resource.data.treinadorUser);
-      allow update: if (isTrConta() && coachOf(resource.data) && request.resource.data.treinadorUser == resource.data.treinadorUser)
+      allow get: if souAtleta(u) || (resource != null && (coachOf(resource.data) || fisioOf(resource.data)));
+      allow list: if (isTrConta() && resource.data.treinadorUser == conta().user)
+        || (isFiConta() && resource.data.get('fisioUser', '') == conta().user);
+      allow create: if (isTrConta() && souEu(request.resource.data.treinadorUser))
+        || (isFiConta() && request.resource.data.fisioUser == conta().user && request.resource.data.treinadorUser == '');
+      allow update: if (isTrConta() && coachOf(resource.data)
+            && request.resource.data.treinadorUser == resource.data.treinadorUser
+            && request.resource.data.get('fisioUser', '') == resource.data.get('fisioUser', ''))
+        || (isFiConta() && fisioOf(resource.data)
+            && request.resource.data.treinadorUser == resource.data.treinadorUser
+            && request.resource.data.get('fisioUser', '') == resource.data.get('fisioUser', ''))
         || (souAtleta(u) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rascunho','perfil','inicio','ultimo']));
-      allow delete: if isTrConta() && coachOf(resource.data);
+      allow delete: if (isTrConta() && coachOf(resource.data))
+        || (isFiConta() && fisioOf(resource.data) && resource.data.treinadorUser == '');
 
       match /{sub}/{doc} {
-        allow read, write: if souAtleta(u) || coachOf(atl(u));
+        // treino: atleta e treinador; o fisioterapeuta lê (e apaga, se o paciente não tem treinador)
+        allow read, write: if sub in ['historico', 'medidas'] && (souAtleta(u) || coachOf(atl(u)));
+        allow read: if sub in ['historico', 'medidas'] && fisioOf(atl(u));
+        allow delete: if sub in ['historico', 'medidas'] && fisioOf(atl(u)) && atl(u).treinadorUser == '';
+        // fisioterapia: só o fisioterapeuta responsável (o treinador não vê dados clínicos)
+        allow read, write: if sub.matches('fisio_.*') && fisioOf(atl(u));
+        // o paciente vê os protocolos e vídeos e registra o que fez em casa
+        allow read: if sub in ['fisio_protocolos', 'fisio_midia', 'fisio_registros'] && souAtleta(u);
+        allow create: if sub == 'fisio_registros' && souAtleta(u);
+
+        // partes dos vídeos
+        match /partes/{p} {
+          allow read, write: if sub == 'fisio_midia' && fisioOf(atl(u));
+          allow read: if sub == 'fisio_midia' && souAtleta(u);
+        }
       }
     }
   }

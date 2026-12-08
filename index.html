@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0A0E0D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="MeuTreino: plano de academia e cardio, cargas e histórico.">
+<meta name="description" content="MeuTreino: treino de academia e cardio, e fisioterapia com avaliação, goniometria e protocolos.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -241,6 +241,58 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
 .steps{margin:0;padding-left:20px;display:grid;gap:6px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ph img:nth-child(2){display:none}}
+/* ---------- fisioterapia ---------- */
+body.fmode .wrap{max-width:1040px}
+textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;resize:vertical;width:100%}
+.ftabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+.ftabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.fgrid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.tool{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;color:var(--ink);width:100%}
+.tool .ti{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.tool b{display:block}.tool .muted{display:block;font-size:.8rem}
+.evarow{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.evarow button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:9px;padding:9px 0;font-weight:700;font-size:.85rem}
+.evarow button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fthumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fthumb{aspect-ratio:3/4;border-radius:12px;background:var(--surface2);border:1px dashed var(--line);overflow:hidden;display:grid;place-items:center;padding:0;color:var(--muted);font-size:.72rem;text-align:center;width:100%}
+.fthumb img{width:100%;height:100%;object-fit:cover}
+.fpostrow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.fcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fcmp figure{margin:0;display:grid;gap:4px}.fcmp img{width:100%;border-radius:10px}.fcmp figcaption{font-size:.72rem;color:var(--muted);text-align:center}
+.gmrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.gmth{width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--surface2);display:grid;place-items:center;border:0;padding:0;color:var(--muted)}
+.gmth img{width:100%;height:100%;object-fit:cover}
+.fexrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.fexth{width:56px;height:56px;border-radius:12px;overflow:hidden;background:#0E1412;display:grid;place-items:center;border:0;padding:0;color:var(--muted)}
+.fexed .fexrow{border:0}
+.fdone{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px;color:var(--ink);width:100%}
+.fdone .ck{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.fdone[aria-pressed="true"]{border-color:var(--accent)}.fdone[aria-pressed="true"] .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fcam,.fed{position:fixed;inset:0;background:#000;z-index:40;display:flex;flex-direction:column;color:#fff}
+.fcam-stage{position:relative;flex:1;min-height:0}
+.fcam video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.fcam video.mir{transform:scaleX(-1)}
+.fcam-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fcam-hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;gap:10px;align-items:flex-start}
+.hudbox{background:rgba(0,0,0,.62);border-radius:14px;padding:10px 12px;font-weight:700;font-size:.9rem;backdrop-filter:blur(6px)}
+.hudbox select{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.2)}
+.fcam-bar{display:flex;align-items:center;justify-content:space-around;gap:10px;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));background:#000}
+.shut{width:70px;height:70px;border-radius:50%;border:4px solid #fff;background:transparent;display:grid;place-items:center;padding:0}
+.shut i{width:54px;height:54px;border-radius:50%;background:#fff;display:block;transition:all .15s}
+.shut.rec i{background:var(--coral);border-radius:10px;width:28px;height:28px}
+.cbtn{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;padding:0;font-size:.8rem}
+.cbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.bigang{font-family:var(--display);font-size:4rem;line-height:.9;color:#fff}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:8rem;color:#fff;text-shadow:0 2px 20px #000;pointer-events:none}
+.fed-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--surface);color:var(--ink)}
+.fed-stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:#000;touch-action:none}
+.fed canvas{touch-action:none;cursor:crosshair}
+.fed-tools{background:var(--surface);color:var(--ink);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;border-top:1px solid var(--line)}
+@media (min-width:900px){body.fmode nav.tabs{max-width:1040px;margin:0 auto;border-radius:18px 18px 0 0;border-inline:1px solid var(--line)}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
@@ -262,6 +314,1043 @@ nav.tabs button[aria-current="page"]{color:var(--accent)}
   <button data-tab="exercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg> Exercícios</button>
 </nav>
 <div id="layer"></div>
+<script>
+/* =====================================================================
+   MeuTreino · Fisioterapia
+   Painel do fisioterapeuta (pacientes, avaliação, postural, goniometria
+   por foto e por IA, protocolos com vídeo, evolução) e área do paciente.
+   Tudo fica dentro do objeto FISIO; usa as funções globais do MeuTreino.
+   ===================================================================== */
+const FISIO=(()=>{
+const S={pac:[],todos:[],fisios:[],treinadores:[],modelos:[],loaded:false,fisiosLoaded:false,cur:null,pTab:'resumo',q:'',show:12,
+  form:null,pedit:null,open:{},showEv:6,showAv:5,showMed:8,showPo:4,showRg:6,showMod:10,cmp:null,me:null,meLoading:false,pkQ:'',pkG:'Todos',pkShow:30,chQ:''};
+const fdb=()=>fsdb();
+const aref=u=>fdb().collection('atletas').doc(u);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>ymd(new Date());
+const dBR=d=>{if(!d)return'';const x=new Date(String(d).length<=10?d+'T12:00':d);return isNaN(x)?'':x.toLocaleDateString('pt-BR')};
+const tsD=d=>Date.parse((d||hoje())+'T12:00')||Date.now();
+const byNome=(a,b)=>String(a.nome||'').localeCompare(String(b.nome||''),'pt');
+const r0=n=>Math.round(n);
+let INIT=false;
+
+/* ---------- ícones extras (traço preto/branco, sem cor) ---------- */
+const XI={
+ cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+ angle:'<path d="M4 20h16M4 20 15 5"/><path d="M10 20a6 6 0 0 0-2.2-4.6"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ play:'<path d="M7 4v16l13-8z"/>',
+ flip:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ posture:'<circle cx="12" cy="4" r="2"/><path d="M12 7v7M8 10h8M12 14l-3 7M12 14l3 7"/><path d="M4 2v20" stroke-dasharray="2 2"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+ grid2:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+ note:'<path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ print:'<path d="M7 9V3h10v6M7 18H4v-8h16v8h-3"/><rect x="7" y="14" width="10" height="7"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ ai:'<circle cx="12" cy="5" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="20" r="2"/><path d="M12 7 7 10M12 7l5 3M7 14l2 4"/>'
+};
+function init(){if(INIT)return;INIT=true;Object.assign(IC,XI);
+  document.addEventListener('click',click);document.addEventListener('input',input);document.addEventListener('change',input);
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#fed'))edClose();else if($('#fcam'))camClose();else if($('#fsh'))closeSheet()})}
+
+/* ---------- referências clínicas ---------- */
+// [id, articulação, movimento, referência (graus, AAOS), conversão do ângulo medido, pontos para a IA]
+const MOV=[
+ ['omb_flex','Ombro','Flexão',180,'raw',['hip','sho','elb']],
+ ['omb_ext','Ombro','Extensão',60,'raw',['hip','sho','elb']],
+ ['omb_abd','Ombro','Abdução',180,'raw',['hip','sho','elb']],
+ ['omb_ri','Ombro','Rotação interna',70,'raw',null],
+ ['omb_re','Ombro','Rotação externa',90,'raw',null],
+ ['cot_flex','Cotovelo','Flexão',150,'sup',['sho','elb','wri']],
+ ['pun_flex','Punho','Flexão',80,'raw',null],
+ ['pun_ext','Punho','Extensão',70,'raw',null],
+ ['qua_flex','Quadril','Flexão',120,'sup',['sho','hip','kne']],
+ ['qua_ext','Quadril','Extensão',30,'sup',['sho','hip','kne']],
+ ['qua_abd','Quadril','Abdução',45,'raw',null],
+ ['qua_adu','Quadril','Adução',30,'raw',null],
+ ['qua_ri','Quadril','Rotação interna',45,'raw',null],
+ ['qua_re','Quadril','Rotação externa',45,'raw',null],
+ ['joe_flex','Joelho','Flexão',135,'sup',['hip','kne','ank']],
+ ['tor_df','Tornozelo','Dorsiflexão',20,'df',['kne','ank','toe']],
+ ['tor_pf','Tornozelo','Plantiflexão',50,'pf',['kne','ank','toe']],
+ ['cer_flex','Coluna cervical','Flexão',45,'raw',null],
+ ['cer_ext','Coluna cervical','Extensão',45,'raw',null],
+ ['cer_inc','Coluna cervical','Inclinação lateral',45,'raw',null],
+ ['cer_rot','Coluna cervical','Rotação',60,'raw',null],
+ ['lom_flex','Coluna lombar','Flexão',60,'raw',null],
+ ['lom_ext','Coluna lombar','Extensão',25,'raw',null]
+];
+const MV=id=>MOV.find(m=>m[0]===id)||MOV[0];
+const movNm=id=>{const m=MV(id);return m[1]+' · '+m[2]};
+const conv=(id,raw)=>{const c=MV(id)[4];return c==='sup'?180-raw:c==='df'?90-raw:c==='pf'?raw-90:raw};
+const LADOS=[['D','Direito'],['E','Esquerdo']];
+const ladoNm=l=>l==='D'?'direito':l==='E'?'esquerdo':'';
+const LM={sho:[11,12],elb:[13,14],wri:[15,16],hip:[23,24],kne:[25,26],ank:[27,28],toe:[31,32]};
+
+const VISTAS=[['ant','Anterior'],['pos','Posterior'],['ld','Lateral direita'],['le','Lateral esquerda']];
+const ACHADOS={
+ ant:['Cabeça inclinada','Cabeça rodada','Ombros desnivelados','Triângulo de Talles assimétrico','Pelve desnivelada (EIAS)','Joelho valgo','Joelho varo','Patelas convergentes','Patelas divergentes','Pé plano','Pé cavo','Hálux valgo'],
+ pos:['Cabeça inclinada','Ombros desnivelados','Escápula alada','Escápulas assimétricas','Escoliose aparente','Pelve desnivelada (EIPS)','Pregas glúteas assimétricas','Pregas poplíteas assimétricas','Calcâneo valgo','Calcâneo varo'],
+ ld:['Anteriorização da cabeça','Ombro protuso','Hipercifose torácica','Retificação torácica','Hiperlordose lombar','Retificação lombar','Anteversão pélvica','Retroversão pélvica','Joelho recurvado','Joelho fletido'],
+ le:['Anteriorização da cabeça','Ombro protuso','Hipercifose torácica','Retificação torácica','Hiperlordose lombar','Retificação lombar','Anteversão pélvica','Retroversão pélvica','Joelho recurvado','Joelho fletido']
+};
+const REGIOES=['Cervical','Ombro D','Ombro E','Cotovelo D','Cotovelo E','Punho e mão D','Punho e mão E','Torácica','Lombar','Sacroilíaca','Quadril D','Quadril E','Joelho D','Joelho E','Tornozelo e pé D','Tornozelo e pé E'];
+const TIPO_DOR=['Pontada','Queimação','Peso','Choque','Latejante','Formigamento','Rigidez','Irradiada'];
+const TESTES=['Lachman','Gaveta anterior','Gaveta posterior','McMurray','Apley','Estresse em valgo','Estresse em varo','Neer','Hawkins-Kennedy','Jobe','Speed','Yergason','Apreensão','Lasègue','Slump','Thomas','Ober','Patrick (FABER)','FADIR','Trendelenburg','Phalen','Tinel','Finkelstein','Spurling','Distração cervical','Thompson','Gaveta anterior do tornozelo'];
+const GRUPOS_F=['Flexores de ombro','Abdutores de ombro','Rotadores externos de ombro','Flexores de cotovelo','Extensores de cotovelo','Flexores de quadril','Extensores de quadril','Abdutores de quadril','Adutores de quadril','Extensores de joelho','Flexores de joelho','Dorsiflexores','Plantiflexores','Core'];
+const TECNICAS=['Cinesioterapia','Fortalecimento','Alongamento','Mobilização articular','Terapia manual','Liberação miofascial','Propriocepção','Treino funcional','Eletroterapia','TENS','Ultrassom','Laser','Crioterapia','Termoterapia','Kinesio taping','Agulhamento a seco','Drenagem','Orientações'];
+
+/* modelos de protocolo prontos (ponto de partida; ajuste ao paciente) */
+const X=(nome,series,reps,obs='')=>({src:'livre',nome,series,reps,obs});
+const BASE_MOD=[
+ {id:'b_tornozelo',nome:'Entorse de tornozelo · fase inicial',fase:'Fase 1',objetivo:'Recuperar mobilidade e controle do tornozelo',freq:'5',ex:[X('Alfabeto com o tornozelo','2','1 alfabeto','Movimento lento, sem dor forte'),X('Mobilidade ativa de dorsi e plantiflexão','3','15'),X('Isometria de eversão contra a parede','3','10 × 10 s'),X('Elevação de calcanhar bilateral','3','12'),X('Apoio unipodal','3','30 s','Perto de um apoio'),X('Puxar a toalha com os dedos','3','1 min')]},
+ {id:'b_lombar',nome:'Lombalgia inespecífica',fase:'Fase 1',objetivo:'Controle motor do tronco e retorno às atividades',freq:'3',ex:[X('Ponte de glúteo','3','12'),X('Dead bug','3','10 cada lado'),X('Bird dog','3','10 cada lado'),X('Gato e camelo','2','10'),X('Prancha frontal','3','20 a 30 s'),X('Caminhada','1','20 min')]},
+ {id:'b_patelo',nome:'Dor patelofemoral',fase:'Fase 1',objetivo:'Fortalecer quadríceps e glúteo médio sem dor',freq:'3',ex:[X('Isometria de quadríceps','3','10 × 10 s'),X('Ponte de glúteo','3','12'),X('Abdução de quadril deitado de lado','3','15'),X('Ostra (clamshell) com elástico','3','15'),X('Agachamento parcial (0 a 45°)','3','12'),X('Subida no degrau baixo','3','10 cada perna')]},
+ {id:'b_ombro',nome:'Ombro · manguito rotador',fase:'Fase 1',objetivo:'Analgesia, estabilidade escapular e força do manguito',freq:'4',ex:[X('Pendular de Codman','3','1 min'),X('Rotação externa com elástico','3','15'),X('Rotação interna com elástico','3','15'),X('Remada com elástico','3','12'),X('Elevação no plano da escápula até 90°','3','12'),X('Retração escapular','3','15')]},
+ {id:'b_lca',nome:'Pós-operatório de LCA · semanas 0 a 2',fase:'Fase 1',objetivo:'Controle de edema, extensão completa e ativação do quadríceps',freq:'7',ex:[X('Bombeamento de tornozelo','10','20','A cada hora acordado'),X('Isometria de quadríceps','3','10 × 10 s'),X('Elevação da perna estendida','3','10','Só sem atraso de extensão'),X('Deslizamento do calcanhar','3','15'),X('Extensão passiva com rolo sob o tornozelo','3','5 min'),X('Crioterapia','3','20 min')]},
+ {id:'b_cervical',nome:'Cervicalgia',fase:'Fase 1',objetivo:'Mobilidade cervical e controle postural',freq:'5',ex:[X('Retração cervical (queixo para trás)','3','10'),X('Flexão crânio-cervical deitado','3','10 × 10 s'),X('Retração escapular','3','15'),X('Alongamento de trapézio superior','3','30 s cada lado'),X('Rotação cervical ativa','2','10 cada lado'),X('Extensão torácica no rolo','2','10')]}
+];
+
+/* ---------- dados ---------- */
+async function loadAll(){
+  const me=ROLE.user;
+  const qs=[ROLE.admin?fdb().collection('atletas').get():fdb().collection('atletas').where('fisioUser','==',me).get(),
+    fdb().collection('fisio_modelos').get().catch(()=>({docs:[]}))];
+  if(ROLE.admin)qs.push(fdb().collection('fisios').get(),fdb().collection('treinadores').get());
+  const [a,m,f,t]=await Promise.all(qs);
+  const all=a.docs.map(d=>({...d.data(),email:d.id}));
+  S.todos=ROLE.admin?all.sort(byNome):[];
+  S.pac=all.filter(x=>x.fisioUser).sort(byNome);
+  S.modelos=m.docs.map(d=>({...d.data(),id:d.id})).sort((x,y)=>(y.atualizado||0)-(x.atualizado||0));
+  if(f){S.fisios=f.docs.map(d=>({...d.data(),user:d.id})).sort(byNome);S.fisiosLoaded=true}
+  if(t)S.treinadores=t.docs.map(d=>({...d.data(),user:d.id})).filter(x=>!x.user.includes('@')).sort(byNome);
+  S.loaded=true;
+}
+async function loadFisios(){if(!ROLE.admin)return;try{const f=await fdb().collection('fisios').get();S.fisios=f.docs.map(d=>({...d.data(),user:d.id})).sort(byNome)}catch(e){}S.fisiosLoaded=true}
+const SUBS=[['fisio_avaliacoes','av'],['fisio_posturais','po'],['fisio_medidas','med'],['fisio_protocolos','pr'],['fisio_evolucoes','ev'],['fisio_registros','rg']];
+async function loadPac(u){
+  const r=aref(u),d=await r.get();if(!d.exists)throw new Error('não encontrado');
+  const subs=await Promise.all(SUBS.map(([c])=>r.collection(c).orderBy('ts','desc').limit(300).get().then(s=>s.docs.map(x=>({...x.data(),id:x.id}))).catch(()=>[])));
+  S.cur={...d.data(),email:u};SUBS.forEach(([,k],i)=>S.cur[k]=subs[i]);
+  const i=S.pac.findIndex(x=>x.email===u);if(i>=0)S.pac[i]={...S.pac[i],...d.data()};
+  return S.cur;
+}
+function savePac(data){const u=S.cur.email;Object.assign(S.cur,data);const i=S.pac.findIndex(x=>x.email===u);if(i>=0)Object.assign(S.pac[i],data);
+  return aref(u).set(data,{merge:true}).catch(e=>{toast('Não foi possível salvar. Verifique a internet.');throw e})}
+function saveSub(col,key,doc){
+  const id=doc.id||uid();const data={...doc};delete data.id;data.ts=data.ts||Date.now();data.por=data.por||ROLE.nome||ROLE.user;
+  const full={...data,id},arr=S.cur[key],i=arr.findIndex(x=>x.id===id);if(i>=0)arr[i]=full;else arr.unshift(full);arr.sort((a,b)=>b.ts-a.ts);
+  return aref(S.cur.email).collection(col).doc(id).set(data).then(()=>full).catch(e=>{toast('Não foi possível salvar. Verifique a internet.');throw e});
+}
+function delSub(col,key,id){S.cur[key]=S.cur[key].filter(x=>x.id!==id);return aref(S.cur.email).collection(col).doc(id).delete().catch(()=>toast('Não foi possível excluir'))}
+function resumo(){const at=S.cur.pr.filter(p=>p.ativo!==false).length,ev=S.cur.ev[0];return savePac({fisioProt:at,fisioUlt:ev?ev.ts:null}).catch(()=>{})}
+
+/* fotos: uma por documento, comprimidas (o Firestore aceita até 1 MB por documento) */
+async function saveFoto(u,dataUrl){const id=uid();const img=await compress(dataUrl,1400,.8);await aref(u).collection('fisio_fotos').doc(id).set({img,ts:Date.now()});return id}
+const FOTO={};
+async function getFoto(u,id){const k=u+'/'+id;if(FOTO[k])return FOTO[k];const d=await aref(u).collection('fisio_fotos').doc(id).get();return FOTO[k]=d.exists?d.data().img:null}
+/* vídeos: divididos em partes de 700 kB dentro do Firestore (não precisa do Storage nem do plano pago) */
+const CH=700000;
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=rej;r.readAsDataURL(b)});
+async function saveVideo(u,blob,meta){
+  const b64=await blobB64(blob),n=Math.ceil(b64.length/CH),id=uid(),r=aref(u).collection('fisio_midia').doc(id);
+  for(let i=0;i<n;i++)await r.collection('partes').doc(String(i)).set({d:b64.slice(i*CH,(i+1)*CH)});
+  await r.set({...meta,mime:blob.type||'video/webm',partes:n,bytes:blob.size,ts:Date.now()});return id;
+}
+const VID={};
+async function getVideo(u,id){
+  const k=u+'/'+id;if(VID[k])return VID[k];
+  const r=aref(u).collection('fisio_midia').doc(id),m=await r.get();if(!m.exists)return null;
+  const {partes,mime}=m.data(),ps=await Promise.all([...Array(partes)].map((_,i)=>r.collection('partes').doc(String(i)).get()));
+  const bin=atob(ps.map(p=>p.data().d).join('')),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return VID[k]=URL.createObjectURL(new Blob([arr],{type:mime}));
+}
+async function delVideo(u,id){const r=aref(u).collection('fisio_midia').doc(id);try{const m=await r.get();const n=m.exists?m.data().partes:0;for(let i=0;i<n;i++)await r.collection('partes').doc(String(i)).delete();await r.delete()}catch(e){}}
+
+/* ---------- imagem ---------- */
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+async function compress(src,max=1280,q=.78){
+  const img=await loadImg(src),s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  let out=c.toDataURL('image/jpeg',q);while(out.length>850000&&q>.35){q-=.1;out=c.toDataURL('image/jpeg',q)}return out;
+}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.style.display='none';document.body.appendChild(i);
+  i.onchange=()=>{res(i.files[0]||null);i.remove()};i.click();setTimeout(()=>i.remove(),60000)})}
+const fileURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+
+/* ---------- geometria ---------- */
+function ang3(a,b,c){const v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]],d=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(...v1)*Math.hypot(...v2))||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI}
+function incl(a,b,ref){const dx=b[0]-a[0],dy=b[1]-a[1];if(ref==='hor'){let g=Math.abs(Math.atan2(dy,dx)*180/Math.PI);if(g>90)g=180-g;return g}let g=Math.abs(Math.atan2(dx,dy)*180/Math.PI);if(g>90)g=180-g;return g}
+function shapeVal(s,W,H){const P=s.p.map(p=>[p[0]*W,p[1]*H]);if(s.t==='ang')return ang3(P[0],P[1],P[2]);return incl(P[0],P[1],s.t)}
+const SHAPE_NM={ang:'Ângulo',hor:'Nivelamento',ver:'Alinhamento vertical'};
+
+/* desenha a foto com grade e marcações (editor, miniaturas e relatório) */
+function drawAnnot(ctx,img,W,H,shapes,{grid=false,pend=[],sel=-1}={}){
+  ctx.drawImage(img,0,0,W,H);
+  if(grid){ctx.save();ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1;const st=W/10;
+    for(let x=st;x<W;x+=st){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=st;y<H;y+=st){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+    ctx.strokeStyle='rgba(61,220,151,.9)';ctx.setLineDash([8,6]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.restore()}
+  const k=Math.max(1,W/420),dot=(p,r=6)=>{ctx.beginPath();ctx.arc(p[0],p[1],r*k,0,7);ctx.fillStyle='#3DDC97';ctx.fill();ctx.lineWidth=2*k;ctx.strokeStyle='#03140C';ctx.stroke()};
+  const line=(a,b)=>{ctx.lineWidth=5*k;ctx.strokeStyle='rgba(3,20,12,.75)';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.lineWidth=2.5*k;ctx.strokeStyle='#3DDC97';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()};
+  const label=(p,t)=>{ctx.font=`700 ${15*k}px Figtree,system-ui,sans-serif`;const w=ctx.measureText(t).width+12*k,h=22*k,x=Math.min(Math.max(p[0]+10*k,2),W-w-2),y=Math.min(Math.max(p[1]-h-8*k,2),H-h-2);
+    ctx.fillStyle='#3DDC97';ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,6*k):ctx.rect(x,y,w,h);ctx.fill();ctx.fillStyle='#03140C';ctx.fillText(t,x+6*k,y+16*k)};
+  shapes.forEach((s,si)=>{const P=s.p.map(p=>[p[0]*W,p[1]*H]);
+    if(s.t==='ang'){line(P[1],P[0]);line(P[1],P[2]);P.forEach(p=>dot(p,si===sel?8:6));label(P[1],r0(ang3(P[0],P[1],P[2]))+'°')}
+    else{if(s.t==='hor'||s.t==='ver'){ctx.save();ctx.setLineDash([5*k,5*k]);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5*k;ctx.beginPath();ctx.moveTo(...P[0]);
+      s.t==='hor'?ctx.lineTo(P[1][0],P[0][1]):ctx.lineTo(P[0][0],P[1][1]);ctx.stroke();ctx.restore()}
+      line(P[0],P[1]);P.forEach(p=>dot(p));label([(P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2],r0(incl(P[0],P[1],s.t)*10)/10+'°')}});
+  pend.forEach(p=>dot([p[0]*W,p[1]*H],7));
+}
+async function annotThumb(src,shapes,w=420){const img=await loadImg(src),h=Math.round(w*img.naturalHeight/img.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;
+  drawAnnot(c.getContext('2d'),img,w,h,shapes||[]);return c.toDataURL('image/jpeg',.72)}
+
+/* ---------- IA: detecção de pose (MediaPipe, roda no aparelho) ---------- */
+let POSE=null,POSE_P=null,POSE_MODE='VIDEO';
+function loadPose(){
+  if(POSE)return Promise.resolve(POSE);
+  if(!POSE_P)POSE_P=(async()=>{
+    const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    const v=await import(base+'/vision_bundle.mjs'),fs=await v.FilesetResolver.forVisionTasks(base+'/wasm');
+    const opt=d=>({baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1});
+    try{POSE=await v.PoseLandmarker.createFromOptions(fs,opt('GPU'))}catch(e){POSE=await v.PoseLandmarker.createFromOptions(fs,opt('CPU'))}
+    POSE_MODE='VIDEO';return POSE;
+  })().catch(e=>{POSE_P=null;throw e});
+  return POSE_P;
+}
+async function poseMode(m){if(POSE_MODE!==m){await POSE.setOptions({runningMode:m});POSE_MODE=m}}
+const lmPt=(lm,key,lado,W,H)=>{const p=lm[LM[key][lado==='E'?0:1]];return p?{x:p.x*W,y:p.y*H,v:p.visibility==null?1:p.visibility}:null};
+function iaAngle(lm,mov,lado,W,H){const m=MV(mov);if(!m[5])return null;const P=m[5].map(k=>lmPt(lm,k,lado,W,H));if(P.some(p=>!p))return null;
+  const vis=Math.min(...P.map(p=>p.v));const raw=ang3([P[0].x,P[0].y],[P[1].x,P[1].y],[P[2].x,P[2].y]);return{raw,val:conv(mov,raw),vis,P}}
+
+/* ---------- câmera (foto com grade, vídeo e goniômetro com IA ao vivo) ---------- */
+const CAM={stream:null,facing:'environment',grid:true,timer:0,rec:null,chunks:[],raf:0,mode:'foto',opt:{},ia:{mov:'joe_flex',lado:'D',ema:null,max:null,min:null,last:null},t0:0,tick:0};
+function pickMime(){if(!window.MediaRecorder)return null;for(const m of['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'])if(MediaRecorder.isTypeSupported(m))return m;return''}
+async function camOpen(mode,opt={}){
+  init();camClose();CAM.mode=mode;CAM.opt=opt;CAM.ia.ema=null;CAM.ia.max=null;CAM.ia.min=null;
+  if(opt.mov)CAM.ia.mov=opt.mov;if(opt.lado)CAM.ia.lado=opt.lado;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Este navegador não dá acesso à câmera. Use o Chrome ou o Safari atualizados.');return}
+  const el=document.createElement('div');el.className='fcam';el.id='fcam';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+  el.innerHTML=`<div class="fcam-stage" id="fcStage"><video playsinline muted autoplay></video><canvas class="fcam-ov" id="fcOv"></canvas><div class="fcam-hud" id="fcHud"></div><div class="countdown" id="fcCount" hidden></div></div><div class="fcam-bar" id="fcBar"></div>`;
+  document.body.appendChild(el);camBar();
+  if(mode==='ia'){$('#fcHud').innerHTML='<div class="hudbox">Carregando a IA de pose...</div>';loadPose().then(()=>{camHud()}).catch(()=>{$('#fcHud').innerHTML='<div class="hudbox">Não foi possível carregar a IA. Verifique a internet e tente de novo.</div>'})}
+  else camHud();
+  if(await camStart())CAM.raf=requestAnimationFrame(camLoop);
+}
+async function camStart(){
+  if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());
+  const v=$('#fcam video');if(!v)return false;
+  const size=CAM.mode==='video'?{width:{ideal:854},height:{ideal:480}}:{width:{ideal:1920},height:{ideal:1080}};
+  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing,...size},audio:false})}
+  catch(e){toast('Não foi possível abrir a câmera. Libere o acesso nas permissões do navegador.');camClose();return false}
+  v.srcObject=CAM.stream;v.classList.toggle('mir',CAM.facing==='user');try{await v.play()}catch(e){}return true;
+}
+function camClose(){cancelAnimationFrame(CAM.raf);clearInterval(CAM.tick);if(CAM.rec&&CAM.rec.state!=='inactive'){CAM.rec.onstop=null;try{CAM.rec.stop()}catch(e){}}CAM.rec=null;
+  if(CAM.stream)CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null;const e=$('#fcam');if(e)e.remove()}
+function camBar(){
+  const b=$('#fcBar');if(!b)return;const m=CAM.mode,rec=CAM.rec&&CAM.rec.state==='recording';
+  const close=`<button class="cbtn" data-fc="close" aria-label="Fechar">${ic('close')}</button>`,flip=`<button class="cbtn" data-fc="flip" aria-label="Virar a câmera">${ic('flip')}</button>`;
+  if(m==='foto')b.innerHTML=`${close}<button class="cbtn" data-fc="grid" aria-pressed="${CAM.grid}" aria-label="Grade">${ic('grid2')}</button><button class="shut" data-fc="shot" aria-label="Tirar foto"><i></i></button><button class="cbtn" data-fc="timer" aria-pressed="${CAM.timer>0}" aria-label="Temporizador">${CAM.timer?`<b>${CAM.timer}s</b>`:ic('timer')}</button>${flip}`;
+  else if(m==='video')b.innerHTML=`${rec?'<span class="cbtn" aria-hidden="true"></span>':close}<button class="cbtn" data-fc="gal" aria-label="Enviar vídeo da galeria" ${rec?'disabled':''}>${ic('img')}</button><button class="shut ${rec?'rec':''}" data-fc="rec" aria-label="${rec?'Parar':'Gravar'}"><i></i></button><span class="cbtn" style="background:none;width:auto;font-weight:700">${rec?fmtT((Date.now()-CAM.t0)/1000)+' / 0:30':'até 30 s'}</span>${rec?'<span class="cbtn" aria-hidden="true"></span>':flip}`;
+  else b.innerHTML=`${close}<button class="cbtn" data-fc="zero" aria-label="Zerar máximo">${ic('undo')}</button><button class="shut" data-fc="iasave" aria-label="Salvar medida"><i style="display:grid;place-items:center;color:#03140C">${ic('check',26)}</i></button><button class="cbtn" data-fc="grid" aria-pressed="${CAM.grid}" aria-label="Grade">${ic('grid2')}</button>${flip}`;
+}
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function camHud(){
+  const h=$('#fcHud');if(!h)return;
+  if(CAM.mode==='foto')h.innerHTML=`<div class="hudbox">${esc(CAM.opt.titulo||'Foto')}<div style="font-weight:500;opacity:.8;font-size:.78rem">Alinhe o paciente pela linha central. Câmera na altura do quadril, a uns 3 metros.</div></div>`;
+  else if(CAM.mode==='video')h.innerHTML=`<div class="hudbox">${esc(CAM.opt.titulo||'Vídeo do exercício')}</div>`;
+  else{const iaMov=MOV.filter(m=>m[5]);
+    h.innerHTML=`<div class="hudbox" style="display:grid;gap:8px;max-width:100%">
+     <div class="row" style="gap:6px;flex-wrap:nowrap"><select id="fcMov" aria-label="Movimento">${iaMov.map(m=>`<option value="${m[0]}" ${m[0]===CAM.ia.mov?'selected':''}>${m[1]} · ${m[2]}</option>`).join('')}</select>
+     <select id="fcLado" aria-label="Lado">${LADOS.map(l=>`<option value="${l[0]}" ${l[0]===CAM.ia.lado?'selected':''}>${l[1]}</option>`).join('')}</select></div>
+     <div class="row" style="gap:18px;align-items:flex-end"><div><div class="bigang" id="fcAng">--°</div><div style="font-size:.72rem;opacity:.8">agora</div></div>
+     <div><div class="bigang" style="font-size:2.4rem" id="fcMax">--°</div><div style="font-size:.72rem;opacity:.8">máximo</div></div>
+     <div style="font-size:.72rem;opacity:.8;max-width:150px" id="fcInfo">Corpo inteiro no quadro, de perfil para o movimento.</div></div></div>`;
+    $('#fcMov').onchange=e=>{CAM.ia.mov=e.target.value;CAM.ia.ema=CAM.ia.max=CAM.ia.min=null};
+    $('#fcLado').onchange=e=>{CAM.ia.lado=e.target.value;CAM.ia.ema=CAM.ia.max=CAM.ia.min=null}}
+}
+/* área da imagem dentro do quadro (object-fit: contain) */
+function vidBox(v,cw,ch){const vw=v.videoWidth||1,vh=v.videoHeight||1,s=Math.min(cw/vw,ch/vh);return{x:(cw-vw*s)/2,y:(ch-vh*s)/2,w:vw*s,h:vh*s}}
+function camLoop(){
+  const v=$('#fcam video'),cv=$('#fcOv');if(!v||!cv)return;
+  const dpr=devicePixelRatio||1,cw=cv.clientWidth,ch=cv.clientHeight;if(cv.width!==Math.round(cw*dpr)){cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr)}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
+  if(v.readyState>=2){const B=vidBox(v,cw,ch);
+    if(CAM.grid&&CAM.mode!=='video'){ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1;const st=B.w/10;
+      for(let x=B.x+st;x<B.x+B.w-1;x+=st){ctx.beginPath();ctx.moveTo(x,B.y);ctx.lineTo(x,B.y+B.h);ctx.stroke()}
+      for(let y=B.y+st;y<B.y+B.h-1;y+=st){ctx.beginPath();ctx.moveTo(B.x,y);ctx.lineTo(B.x+B.w,y);ctx.stroke()}
+      ctx.strokeStyle='rgba(61,220,151,.95)';ctx.setLineDash([8,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(B.x+B.w/2,B.y);ctx.lineTo(B.x+B.w/2,B.y+B.h);ctx.stroke();ctx.setLineDash([])}
+    if(CAM.mode==='ia'&&POSE)iaFrame(v,ctx,B);
+    if(CAM.mode==='video'&&CAM.rec&&CAM.rec.state==='recording'&&Date.now()-CAM.t0>=30000)stopRec();
+  }
+  CAM.raf=requestAnimationFrame(camLoop);
+}
+function iaFrame(v,ctx,B){
+  let r;try{r=POSE.detectForVideo(v,performance.now())}catch(e){return}
+  const lm=r&&r.landmarks&&r.landmarks[0],mir=CAM.facing==='user';
+  const X=p=>B.x+(mir?1-p.x:p.x)*B.w,Y=p=>B.y+p.y*B.h;
+  if(!lm){CAM.ia.last=null;const i=$('#fcInfo');if(i)i.textContent='Ninguém detectado. Afaste a câmera para o corpo inteiro aparecer.';return}
+  const bones=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[27,31],[24,26],[26,28],[28,32]];
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.55)';bones.forEach(([a,b])=>{if(lm[a]&&lm[b]){ctx.beginPath();ctx.moveTo(X(lm[a]),Y(lm[a]));ctx.lineTo(X(lm[b]),Y(lm[b]));ctx.stroke()}});
+  const res=iaAngle(lm,CAM.ia.mov,CAM.ia.lado,v.videoWidth,v.videoHeight);const info=$('#fcInfo');
+  if(!res){if(info)info.textContent='Movimento sem pontos de IA.';return}
+  const P=MV(CAM.ia.mov)[5].map(k=>lm[LM[k][CAM.ia.lado==='E'?0:1]]);
+  ctx.lineWidth=6;ctx.strokeStyle='#3DDC97';ctx.beginPath();ctx.moveTo(X(P[0]),Y(P[0]));ctx.lineTo(X(P[1]),Y(P[1]));ctx.lineTo(X(P[2]),Y(P[2]));ctx.stroke();
+  P.forEach(p=>{ctx.beginPath();ctx.arc(X(p),Y(p),8,0,7);ctx.fillStyle='#3DDC97';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#03140C';ctx.stroke()});
+  if(res.vis<.5){if(info)info.textContent='Ponto pouco visível. Melhore a luz e deixe o lado medido de frente para a câmera.';return}
+  if(info)info.textContent=`Referência: ${MV(CAM.ia.mov)[3]}°. Faça o movimento até o fim e volte.`;
+  const ia=CAM.ia;ia.ema=ia.ema==null?res.val:ia.ema*.6+res.val*.4;ia.max=ia.max==null?ia.ema:Math.max(ia.max,ia.ema);ia.min=ia.min==null?ia.ema:Math.min(ia.min,ia.ema);ia.last={lm,W:v.videoWidth,H:v.videoHeight};
+  const a=$('#fcAng'),m=$('#fcMax');if(a)a.textContent=r0(ia.ema)+'°';if(m)m.textContent=r0(ia.max)+'°';
+}
+function snapFrame(){const v=$('#fcam video');const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c}
+async function camShot(){
+  const go=async()=>{const c=snapFrame(),url=c.toDataURL('image/jpeg',.9);const cb=CAM.opt.onPhoto;camClose();if(cb)cb(await compress(url,1600,.85))};
+  if(!CAM.timer){go();return}
+  let n=CAM.timer;const el=$('#fcCount');el.hidden=false;el.textContent=n;
+  CAM.tick=setInterval(()=>{n--;if(!$('#fcCount')){clearInterval(CAM.tick);return}if(n<=0){clearInterval(CAM.tick);el.hidden=true;go()}else el.textContent=n},1000);
+}
+function startRec(){
+  const mime=pickMime();if(mime===null){toast('Este navegador não grava vídeo. Use "Enviar da galeria".');return}
+  CAM.chunks=[];try{CAM.rec=new MediaRecorder(CAM.stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:900000})}catch(e){try{CAM.rec=new MediaRecorder(CAM.stream)}catch(er){toast('Não foi possível gravar neste aparelho');return}}
+  CAM.rec.ondataavailable=e=>{if(e.data&&e.data.size)CAM.chunks.push(e.data)};
+  CAM.rec.onstop=()=>{const blob=new Blob(CAM.chunks,{type:(CAM.rec&&CAM.rec.mimeType)||mime||'video/webm'});const cb=CAM.opt.onVideo;camClose();if(cb&&blob.size)cb(blob)};
+  CAM.rec.start(1000);CAM.t0=Date.now();camBar();CAM.tick=setInterval(camBar,500);
+}
+function stopRec(){clearInterval(CAM.tick);if(CAM.rec&&CAM.rec.state==='recording')CAM.rec.stop()}
+async function iaSave(){
+  const ia=CAM.ia;if(ia.max==null){toast('Faça o movimento na frente da câmera primeiro');return}
+  let thumb=null;try{const c=snapFrame(),w=420,h=Math.round(w*c.height/c.width),t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d');x.drawImage(c,0,0,w,h);
+    if(ia.last){const P=MV(ia.mov)[5].map(k=>ia.last.lm[LM[k][ia.lado==='E'?0:1]]);x.lineWidth=4;x.strokeStyle='#3DDC97';x.beginPath();x.moveTo(P[0].x*w,P[0].y*h);x.lineTo(P[1].x*w,P[1].y*h);x.lineTo(P[2].x*w,P[2].y*h);x.stroke();
+      x.fillStyle='#3DDC97';x.font='700 22px Figtree,sans-serif';x.fillText(r0(ia.max)+'° máx.',12,30)}
+    thumb=t.toDataURL('image/jpeg',.7)}catch(e){}
+  const rec={mov:ia.mov,lado:ia.lado,valor:r0(ia.max),min:r0(ia.min),metodo:'ia',data:hoje(),thumb};
+  camClose();
+  const done=()=>saveSub('fisio_medidas','med',{...rec,ts:Date.now()}).then(()=>{toast(`${movNm(rec.mov)} ${ladoNm(rec.lado)}: ${rec.valor}° salvo`);S.pTab='gonio';openPacTab()});
+  if(S.cur&&CAM.opt.pac)done();else choosePac(()=>done());
+}
+function openPacTab(){if(MODE==='fisio'){tab='paciente';render()}}
+
+/* ---------- editor de foto: pontos, ângulos e nivelamentos ---------- */
+const ED={img:null,src:null,shapes:[],pend:[],tool:'ang',grid:true,drag:null,mode:'postural',opt:{},W:0,H:0,s:1,mov:'joe_flex',lado:'D',valor:''};
+async function edOpen(src,opt={}){
+  init();ED.src=src;ED.opt=opt;ED.mode=opt.mode||'postural';ED.shapes=JSON.parse(JSON.stringify(opt.shapes||[]));ED.pend=[];ED.tool=ED.mode==='gonio'?'ang':(opt.tool||'hor');ED.grid=ED.mode!=='gonio';
+  ED.mov=opt.mov||ED.mov;ED.lado=opt.lado||ED.lado;ED.valor='';
+  try{ED.img=await loadImg(src)}catch(e){toast('Não foi possível abrir a foto');return}
+  const el=document.createElement('div');el.className='fed';el.id='fed';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
+  edUI();
+}
+function edUI(){
+  const el=$('#fed');if(!el)return;const g=ED.mode==='gonio';
+  el.innerHTML=`<div class="fed-top"><button class="btn ghost sm" data-fe="cancel">Cancelar</button><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ED.opt.titulo||(g?'Goniometria por foto':'Marcações'))}</b><button class="btn sm" data-fe="done">${ED.opt.readonly?'Fechar':'Concluir'}</button></div>
+   <div class="fed-stage" id="fedStage"><canvas id="fedCv"></canvas></div>
+   <div class="fed-tools">
+    ${g?`<div class="row" style="gap:8px;flex-wrap:nowrap"><select id="feMov" style="flex:1" aria-label="Movimento">${MOV.map(m=>`<option value="${m[0]}" ${m[0]===ED.mov?'selected':''}>${m[1]} · ${m[2]}</option>`).join('')}</select>
+      <select id="feLado" aria-label="Lado">${LADOS.map(l=>`<option value="${l[0]}" ${l[0]===ED.lado?'selected':''}>${l[1]}</option>`).join('')}</select></div>
+      <p class="muted" style="font-size:.78rem" id="feHint"></p>
+      <div class="row" style="gap:8px"><button class="btn ghost sm" data-fe="ia">${ic('ai',16)} Marcar com IA</button><button class="btn ghost sm" data-fe="undo">${ic('undo',16)} Desfazer</button>
+       <label class="fld" style="margin-left:auto;grid-template-columns:auto 80px;align-items:center;display:grid;gap:8px">Amplitude<input id="feVal" inputmode="decimal" value="${esc(ED.valor)}" style="width:80px"></label></div>`
+    :`<div class="ftabs">${[['hor','Nivelamento'],['ver','Vertical'],['ang','Ângulo']].map(([k,l])=>`<button data-fe="tool" data-v="${k}" aria-pressed="${ED.tool===k}">${l}</button>`).join('')}
+       <button data-fe="grid" aria-pressed="${ED.grid}">${ic('grid2',16)} Grade</button></div>
+      <p class="muted" style="font-size:.78rem" id="feHint"></p>
+      <div class="row" style="gap:8px"><button class="btn ghost sm" data-fe="undo">${ic('undo',16)} Desfazer</button><button class="btn ghost sm" data-fe="clear">Limpar</button><span class="muted" style="font-size:.78rem;margin-left:auto" id="feCount"></span></div>`}
+   </div>`;
+  if(g){$('#feMov').onchange=e=>{ED.mov=e.target.value;edVal(true)};$('#feLado').onchange=e=>{ED.lado=e.target.value};$('#feVal').oninput=e=>{ED.valor=e.target.value;ED.autoV=false}}
+  edSize();edDraw();
+  const cv=$('#fedCv');cv.addEventListener('pointerdown',edDown);cv.addEventListener('pointermove',edMove);cv.addEventListener('pointerup',edUp);cv.addEventListener('pointercancel',edUp);
+}
+function edSize(){const st=$('#fedStage'),cv=$('#fedCv');if(!st||!cv)return;const sw=st.clientWidth-16,sh=st.clientHeight-16,iw=ED.img.naturalWidth,ih=ED.img.naturalHeight,s=Math.min(sw/iw,sh/ih);
+  ED.W=Math.max(50,Math.round(iw*s));ED.H=Math.max(50,Math.round(ih*s));const dpr=devicePixelRatio||1;cv.width=ED.W*dpr;cv.height=ED.H*dpr;cv.style.width=ED.W+'px';cv.style.height=ED.H+'px'}
+function edDraw(){const cv=$('#fedCv');if(!cv)return;const dpr=devicePixelRatio||1,ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);
+  drawAnnot(ctx,ED.img,cv.width,cv.height,ED.shapes,{grid:ED.grid,pend:ED.pend});
+  const need=ED.tool==='ang'?3:2,h=$('#feHint'),n=ED.pend.length;
+  if(h)h.textContent=ED.opt.readonly?'Somente leitura.':ED.mode==='gonio'?(ED.shapes.length?`Ângulo medido: ${r0(shapeVal(ED.shapes[0],ED.img.naturalWidth,ED.img.naturalHeight))}°. Arraste os pontos para ajustar.`:['Toque no ponto do segmento fixo (proximal).','Agora no eixo da articulação (vértice).','Agora no segmento que se move (distal).'][n]||'')
+    :ED.tool==='ang'?['Toque no primeiro ponto.','Toque no vértice do ângulo.','Toque no terceiro ponto.'][n]:ED.tool==='hor'?(n?'Toque no ponto do outro lado (ex.: outro ombro).':'Toque num ponto (ex.: acrômio direito). Mede a inclinação em relação ao horizontal.'):(n?'Toque no segundo ponto.':'Toque num ponto (ex.: lóbulo da orelha). Mede o desvio em relação à vertical.');
+  const c=$('#feCount');if(c)c.textContent=ED.shapes.length?ED.shapes.length+' marcação'+(ED.shapes.length>1?'ões':''):'';
+}
+function edVal(force){if(ED.mode!=='gonio'||!ED.shapes.length)return;const raw=shapeVal(ED.shapes[0],ED.img.naturalWidth,ED.img.naturalHeight);if(force||ED.valor===''||ED.autoV){ED.valor=String(r0(conv(ED.mov,raw)));ED.autoV=true;const i=$('#feVal');if(i)i.value=ED.valor}}
+function edPos(e){const r=$('#fedCv').getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+function edDown(e){if(ED.opt.readonly)return;e.preventDefault();const p=edPos(e),tol=22/ED.W;
+  for(let i=ED.shapes.length-1;i>=0;i--)for(let j=0;j<ED.shapes[i].p.length;j++){const q=ED.shapes[i].p[j];if(Math.hypot((q[0]-p[0]),(q[1]-p[1])*ED.H/ED.W)<tol){ED.drag=[i,j];e.target.setPointerCapture(e.pointerId);return}}
+  ED.pend.push(p);const need=ED.tool==='ang'?3:2;
+  if(ED.pend.length>=need){const s={t:ED.tool,p:ED.pend};ED.pend=[];if(ED.mode==='gonio')ED.shapes=[s];else ED.shapes.push(s);ED.autoV=true;edVal(true)}
+  edDraw();
+}
+function edMove(e){if(!ED.drag)return;const p=edPos(e);ED.shapes[ED.drag[0]].p[ED.drag[1]]=[Math.max(0,Math.min(1,p[0])),Math.max(0,Math.min(1,p[1]))];edVal(false);edDraw()}
+function edUp(){ED.drag=null}
+async function edIA(){
+  toast('Procurando os pontos do corpo...');
+  try{await loadPose();await poseMode('IMAGE');const r=POSE.detect(ED.img);await poseMode('VIDEO');const lm=r.landmarks&&r.landmarks[0];
+    if(!lm){toast('Não encontrei o corpo na foto. Marque à mão.');return}
+    const m=MV(ED.mov);if(!m[5]){toast('Este movimento não tem marcação automática. Marque os 3 pontos à mão.');return}
+    const P=m[5].map(k=>lm[LM[k][ED.lado==='E'?0:1]]);ED.shapes=[{t:'ang',p:P.map(p=>[p.x,p.y])}];ED.pend=[];edVal(true);edDraw();toast('Pontos marcados. Confira e ajuste se precisar.');
+  }catch(e){toast('Não foi possível usar a IA agora')}
+}
+function edClose(){const e=$('#fed');if(e)e.remove()}
+async function edDone(){
+  if(ED.opt.readonly){edClose();return}
+  if(ED.mode==='gonio'){
+    if(!ED.shapes.length){toast('Marque os 3 pontos do ângulo');return}
+    const v=num(ED.valor);if(v===null){toast('Informe a amplitude');return}
+    const raw=r0(shapeVal(ED.shapes[0],ED.img.naturalWidth,ED.img.naturalHeight)),thumb=await annotThumb(ED.src,ED.shapes,480);
+    const out={mov:ED.mov,lado:ED.lado,valor:r0(v),bruto:raw,metodo:'foto',thumb,shapes:ED.shapes};edClose();ED.opt.onDone&&ED.opt.onDone(out);return}
+  const thumb=await annotThumb(ED.src,ED.shapes,420),out={shapes:ED.shapes,thumb};edClose();ED.opt.onDone&&ED.opt.onDone(out);
+}
+window.addEventListener('resize',()=>{if($('#fed')){edSize();edDraw()}});
+
+/* ---------- telas ---------- */
+const head=(eyebrow,title,back)=>`<div class="top"><div class="row" style="gap:12px;flex-wrap:nowrap;min-width:0">${back?`<button class="iconbtn" data-fx="${back}" aria-label="Voltar">${ic('back')}</button>`:''}<div class="hello" style="min-width:0"><div class="eyebrow">${eyebrow}</div><h2 style="overflow-wrap:anywhere">${title}</h2></div></div><button class="iconbtn" id="openCfg" aria-label="Ajustes">${ic('gear')}</button></div>`;
+const more=(n,shown,act)=>n>shown?`<button class="btn ghost wide" data-fx="${act}">Ver mais (${n-shown})</button>`:'';
+const evaChips=(key,val,attr='data-fk')=>`<div class="evarow">${[...Array(11)].map((_,i)=>`<button type="button" data-feva="${key}" data-v="${i}" aria-pressed="${val===i}">${i}</button>`).join('')}</div>`;
+const chipsMulti=(key,opts,sel)=>`<div class="chips" style="flex-wrap:wrap">${opts.map(o=>`<button type="button" class="chip" data-fmul="${key}" data-v="${esc(o)}" aria-pressed="${(sel||[]).includes(o)}">${esc(o)}</button>`).join('')}</div>`;
+const fld=(lab,key,val,ph='',type='text',attr='data-fk')=>`<label class="fld">${lab}<input type="${type}" ${attr}="${key}" value="${esc(val??'')}" placeholder="${esc(ph)}"></label>`;
+const area=(lab,key,val,ph='',attr='data-fk')=>`<label class="fld">${lab}<textarea ${attr}="${key}" rows="3" placeholder="${esc(ph)}">${esc(val??'')}</textarea></label>`;
+const pct=(v,ref)=>ref?Math.round(v/ref*100):null;
+const evaCls=v=>v==null?'none':v<=3?'ok':v<=6?'mid':'low';
+
+function nav(navEl){
+  const items=[['pacientes','user','Pacientes'],['protocolos','clip','Protocolos'],['camera','cam','Câmera'],...(ROLE.admin?[['fequipe','gear','Equipe']]:[])];
+  navEl.style.gridTemplateColumns=`repeat(${items.length},1fr)`;
+  navEl.innerHTML=items.map(([k,i,l])=>`<button data-tab="${k}">${ic(i)} ${l}</button>`).join('');
+}
+function render(){
+  init();const navEl=document.querySelector('nav.tabs');navEl.hidden=false;document.body.classList.add('fmode');
+  let html;
+  if(!S.loaded)html='<div class="empty" style="min-height:60vh;align-content:center">Carregando...</div>';
+  else if(tab==='paciente'&&S.cur)html=S.pedit&&S.pedit.ctx==='pac'?vPEdit():vPac();
+  else if(tab==='protocolos')html=S.pedit&&S.pedit.ctx==='mod'?vPEdit():vModelos();
+  else if(tab==='camera')html=vCamera();
+  else if(tab==='fequipe'&&ROLE.admin)html=vEquipeF();
+  else if(tab==='pacForm'&&S.form&&S.form.kind==='pac')html=vPacForm();
+  else{if(tab!=='pacientes')tab='pacientes';html=vPacientes()}
+  $('#app').innerHTML=html;
+  const cur=['paciente','pacForm'].includes(tab)?'pacientes':tab;
+  navEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===cur?'page':'false'));
+}
+function goT(t){tab=t;render();scrollTo(0,0)}
+
+/* pacientes */
+function vPacientes(){
+  const q=norm(S.q.trim()),list=S.pac.filter(p=>!q||norm(p.nome+' '+p.email).includes(q)),vis=list.slice(0,S.show);
+  const fNm=u=>u==='admin'?'você':((S.fisios.find(f=>f.user===u)||{}).nome||u);
+  const ativos=S.pac.filter(p=>p.fisioProt>0).length,semana=S.pac.filter(p=>p.fisioUlt&&Date.now()-p.fisioUlt<7*DAY).length;
+  return `<div class="stack">${head(ROLE.admin?'Administrador · Fisioterapia':'Fisioterapia'+(ROLE.crefito?' · CREFITO '+esc(ROLE.crefito):''),'Pacientes')}
+   <div class="stats"><div><b>${S.pac.length}</b><span>pacientes</span></div><div><b>${ativos}</b><span>com protocolo ativo</span></div><div><b>${semana}</b><span>atendidos na semana</span></div></div>
+   ${S.pac.length>6?`<input class="search" id="fxQ" type="search" placeholder="Buscar paciente" value="${esc(S.q)}">`:''}
+   <div class="fgrid">${vis.length?vis.map(p=>{const id=IDADE(p.nascimento);
+     return `<button class="panel atl" data-fpac="${esc(p.email)}"><span class="av">${esc(firstName(p.nome).slice(0,1).toUpperCase()||'?')}</span>
+      <span style="min-width:0;display:grid;gap:3px"><b>${esc(p.nome||p.email)}</b><span class="muted" style="font-size:.78rem">${id?id+' anos':'idade não informada'}${p.treinadorUser?' · também treina no app':''}${ROLE.admin?' · fisio: '+esc(fNm(p.fisioUser)):''}</span>
+      <span style="font-size:.8rem">${p.fisioUlt?`Última sessão: <span class="${Date.now()-p.fisioUlt>14*DAY?'warnc':'acc'}">${agoDias(p.fisioUlt)}</span>`:'<span class="muted">Sem sessão registrada</span>'}</span></span>
+      <span class="pill ${p.fisioProt>0?'ok':'none'}">${p.fisioProt>0?'protocolo ativo':'sem protocolo'}</span></button>`}).join('')
+     :`<div class="panel empty" style="grid-column:1/-1"><h3>${S.pac.length?'Nenhum paciente encontrado':'Nenhum paciente cadastrado'}</h3><p>Cadastre o paciente e o app cria o usuário e a senha dele. Ele entra no MeuTreino e vê o protocolo de exercícios em casa.</p></div>`}</div>
+   ${more(list.length,S.show,'morePac')}
+   <button class="btn wide" data-fx="newPac">${ic('plus',18)} Cadastrar paciente</button>
+   ${ROLE.admin?`<button class="btn ghost wide" data-fx="vincular">${ic('link',18)} Vincular aluno do MeuTreino à fisioterapia</button>`:''}</div>`;
+}
+function vPacForm(){
+  const f=S.form,isNew=!f.email0;
+  const fisOpts=[['admin',(ROLE.nome||'Administrador')+' (você)'],...S.fisios.filter(x=>x.ativo!==false).map(x=>[x.user,x.nome||x.user])];
+  return `<div class="stack">${head(isNew?'Novo paciente':'Editar cadastro',isNew?'Cadastrar paciente':esc(f.nome),isNew?'backList':'backPac')}
+   <section class="panel stack"><h3>Dados pessoais</h3>
+    ${fld('Nome completo','nome',f.nome,'ex.: Ana Souza')}
+    <div class="fields">${fld('Nascimento','nascimento',f.nascimento,'','date')}
+     <label class="fld">Sexo<select data-fk="sexo">${['','Feminino','Masculino','Outro'].map(o=>`<option ${f.sexo===o?'selected':''} value="${o}">${o||'Não informar'}</option>`).join('')}</select></label>
+     ${fld('Telefone / WhatsApp','telefone',f.telefone,'(16) 90000-0000','tel')}${fld('Profissão','profissao',f.profissao,'')}
+     <label class="fld">Dominância<select data-fk="dominancia">${['','Destro','Canhoto','Ambidestro'].map(o=>`<option ${f.dominancia===o?'selected':''} value="${o}">${o||'Não informar'}</option>`).join('')}</select></label>
+     ${fld('Altura (cm)','altura',f.altura,'','text')}</div>
+    ${area('Observações','obs',f.obs,'Convênio, encaminhamento, cuidados')}</section>
+   ${ROLE.admin?`<section class="panel stack"><h3>Equipe</h3><div class="fields">
+     <label class="fld">Fisioterapeuta responsável<select data-fk="fisioUser">${fisOpts.map(([u,n])=>`<option value="${esc(u)}" ${f.fisioUser===u?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+     <label class="fld">Treinador (opcional)<select data-fk="treinadorUser"><option value="">Sem treinador</option><option value="admin" ${f.treinadorUser==='admin'?'selected':''}>Você</option>${S.treinadores.map(t=>`<option value="${esc(t.user)}" ${f.treinadorUser===t.user?'selected':''}>${esc(t.nome||t.user)}</option>`).join('')}</select></label></div>
+     <p class="muted" style="font-size:.8rem">Com treinador, o paciente também recebe os treinos de academia no mesmo app.</p></section>`:''}
+   ${isNew?`<section class="panel stack"><h3>Acesso do paciente</h3><div class="fields">
+     <label class="fld">Usuário<input data-fk="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" value="${esc(f.user)}" placeholder="ex.: ana.souza"></label>
+     <label class="fld">Senha provisória<input data-fk="pass" autocomplete="off" maxlength="30" value="${esc(f.pass)}"></label></div>
+     <p class="muted" style="font-size:.8rem">No primeiro acesso o paciente cria a própria senha.</p></section>`:''}
+   <button class="btn wide" data-fx="savePac">${isNew?'Cadastrar e criar acesso':'Salvar cadastro'}</button>
+   ${!isNew&&(ROLE.admin||!f.treinadorUser)?`<button class="btn ghost wide" data-fx="delPac">Excluir paciente</button>`:''}
+   ${!isNew&&ROLE.admin?`<button class="btn ghost wide" data-fx="unlinkPac">Tirar da fisioterapia (mantém o cadastro de treino)</button>`:''}</div>`;
+}
+
+/* ficha do paciente */
+const PTABS=[['resumo','Resumo'],['aval','Avaliação'],['post','Postural'],['gonio','Goniometria'],['prot','Protocolos'],['evol','Evolução'],['ficha','Cadastro']];
+function vPac(){
+  const p=S.cur,id=IDADE(p.nascimento);
+  let body;const f=S.form;
+  if(f&&f.kind==='av')body=vAvForm();else if(f&&f.kind==='po')body=vPoForm();else if(f&&f.kind==='ev')body=vEvForm();
+  else body=({resumo:tResumo,aval:tAval,post:tPost,gonio:tGonio,prot:tProt,evol:tEvol,ficha:tFicha}[S.pTab]||tResumo)();
+  return `<div class="stack">${head([id?id+' anos':'',p.telefone?esc(p.telefone):''].filter(Boolean).join(' · ')||'Paciente',esc(p.nome||p.email),'backList')}
+   ${f&&['av','po','ev'].includes(f.kind)?'':`<div class="ftabs" role="tablist">${PTABS.map(([k,l])=>`<button role="tab" data-fpt="${k}" aria-pressed="${S.pTab===k}">${l}</button>`).join('')}</div>`}
+   ${body}</div>`;
+}
+function tResumo(){
+  const p=S.cur,av=p.av[0],ev=[...p.ev].sort((a,b)=>a.ts-b.ts).slice(-12),pr=p.pr.filter(x=>x.ativo!==false);
+  const rg14=p.rg.filter(r=>Date.now()-r.ts<14*DAY);
+  const pts=ev.map(e=>({y:e.evaD!=null?e.evaD:e.evaA,lab:fmtD(e.ts)})).filter(x=>x.y!=null);
+  const last={};p.med.forEach(m=>{const k=m.mov+'|'+m.lado;if(!last[k])last[k]=m});const lm=Object.values(last).slice(0,6);
+  return `<div class="fgrid2">
+   <section class="panel stack"><div class="sec-h"><h3>Quadro clínico</h3><button class="link" data-fpt="aval">Abrir</button></div>
+    ${av?`<p><b>${esc(av.queixa||'Sem queixa registrada')}</b></p>${av.diagnostico?`<p class="muted" style="font-size:.85rem">${esc(av.diagnostico)}</p>`:''}
+     <div class="row">${av.eva!=null?`<span class="pill ${evaCls(av.eva)}">dor ${av.eva}/10 na avaliação</span>`:''}${(av.regioes||[]).slice(0,4).map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div>
+     <p class="muted" style="font-size:.78rem">Avaliação de ${dBR(av.data)}</p>`:'<p class="muted">Nenhuma avaliação ainda.</p><button class="btn sm" data-fx="newAv">Fazer avaliação</button>'}</section>
+   <section class="panel stack"><div class="sec-h"><h3>Dor ao longo das sessões</h3><button class="link" data-fpt="evol">Evolução</button></div>
+    ${pts.length>=2?lineChart(pts,{unit:'/10',h:160}):pts.length?`<p>Última dor registrada: <b>${pts[0].y}/10</b></p>`:'<p class="muted">Registre as sessões em Evolução para ver o gráfico.</p>'}</section>
+   <section class="panel stack"><div class="sec-h"><h3>Protocolo em casa</h3><button class="link" data-fpt="prot">Protocolos</button></div>
+    ${pr.length?pr.map(x=>`<div class="trow"><span style="min-width:0"><b>${esc(x.nome)}</b><div class="muted" style="font-size:.78rem">${x.ex.length} exercícios · ${esc(x.freq||'?')}x por semana</div></span><span class="pill ${rg14.filter(r=>r.prot===x.id).length?'ok':'none'}">${rg14.filter(r=>r.prot===x.id).length} em 14 dias</span></div>`).join('')
+     :'<p class="muted">Nenhum protocolo ativo.</p><button class="btn sm" data-fx="newProt">Montar protocolo</button>'}</section>
+   <section class="panel stack"><div class="sec-h"><h3>Amplitude articular</h3><button class="link" data-fpt="gonio">Goniometria</button></div>
+    ${lm.length?lm.map(m=>{const ref=MV(m.mov)[3],pc=pct(m.valor,ref);return `<div class="trow"><span style="min-width:0"><b>${esc(movNm(m.mov))}</b> <span class="muted">${ladoNm(m.lado)}</span><div class="muted" style="font-size:.78rem">${dBR(m.data)} · ${m.metodo==='ia'?'IA':'foto'}</div></span><span class="pill ${pc>=90?'ok':pc>=70?'mid':'low'}">${m.valor}° · ${pc}%</span></div>`}).join('')
+     :'<p class="muted">Sem medidas ainda.</p>'}
+    <div class="row"><button class="btn ghost sm" data-fx="iaCam">${ic('ai',16)} Medir com IA</button><button class="btn ghost sm" data-fx="gFoto">${ic('angle',16)} Medir por foto</button></div></section>
+  </div>
+  <div class="row"><button class="btn" data-fx="newEv">${ic('note',18)} Registrar sessão</button><button class="btn ghost" data-fx="report">${ic('print',18)} Relatório para imprimir ou PDF</button></div>`;
+}
+/* avaliação */
+function tAval(){
+  const L=S.cur.av,vis=L.slice(0,S.showAv);
+  return `<button class="btn wide" data-fx="newAv">${ic('plus',18)} Nova avaliação</button>
+   ${vis.length?vis.map(a=>{const o=S.open['av'+a.id];return `<section class="panel stack"><button class="sec-h" data-fopen="av${a.id}" style="background:none;border:0;padding:0;text-align:left;color:inherit;width:100%"><span style="min-width:0"><span class="eyebrow">${dBR(a.data)}${a.por?' · '+esc(a.por):''}</span><h3 style="margin-top:4px">${esc(a.queixa||'Avaliação')}</h3></span>${a.eva!=null?`<span class="pill ${evaCls(a.eva)}">dor ${a.eva}/10</span>`:''}</button>
+     ${o?avDetail(a)+`<div class="row"><button class="btn ghost sm" data-fedit="av" data-id="${a.id}">Editar</button><button class="btn ghost sm" data-fdel="av" data-id="${a.id}">Excluir</button></div>`:`<button class="link" data-fopen="av${a.id}" style="justify-self:start">Ver detalhes</button>`}</section>`}).join('')
+   :'<div class="panel empty"><h3>Sem avaliações</h3><p>A avaliação reúne queixa, história, dor, testes especiais, força e o diagnóstico cinético-funcional.</p></div>'}
+   ${more(L.length,S.showAv,'moreAv')}`;
+}
+function avDetail(a){
+  const row=(l,v)=>v?`<div><div class="eyebrow">${l}</div><p style="white-space:pre-wrap">${esc(v)}</p></div>`:'';
+  return `<div class="stack" style="gap:10px">${row('História da doença atual',a.hda)}${row('Antecedentes e cirurgias',a.historico)}${row('Medicamentos',a.medicamentos)}${row('Exames',a.exames)}
+   ${(a.regioes||[]).length?`<div><div class="eyebrow">Local da dor</div><div class="row" style="margin-top:4px">${a.regioes.map(r=>`<span class="tag">${esc(r)}</span>`).join('')}</div></div>`:''}
+   ${(a.tipoDor||[]).length?row('Característica da dor',a.tipoDor.join(', ')):''}${row('Piora com',a.piora)}${row('Melhora com',a.melhora)}
+   ${(a.testes||[]).length?`<div><div class="eyebrow">Testes especiais</div>${a.testes.map(t=>`<div class="trow"><span>${esc(t.nome)} <span class="muted">${esc(t.lado||'')}</span></span><span class="pill ${t.res==='+'?'low':'ok'}">${t.res==='+'?'positivo':'negativo'}</span></div>`).join('')}</div>`:''}
+   ${(a.forca||[]).length?`<div><div class="eyebrow">Força muscular (Oxford)</div>${a.forca.map(t=>`<div class="trow"><span>${esc(t.grupo)} <span class="muted">${esc(t.lado||'')}</span></span><b>${esc(t.grau)}/5</b></div>`).join('')}</div>`:''}
+   ${row('Funcionalidade',a.funcional)}${row('Diagnóstico cinético-funcional',a.diagnostico)}${row('Objetivos de curto prazo',a.objCurto)}${row('Objetivos de longo prazo',a.objLongo)}${row('Conduta planejada',a.conduta)}</div>`;
+}
+function newAv(base){S.form=base?JSON.parse(JSON.stringify({...base,kind:'av'})):{kind:'av',data:hoje(),eva:null,regioes:[],tipoDor:[],testes:[],forca:[],tNome:TESTES[0],tLado:'D',tRes:'+',fGrupo:'',fLado:'D',fGrau:'5'}}
+function vAvForm(){
+  const f=S.form;
+  return `<div class="stack">
+   <div class="row between"><h2>${f.id?'Editar avaliação':'Nova avaliação'}</h2><button class="btn ghost sm" data-fx="cancelForm">Cancelar</button></div>
+   <section class="panel stack"><h3>Anamnese</h3>${fld('Data','data',f.data,'','date')}
+    ${area('Queixa principal','queixa',f.queixa,'Nas palavras do paciente')}${area('História da doença atual','hda',f.hda,'Início, mecanismo, evolução')}
+    ${area('Antecedentes e cirurgias','historico',f.historico)}<div class="fields">${area('Medicamentos','medicamentos',f.medicamentos)}${area('Exames de imagem','exames',f.exames)}</div></section>
+   <section class="panel stack"><h3>Dor</h3><div class="eyebrow">Intensidade (EVA 0 a 10)</div>${evaChips('eva',f.eva)}
+    <div class="eyebrow">Local</div>${chipsMulti('regioes',REGIOES,f.regioes)}
+    <div class="eyebrow">Característica</div>${chipsMulti('tipoDor',TIPO_DOR,f.tipoDor)}
+    <div class="fields">${fld('Piora com','piora',f.piora,'ex.: subir escada')}${fld('Melhora com','melhora',f.melhora,'ex.: repouso')}</div></section>
+   <section class="panel stack"><h3>Testes especiais</h3>
+    ${(f.testes||[]).map((t,i)=>`<div class="trow"><span>${esc(t.nome)} <span class="muted">${esc(t.lado)}</span></span><span class="row" style="gap:6px"><span class="pill ${t.res==='+'?'low':'ok'}">${t.res==='+'?'positivo':'negativo'}</span><button class="btn ghost sm" data-frm="testes" data-i="${i}" aria-label="Remover">${ic('close',14)}</button></span></div>`).join('')}
+    <div class="fields" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)"><label class="fld">Teste<select data-fk="tNome">${TESTES.map(t=>`<option ${f.tNome===t?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label class="fld">Lado<select data-fk="tLado">${['D','E','Bilateral'].map(o=>`<option ${f.tLado===o?'selected':''}>${o}</option>`).join('')}</select></label>
+     <label class="fld">Resultado<select data-fk="tRes"><option value="+" ${f.tRes==='+'?'selected':''}>Positivo</option><option value="-" ${f.tRes==='-'?'selected':''}>Negativo</option></select></label></div>
+    <button class="btn ghost sm" data-fx="addTeste" style="justify-self:start">${ic('plus',16)} Adicionar teste</button></section>
+   <section class="panel stack"><h3>Força muscular (escala de Oxford)</h3>
+    ${(f.forca||[]).map((t,i)=>`<div class="trow"><span>${esc(t.grupo)} <span class="muted">${esc(t.lado)}</span></span><span class="row" style="gap:6px"><b>${esc(t.grau)}/5</b><button class="btn ghost sm" data-frm="forca" data-i="${i}" aria-label="Remover">${ic('close',14)}</button></span></div>`).join('')}
+    <div class="fields" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)"><label class="fld">Grupo muscular<input data-fk="fGrupo" list="fxGrupos" value="${esc(f.fGrupo||'')}" placeholder="ex.: Extensores de joelho"></label>
+     <label class="fld">Lado<select data-fk="fLado">${['D','E','Bilateral'].map(o=>`<option ${f.fLado===o?'selected':''}>${o}</option>`).join('')}</select></label>
+     <label class="fld">Grau<select data-fk="fGrau">${['0','1','2','3','4','5'].map(o=>`<option ${f.fGrau===o?'selected':''}>${o}</option>`).join('')}</select></label></div>
+    <datalist id="fxGrupos">${GRUPOS_F.map(g=>`<option value="${g}">`).join('')}</datalist>
+    <button class="btn ghost sm" data-fx="addForca" style="justify-self:start">${ic('plus',16)} Adicionar grupo</button></section>
+   <section class="panel stack"><h3>Conclusão</h3>${area('Funcionalidade','funcional',f.funcional,'Limitações nas atividades, marcha, trabalho, esporte')}
+    ${area('Diagnóstico cinético-funcional','diagnostico',f.diagnostico)}<div class="fields">${area('Objetivos de curto prazo','objCurto',f.objCurto)}${area('Objetivos de longo prazo','objLongo',f.objLongo)}</div>
+    ${area('Conduta planejada','conduta',f.conduta)}</section>
+   <button class="btn wide" data-fx="saveAv">Salvar avaliação</button></div>`;
+}
+/* postural */
+function tPost(){
+  const L=S.cur.po,vis=L.slice(0,S.showPo),cmp=S.cmp&&L.find(x=>x.id===S.cmp[0])&&L.find(x=>x.id===S.cmp[1]);
+  return `<button class="btn wide" data-fx="newPo">${ic('posture',18)} Nova avaliação postural</button>
+   ${cmp?vCompare(L.find(x=>x.id===S.cmp[0]),L.find(x=>x.id===S.cmp[1])):''}
+   ${vis.length?vis.map((a,i)=>{const prev=L[i+1];return `<section class="panel stack"><div class="sec-h"><span><span class="eyebrow">${dBR(a.data)}${a.por?' · '+esc(a.por):''}</span><h3 style="margin-top:4px">Avaliação postural</h3></span>
+     <span class="row" style="gap:6px">${prev?`<button class="btn ghost sm" data-fcmp="${a.id}" data-prev="${prev.id}">Comparar com ${dBR(prev.data)}</button>`:''}</span></div>
+     <div class="fthumbs">${VISTAS.map(([k,l])=>{const v=(a.vistas||{})[k];return v&&v.thumb?`<button class="fthumb" data-fview="${a.id}" data-v="${k}" aria-label="Abrir ${l}"><img src="${v.thumb}" alt="${l}"></button>`:`<span class="fthumb">${l}<br>sem foto</span>`}).join('')}</div>
+     ${VISTAS.map(([k,l])=>{const v=(a.vistas||{})[k];if(!v)return'';const ms=(v.medidas||[]);return (v.achados||[]).length||ms.length?`<div><div class="eyebrow">${l}</div><div class="row" style="margin-top:4px">${(v.achados||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${ms.map(m=>`<span class="pill none">${esc(m)}</span>`).join('')}</div></div>`:''}).join('')}
+     ${a.obs?`<p class="muted" style="white-space:pre-wrap">${esc(a.obs)}</p>`:''}
+     <div class="row"><button class="btn ghost sm" data-fedit="po" data-id="${a.id}">Editar</button><button class="btn ghost sm" data-fdel="po" data-id="${a.id}">Excluir</button></div></section>`}).join('')
+   :'<div class="panel empty"><h3>Sem avaliação postural</h3><p>Tire as fotos de frente, de costas e dos dois perfis com a grade de alinhamento. Depois marque pontos para medir nivelamentos e ângulos.</p></div>'}
+   ${more(L.length,S.showPo,'morePo')}`;
+}
+function vCompare(a,b){
+  return `<section class="panel stack" style="border-color:#23463B"><div class="sec-h"><h3>Comparação</h3><button class="btn ghost sm" data-fx="closeCmp">Fechar</button></div>
+   ${VISTAS.map(([k,l])=>{const va=(a.vistas||{})[k],vb=(b.vistas||{})[k];if(!va&&!vb)return'';
+     return `<div class="stack" style="gap:6px"><div class="eyebrow">${l}</div><div class="fcmp"><figure>${vb&&vb.thumb?`<img src="${vb.thumb}" alt="">`:'<span class="fthumb">sem foto</span>'}<figcaption>${dBR(b.data)}</figcaption></figure><figure>${va&&va.thumb?`<img src="${va.thumb}" alt="">`:'<span class="fthumb">sem foto</span>'}<figcaption>${dBR(a.data)}</figcaption></figure></div>
+      <div class="fcmp" style="font-size:.78rem"><div>${((vb||{}).medidas||[]).map(esc).join('<br>')||'<span class="muted">sem medidas</span>'}</div><div>${((va||{}).medidas||[]).map(esc).join('<br>')||'<span class="muted">sem medidas</span>'}</div></div></div>`}).join('')}</section>`;
+}
+function medidasTxt(shapes,W,H){return(shapes||[]).map(s=>`${SHAPE_NM[s.t]}: ${r0(shapeVal(s,W,H)*10)/10}°`)}
+function newPo(base){S.form=base?{kind:'po',id:base.id,ts:base.ts,data:base.data,obs:base.obs||'',vistas:JSON.parse(JSON.stringify(base.vistas||{}))}:{kind:'po',data:hoje(),obs:'',vistas:{}}}
+function vPoForm(){
+  const f=S.form;
+  return `<div class="stack"><div class="row between"><h2>${f.id?'Editar avaliação postural':'Avaliação postural'}</h2><button class="btn ghost sm" data-fx="cancelForm">Cancelar</button></div>
+   ${fld('Data','data',f.data,'','date')}
+   ${VISTAS.map(([k,l])=>{const v=f.vistas[k]||{};const has=v.src||v.foto;
+     return `<section class="panel stack"><div class="sec-h"><h3>${l}</h3>${has?`<button class="link" data-fpo="rm" data-v="${k}">Remover foto</button>`:''}</div>
+      <div class="fpostrow">${has?`<button class="fthumb" data-fpo="edit" data-v="${k}" aria-label="Marcar pontos">${v.thumb||v.src?`<img src="${v.thumb||v.src}" alt="${l}">`:'abrir'}</button>`:`<span class="fthumb">${ic('posture',28)}</span>`}
+       <div class="stack" style="gap:8px;min-width:0">${has?`<button class="btn sm" data-fpo="edit" data-v="${k}">${ic('angle',16)} Marcar pontos e medir</button>${(v.medidas||[]).length?`<div class="row">${v.medidas.map(m=>`<span class="pill none">${esc(m)}</span>`).join('')}</div>`:''}`
+        :`<button class="btn sm" data-fpo="cam" data-v="${k}">${ic('cam',16)} Tirar foto com grade</button><button class="btn ghost sm" data-fpo="gal" data-v="${k}">${ic('img',16)} Escolher da galeria</button>`}</div></div>
+      <div class="eyebrow">Achados</div>${chipsMulti('vistas.'+k+'.achados',ACHADOS[k],v.achados)}</section>`}).join('')}
+   ${area('Observações','obs',f.obs)}
+   <button class="btn wide" data-fx="savePo">Salvar avaliação postural</button></div>`;
+}
+/* goniometria */
+function tGonio(){
+  const L=S.cur.med,groups={};L.forEach(m=>{const k=m.mov+'|'+m.lado;(groups[k]=groups[k]||[]).push(m)});
+  const keys=Object.keys(groups),vis=keys.slice(0,S.showMed);
+  return `<div class="fgrid2"><button class="panel tool" data-fx="iaCam"><span class="ti">${ic('ai')}</span><span><b>Medir com IA</b><span class="muted">Câmera ao vivo marca o corpo e mede o ângulo máximo</span></span></button>
+    <button class="panel tool" data-fx="gFoto"><span class="ti">${ic('angle')}</span><span><b>Medir por foto</b><span class="muted">Tire ou escolha a foto e marque os 3 pontos</span></span></button>
+    <button class="panel tool" data-fx="gMan"><span class="ti">${ic('note')}</span><span><b>Lançar valor</b><span class="muted">Medida feita com goniômetro manual</span></span></button></div>
+   ${S.form&&S.form.kind==='gm'?vGmForm():''}
+   ${vis.length?vis.map(k=>{const arr=groups[k],m=arr[0],ref=MV(m.mov)[3],pc=pct(m.valor,ref),prev=arr[1],o=S.open['g'+k];
+     const pts=[...arr].reverse().map(x=>({y:x.valor,lab:fmtD(x.ts)}));
+     return `<section class="panel stack"><button class="sec-h" data-fopen="g${esc(k)}" style="background:none;border:0;padding:0;text-align:left;color:inherit;width:100%">
+       <span style="min-width:0"><b>${esc(movNm(m.mov))}</b> <span class="muted">${ladoNm(m.lado)}</span><div class="muted" style="font-size:.78rem">referência ${ref}° · ${arr.length} medida${arr.length>1?'s':''}${prev?` · antes ${prev.valor}° (${m.valor-prev.valor>=0?'+':''}${m.valor-prev.valor}°)`:''}</div></span>
+       <span class="pill ${pc>=90?'ok':pc>=70?'mid':'low'}">${m.valor}° · ${pc}%</span></button>
+      ${o?`${pts.length>=2?lineChart(pts,{unit:'°',h:150}):''}${arr.map(x=>`<div class="gmrow">${x.thumb?`<button class="gmth" data-fthumb="${x.id}"><img src="${x.thumb}" alt=""></button>`:`<span class="gmth">${ic(x.metodo==='ia'?'ai':'angle',18)}</span>`}<span style="min-width:0"><b>${x.valor}°</b> <span class="muted" style="font-size:.78rem">${dBR(x.data)} · ${x.metodo==='ia'?'IA ao vivo':x.metodo==='foto'?'foto':'goniômetro'}${x.bruto!=null?' · ângulo medido '+x.bruto+'°':''}</span></span><button class="btn ghost sm" data-fdel="med" data-id="${x.id}" aria-label="Excluir">${ic('close',14)}</button></div>`).join('')}`:''}
+     </section>`}).join('')
+   :'<div class="panel empty"><h3>Sem medidas</h3><p>As medidas ficam agrupadas por movimento e lado, com a porcentagem da amplitude de referência e o histórico.</p></div>'}
+   ${more(keys.length,S.showMed,'moreMed')}
+   <p class="muted" style="font-size:.76rem">Referências da AAOS. A IA e a foto dão estimativas: confirme com goniômetro quando a decisão clínica depender do valor exato.</p>`;
+}
+function vGmForm(){const f=S.form;return `<section class="panel stack"><div class="sec-h"><h3>Lançar medida</h3><button class="btn ghost sm" data-fx="cancelForm">Cancelar</button></div>
+  <div class="fields"><label class="fld">Movimento<select data-fk="mov">${MOV.map(m=>`<option value="${m[0]}" ${f.mov===m[0]?'selected':''}>${m[1]} · ${m[2]}</option>`).join('')}</select></label>
+   <label class="fld">Lado<select data-fk="lado">${LADOS.map(l=>`<option value="${l[0]}" ${f.lado===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label>
+   ${fld('Amplitude (graus)','valor',f.valor,'ex.: 110','text')}${fld('Data','data',f.data,'','date')}</div>
+  <button class="btn" data-fx="saveGm">Salvar medida</button></section>`}
+/* protocolos do paciente */
+function tProt(){
+  const L=S.cur.pr,rg=S.cur.rg;
+  return `<button class="btn wide" data-fx="newProt">${ic('plus',18)} Montar protocolo</button>
+   ${L.length?L.map(p=>{const n7=rg.filter(r=>r.prot===p.id&&Date.now()-r.ts<7*DAY).length,o=S.open['pr'+p.id];
+     return `<section class="panel stack"><div class="sec-h"><span style="min-width:0"><span class="eyebrow">${esc(p.fase||'')}${p.inicio?' · desde '+dBR(p.inicio):''}${p.fim?' até '+dBR(p.fim):''}</span><h3 style="margin-top:4px">${esc(p.nome)}</h3></span>
+      <span class="pill ${p.ativo===false?'none':'ok'}">${p.ativo===false?'encerrado':'ativo'}</span></div>
+      ${p.objetivo?`<p class="muted" style="font-size:.85rem">${esc(p.objetivo)}</p>`:''}
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${p.ex.length}</b><span>exercícios</span></div><div><b>${esc(p.freq||'-')}x</b><span>por semana</span></div><div><b>${n7}</b><span>feitos em casa (7 dias)</span></div></div>
+      ${o?p.ex.map((e,i)=>exRow(e,i,false)).join(''):`<button class="link" data-fopen="pr${p.id}" style="justify-self:start">Ver exercícios</button>`}
+      ${o?rgList(rg.filter(r=>r.prot===p.id)):''}
+      <div class="row"><button class="btn ghost sm" data-fpe="${p.id}">Editar</button><button class="btn ghost sm" data-fptog="${p.id}">${p.ativo===false?'Reativar':'Encerrar'}</button><button class="btn ghost sm" data-fsavemod="${p.id}">Salvar como modelo</button><button class="btn ghost sm" data-fdel="pr" data-id="${p.id}">Excluir</button></div></section>`}).join('')
+   :'<div class="panel empty"><h3>Sem protocolo</h3><p>Monte os exercícios de casa com séries, repetições e vídeo. O paciente vê no app dele e marca o que fez.</p></div>'}`;
+}
+function rgList(L){if(!L.length)return '<p class="muted" style="font-size:.82rem">O paciente ainda não registrou nenhuma sessão em casa.</p>';const vis=L.slice(0,S.showRg);
+  return `<div><div class="eyebrow">Registros do paciente</div>${vis.map(r=>`<div class="trow"><span style="min-width:0">${dBR(r.data)} · ${(r.feitos||[]).length} exercícios${r.obs?`<div class="muted" style="font-size:.78rem">${esc(r.obs)}</div>`:''}</span>${r.eva!=null?`<span class="pill ${evaCls(r.eva)}">dor ${r.eva}/10</span>`:''}</div>`).join('')}${more(L.length,S.showRg,'moreRg')}</div>`}
+function exThumbF(e){const d=e.src==='lib'&&DBX&&DBX.map[e.id];return d?`<button class="fexth" data-dbx="${esc(e.id)}" aria-label="Ver ${esc(e.nome)}">${photo(d.imagens,d.nome)}</button>`:`<span class="fexth">${ic('dumb',22)}</span>`}
+function exRow(e,i,mine){return `<div class="fexrow">${exThumbF(e)}<div style="min-width:0"><b>${esc(e.nome)}</b><div class="muted" style="font-size:.8rem">${[e.series&&e.series+' séries',e.reps&&e.reps,e.carga&&'carga '+e.carga,e.descanso&&'descanso '+e.descanso].filter(Boolean).map(esc).join(' · ')}</div>${e.obs?`<div style="font-size:.8rem">${esc(e.obs)}</div>`:''}</div>
+  ${e.midia?`<button class="btn ghost sm" data-fvid="${esc(e.midia)}" data-u="${esc(mine?ROLE.user:S.cur.email)}">${ic('play',14)} Vídeo</button>`:''}</div>`}
+/* editor de protocolo (paciente ou modelo) */
+function newPE(ctx,base){const b=base?JSON.parse(JSON.stringify(base)):{};S.pedit={ctx,id:b.id&&!String(b.id).startsWith('b_')?b.id:null,nome:b.nome||'',fase:b.fase||'Fase 1',objetivo:b.objetivo||'',freq:b.freq||'3',inicio:b.inicio||hoje(),fim:b.fim||'',ativo:b.ativo!==false,
+  ex:(b.ex||[]).map(e=>({k:uid(),src:e.src||'livre',id:e.id||null,nome:e.nome||'',series:e.series||'',reps:e.reps||'',carga:e.carga||'',descanso:e.descanso||'',obs:e.obs||'',midia:ctx==='pac'?e.midia||null:null})),ts:b.ts||null,criado:b.criado||null}}
+function vPEdit(){
+  const p=S.pedit,pac=p.ctx==='pac';
+  return `<div class="stack">${head(pac?'Protocolo de '+esc(firstName(S.cur.nome)):'Modelo de protocolo',p.id?'Editar protocolo':'Novo protocolo',pac?'cancelPE':'cancelPE')}
+   <section class="panel stack">${fld('Nome do protocolo','nome',p.nome,'ex.: Joelho D · fortalecimento','text','data-pk')}
+    <div class="fields">${fld('Fase','fase',p.fase,'Fase 1','text','data-pk')}${fld('Vezes por semana','freq',p.freq,'3','text','data-pk')}
+     ${pac?fld('Início','inicio',p.inicio,'','date','data-pk')+fld('Fim (opcional)','fim',p.fim,'','date','data-pk'):''}</div>
+    ${area('Objetivo','objetivo',p.objetivo,'O que este protocolo busca','data-pk')}
+    ${!p.id&&!p.ex.length?`<button class="btn ghost sm" data-fx="useMod" style="justify-self:start">${ic('clip',16)} Começar de um modelo</button>`:''}</section>
+   <div class="sec-h"><h3>Exercícios (${p.ex.length})</h3></div>
+   ${p.ex.map((e,i)=>`<section class="panel stack fexed"><div class="fexrow" style="padding:0;border:0">${exThumbF(e)}<div style="min-width:0">${e.src==='lib'?`<b>${esc(e.nome)}</b><div class="muted" style="font-size:.76rem">da biblioteca de exercícios</div>`:`<input data-pk="ex.${i}.nome" value="${esc(e.nome)}" placeholder="Nome do exercício" style="width:100%">`}</div>
+     <span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn ghost sm" data-fmv="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="btn ghost sm" data-fmv="${i}" data-d="1" aria-label="Descer" ${i<p.ex.length-1?'':'disabled'}>↓</button><button class="btn ghost sm" data-frmex="${i}" aria-label="Remover">${ic('close',14)}</button></span></div>
+     <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${fld('Séries','ex.'+i+'.series',e.series,'3','text','data-pk')}${fld('Repetições ou tempo','ex.'+i+'.reps',e.reps,'12 ou 30 s','text','data-pk')}${fld('Carga','ex.'+i+'.carga',e.carga,'elástico verde','text','data-pk')}${fld('Descanso','ex.'+i+'.descanso',e.descanso,'60 s','text','data-pk')}</div>
+     ${fld('Orientação para o paciente','ex.'+i+'.obs',e.obs,'ex.: sem dor acima de 3/10','text','data-pk')}
+     ${pac?`<div class="row" style="gap:8px">${e.midia?`<button class="btn ghost sm" data-fvid="${esc(e.midia)}" data-u="${esc(S.cur.email)}">${ic('play',14)} Ver vídeo</button><button class="btn ghost sm" data-fvrm="${i}">Remover vídeo</button>`
+       :`<button class="btn ghost sm" data-fvrec="${i}">${ic('video',16)} Gravar vídeo</button><button class="btn ghost sm" data-fvgal="${i}">${ic('img',16)} Vídeo da galeria</button>`}</div>`:''}</section>`).join('')||'<div class="panel empty"><p>Adicione exercícios da biblioteca (com foto) ou escreva exercícios livres.</p></div>'}
+   <div class="row"><button class="btn ghost" data-fx="pickEx">${ic('grid',18)} Da biblioteca</button><button class="btn ghost" data-fx="addLivre">${ic('plus',18)} Exercício livre</button></div>
+   <button class="btn wide" data-fx="savePE">Salvar protocolo</button>
+   ${!pac&&p.id?'<button class="btn ghost wide" data-fx="delMod">Excluir modelo</button>':''}</div>`;
+}
+/* evolução */
+function tEvol(){
+  const L=S.cur.ev,vis=L.slice(0,S.showEv);
+  return `<button class="btn wide" data-fx="newEv">${ic('note',18)} Registrar sessão</button>
+   ${vis.length?vis.map(e=>{const o=S.open['ev'+e.id];return `<section class="panel stack"><button class="sec-h" data-fopen="ev${e.id}" style="background:none;border:0;padding:0;text-align:left;color:inherit;width:100%"><span style="min-width:0"><span class="eyebrow">${dBR(e.data)}${e.por?' · '+esc(e.por):''}</span><h3 style="margin-top:4px">${esc((e.tecnicas||[]).slice(0,3).join(', ')||'Sessão')}</h3></span>
+     <span class="row" style="gap:6px">${e.evaA!=null?`<span class="pill ${evaCls(e.evaA)}">${e.evaA}</span>`:''}${e.evaD!=null?`<span class="muted">→</span><span class="pill ${evaCls(e.evaD)}">${e.evaD}</span>`:''}</span></button>
+     ${o?`${[['S · Subjetivo',e.s],['O · Objetivo',e.o],['A · Avaliação',e.a],['P · Plano',e.p],['Observações',e.obs]].map(([l,v])=>v?`<div><div class="eyebrow">${l}</div><p style="white-space:pre-wrap">${esc(v)}</p></div>`:'').join('')}
+       <div class="row"><button class="btn ghost sm" data-fedit="ev" data-id="${e.id}">Editar</button><button class="btn ghost sm" data-fdel="ev" data-id="${e.id}">Excluir</button></div>`:`${e.s?`<p class="muted" style="font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.s)}</p>`:''}`}</section>`}).join('')
+   :'<div class="panel empty"><h3>Sem sessões</h3><p>Registre cada atendimento no formato SOAP, com a dor antes e depois.</p></div>'}
+   ${more(L.length,S.showEv,'moreEv')}`;
+}
+function vEvForm(){const f=S.form;return `<div class="stack"><div class="row between"><h2>${f.id?'Editar sessão':'Registrar sessão'}</h2><button class="btn ghost sm" data-fx="cancelForm">Cancelar</button></div>
+  <section class="panel stack">${fld('Data','data',f.data,'','date')}
+   <div class="eyebrow">Dor no início (EVA)</div>${evaChips('evaA',f.evaA)}<div class="eyebrow">Dor no fim</div>${evaChips('evaD',f.evaD)}
+   <div class="eyebrow">Condutas</div>${chipsMulti('tecnicas',TECNICAS,f.tecnicas)}</section>
+  <section class="panel stack">${area('S · Subjetivo','s',f.s,'Relato do paciente desde a última sessão')}${area('O · Objetivo','o',f.o,'Achados do exame, medidas, testes')}${area('A · Avaliação','a',f.a,'Interpretação, resposta ao tratamento')}${area('P · Plano','p',f.p,'O que fazer na próxima sessão')}${area('Observações','obs',f.obs)}</section>
+  <button class="btn wide" data-fx="saveEv">Salvar sessão</button></div>`}
+/* cadastro */
+function tFicha(){const p=S.cur,tr=p.treinadorUser?(p.treinadorUser==='admin'?'administrador':((S.treinadores.find(t=>t.user===p.treinadorUser)||{}).nome||p.treinadorUser)):null;
+  const row=(l,v)=>v?`<div class="trow"><span class="muted">${l}</span><b style="text-align:right">${esc(v)}</b></div>`:'';
+  return `<section class="panel stack">${row('Usuário de acesso',p.email)}${row('Nascimento',dBR(p.nascimento))}${row('Sexo',p.sexo)}${row('Telefone',p.telefone)}${row('Profissão',p.profissao)}${row('Dominância',p.dominancia)}${row('Altura',p.altura?p.altura+' cm':'')}${row('Fisioterapeuta',p.fisioNome)}${row('Treinador',tr)}
+   ${p.obs?`<p class="muted" style="white-space:pre-wrap">${esc(p.obs)}</p>`:''}
+   <button class="btn ghost wide" data-fx="editPac">Editar cadastro</button>
+   <button class="btn ghost wide" data-freset="${esc(p.email)}" data-papel="atleta">${p.semAcesso?'Criar acesso':'Gerar nova senha para o paciente'}</button></section>`}
+
+/* biblioteca de modelos */
+function vModelos(){
+  const own=S.modelos,vis=own.slice(0,S.showMod);
+  const card=(m,base)=>`<div class="panel stack"><div class="sec-h"><span style="min-width:0"><span class="eyebrow">${base?'Modelo pronto':esc(m.fase||'')+' · por '+esc(firstName(m.autorNome)||'fisioterapeuta')}</span><h3 style="margin-top:4px">${esc(m.nome)}</h3></span><span class="pill none">${m.ex.length} ex.</span></div>
+   ${m.objetivo?`<p class="muted" style="font-size:.85rem">${esc(m.objetivo)}</p>`:''}
+   <div class="row">${!base&&(ROLE.admin||m.autorUser===ROLE.user)?`<button class="btn ghost sm" data-fmed="${m.id}">Editar</button>`:''}<button class="btn ghost sm" data-fmcp="${m.id}">Copiar e editar</button><button class="btn sm" data-fmap="${m.id}">Aplicar a paciente</button></div></div>`;
+  return `<div class="stack">${head('Biblioteca da fisioterapia','Protocolos')}
+   <button class="btn wide" data-fx="newMod">${ic('plus',18)} Criar modelo</button>
+   ${own.length?`<h3>Modelos da equipe</h3><div class="fgrid">${vis.map(m=>card(m,false)).join('')}</div>${more(own.length,S.showMod,'moreMod')}`:''}
+   <h3>Modelos prontos</h3><p class="muted" style="font-size:.82rem">Pontos de partida para adaptar a cada paciente.</p><div class="fgrid">${BASE_MOD.map(m=>card(m,true)).join('')}</div></div>`;
+}
+const modById=id=>BASE_MOD.find(m=>m.id===id)||S.modelos.find(m=>m.id===id);
+/* câmera */
+function vCamera(){
+  return `<div class="stack">${head('Ferramentas','Câmera')}
+   <div class="fgrid2">
+    <button class="panel tool" data-fx="tIA"><span class="ti">${ic('ai')}</span><span><b>Goniômetro com IA</b><span class="muted">Mede o ângulo ao vivo pela câmera, sem tocar no paciente</span></span></button>
+    <button class="panel tool" data-fx="tFoto"><span class="ti">${ic('angle')}</span><span><b>Goniometria por foto</b><span class="muted">Marque os pontos ou deixe a IA marcar</span></span></button>
+    <button class="panel tool" data-fx="tPost"><span class="ti">${ic('posture')}</span><span><b>Avaliação postural</b><span class="muted">Quatro vistas com grade e linha de prumo</span></span></button>
+    <button class="panel tool" data-fx="tVid"><span class="ti">${ic('video')}</span><span><b>Vídeo de exercício</b><span class="muted">Grava e anexa a um exercício do protocolo</span></span></button>
+   </div>
+   <section class="panel stack"><h3>Dicas para medir bem</h3>
+    <p class="muted" style="font-size:.85rem">Câmera parada na altura da articulação, a 2 a 3 metros. Para flexão de joelho, quadril e cotovelo, o paciente fica de perfil. Para abdução de ombro, de frente. Roupa justa e boa luz ajudam a IA. Tudo é processado no próprio aparelho: as imagens só vão para o banco quando você salva.</p></section></div>`;
+}
+/* equipe */
+function vEquipeF(){return `<div class="stack">${head('Administrador','Equipe')}${equipe()}</div>`}
+function equipe(){
+  if(!ROLE.admin)return'';if(!S.fisiosLoaded){loadFisios().then(()=>{if(['equipe','fequipe'].includes(tab))(MODE==='fisio'?render:window.render)()});return '<section class="panel"><p class="muted">Carregando fisioterapeutas...</p></section>'}
+  const cnt=u=>S.pac.filter(p=>p.fisioUser===u).length;
+  return `<section class="panel stack"><h3>Fisioterapeutas</h3>
+    ${S.fisios.length?S.fisios.map(f=>`<div class="trow"><span style="min-width:0"><b>${esc(f.nome||f.user)}</b><div class="muted" style="font-size:.78rem">usuário: ${esc(f.user)}${f.crefito?' · CREFITO '+esc(f.crefito):''}${S.loaded?' · '+cnt(f.user)+' pacientes':''}</div></span>
+      <span class="row" style="gap:6px;grid-column:1/-1"><button class="btn ghost sm" data-freset="${esc(f.user)}" data-papel="fisio">Nova senha</button><button class="btn ghost sm" data-fftog="${esc(f.user)}">${f.ativo===false?'Liberar':'Bloquear'}</button><button class="btn ghost sm" data-ffdel="${esc(f.user)}">Remover</button></span>
+      ${f.ativo===false?'<span class="pill low" style="grid-column:1/-1;justify-self:start">bloqueado</span>':''}</div>`).join(''):'<p class="muted">Nenhum fisioterapeuta cadastrado.</p>'}</section>
+   <section class="panel stack"><h3>Cadastrar fisioterapeuta</h3>
+    <label class="fld" for="fiNome">Nome<input id="fiNome" maxlength="60" placeholder="ex.: Dra. Paula Reis"></label>
+    <div class="fields"><label class="fld" for="fiCref">CREFITO<input id="fiCref" maxlength="20" placeholder="ex.: 3/123456-F"></label>
+     <label class="fld" for="fiUser">Usuário<input id="fiUser" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ex.: paula.reis"></label>
+     <label class="fld" for="fiPass">Senha provisória<input id="fiPass" autocomplete="off" maxlength="30" value="${genPass()}"></label></div>
+    <p class="muted" style="font-size:.8rem">O fisioterapeuta entra com usuário e senha, cadastra os pacientes dele e só vê esses pacientes. Os modelos de protocolo ficam compartilhados entre a equipe.</p>
+    <button class="btn wide" data-fx="fiAdd">Cadastrar fisioterapeuta</button></section>`;
+}
+function cfg(){
+  $('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="in">
+   <div class="row between"><h2>Ajustes</h2><button class="btn ghost sm" id="shx">Fechar</button></div>
+   <p class="muted" style="font-size:.85rem">Conectado como ${ROLE.admin?'administrador (Google)':esc(ROLE.user)} · Fisioterapia</p>
+   ${ROLE.treinador?`<button class="btn ghost wide" id="toCoach">${ic('body',18)} Abrir painel do treinador</button>`:''}
+   ${ROLE.atleta?`<button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`:''}
+   ${ROLE.google?'':'<button class="btn ghost wide" id="chPass">Trocar minha senha</button>'}
+   ${isStandalone()?'':'<button class="btn wide" id="cfgInstall">Instalar o app no celular</button>'}
+   <button class="btn ghost wide" id="logout">Sair da conta</button></div></div>`;
+  $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});
+}
+
+/* ---------- folhas (sheets) ---------- */
+const sheet=(label,inner,tall)=>{$('#layer').innerHTML=`<div class="sheet" id="fsh" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="in"${tall?' style="height:92%"':''}>${inner}</div></div>`;
+  $('#fsh').addEventListener('click',ev=>{if(ev.target.id==='fsh'||ev.target.closest('[data-fsx]'))closeSheet()})};
+const closeSheet=()=>{$('#layer').innerHTML=''};
+let CH_CB=null;
+function choosePac(cb){CH_CB=cb;S.chQ='';chooseUI()}
+function chooseUI(){const q=norm(S.chQ.trim()),L=S.pac.filter(p=>!q||norm(p.nome).includes(q)).slice(0,40);
+  sheet('Escolher paciente',`<div class="row between"><div><div class="eyebrow">Salvar em</div><h2>Qual paciente?</h2></div><button class="btn ghost sm" data-fsx="1">Fechar</button></div>
+   <input class="search" id="fxChQ" type="search" placeholder="Buscar" value="${esc(S.chQ)}">
+   <div class="pklist">${L.map(p=>`<div class="pkrow" style="grid-template-columns:40px minmax(0,1fr) auto"><span class="av">${esc(firstName(p.nome).slice(0,1).toUpperCase())}</span><b>${esc(p.nome)}</b><button class="btn sm" data-fchoose="${esc(p.email)}">Escolher</button></div>`).join('')||'<div class="empty">Nenhum paciente.</div>'}</div>`,true)}
+function pickExUI(){
+  if(!DBX){sheet('Biblioteca',`<div class="empty">${DBX_ERR?'Não foi possível carregar a biblioteca.':'Carregando a biblioteca de exercícios...'}</div>`);loadDBX().then(()=>{if($('#fsh'))pickExUI()});return}
+  const q=norm(S.pkQ.trim()),L=DBX.exercicios.filter(e=>(S.pkG==='Todos'||e.grupo===S.pkG)&&(!q||norm(e.nome+' '+(e.nome_en||'')).includes(q))),vis=L.slice(0,S.pkShow);
+  const grupos=['Todos',...GRUPOS_ORDEM.filter(g=>DBX.exercicios.some(e=>e.grupo===g))];
+  sheet('Escolher exercício',`<div class="row between"><div><div class="eyebrow">${S.pedit.ex.length} no protocolo</div><h2>Biblioteca</h2></div><button class="btn sm" data-fsx="1">Pronto</button></div>
+   <input class="search" id="fxPkQ" type="search" placeholder="Buscar exercício (ex.: ponte, elástico)" value="${esc(S.pkQ)}">
+   <div class="chips">${grupos.map(g=>`<button class="chip" data-fpkg="${esc(g)}" aria-pressed="${S.pkG===g}">${esc(g)}</button>`).join('')}</div>
+   <div class="pklist">${vis.map(e=>{const has=S.pedit.ex.some(x=>x.id===e.id);return `<div class="pkrow"><span class="th">${photo(e.imagens,e.nome)}</span><div style="min-width:0"><b>${esc(e.nome)}</b><div class="muted" style="font-size:.76rem">${esc(e.grupo)} · ${esc(e.equipamento||'')}</div></div><button class="btn sm ${has?'ghost':''}" data-fpkadd="${esc(e.id)}" aria-label="Adicionar">${has?ic('check',16):ic('plus',16)}</button></div>`}).join('')||'<div class="empty">Nada encontrado.</div>'}</div>
+   ${L.length>S.pkShow?`<button class="btn ghost wide" data-fx="morePk">Ver mais (${L.length-S.pkShow})</button>`:''}`,true);
+}
+function modPickUI(){
+  sheet('Escolher modelo',`<div class="row between"><h2>Começar de um modelo</h2><button class="btn ghost sm" data-fsx="1">Fechar</button></div>
+   <div class="pklist">${[...S.modelos,...BASE_MOD].map(m=>`<div class="pkrow" style="grid-template-columns:minmax(0,1fr) auto"><div style="min-width:0"><b>${esc(m.nome)}</b><div class="muted" style="font-size:.76rem">${m.ex.length} exercícios${m.id.startsWith('b_')?' · pronto':''}</div></div><button class="btn sm" data-fusemod="${m.id}">Usar</button></div>`).join('')}</div>`,true);
+}
+function vincularUI(){
+  const L=S.todos.filter(a=>!a.fisioUser&&a.email!=='admin');
+  const fis=[['admin','Você'],...S.fisios.filter(f=>f.ativo!==false).map(f=>[f.user,f.nome||f.user])];
+  sheet('Vincular aluno',`<div class="row between"><div><div class="eyebrow">Alunos do MeuTreino</div><h2>Vincular à fisioterapia</h2></div><button class="btn ghost sm" data-fsx="1">Fechar</button></div>
+   <label class="fld">Fisioterapeuta responsável<select id="fxVinF">${fis.map(([u,n])=>`<option value="${esc(u)}">${esc(n)}</option>`).join('')}</select></label>
+   <div class="pklist">${L.map(a=>`<div class="pkrow" style="grid-template-columns:40px minmax(0,1fr) auto"><span class="av">${esc(firstName(a.nome).slice(0,1).toUpperCase())}</span><div style="min-width:0"><b>${esc(a.nome)}</b><div class="muted" style="font-size:.76rem">usuário ${esc(a.email)}</div></div><button class="btn sm" data-fvin="${esc(a.email)}">Vincular</button></div>`).join('')||'<div class="empty">Todos os alunos já estão vinculados.</div>'}</div>`,true);
+}
+async function videoSheet(u,id){
+  sheet('Vídeo',`<div class="row between"><h2>Vídeo</h2><button class="btn ghost sm" data-fsx="1">Fechar</button></div><div class="empty" id="fxVidBox">Carregando o vídeo...</div>`);
+  try{const url=await getVideo(u,id);const b=$('#fxVidBox');if(!b)return;if(!url){b.textContent='Vídeo não encontrado.';return}
+    b.outerHTML=`<video src="${url}" controls playsinline autoplay loop style="width:100%;max-height:70vh;border-radius:14px;background:#000"></video>`}
+  catch(e){const b=$('#fxVidBox');if(b)b.textContent='Não foi possível carregar. Verifique a internet.'}
+}
+function thumbSheet(src){sheet('Imagem',`<div class="row between"><h2>Registro</h2><button class="btn ghost sm" data-fsx="1">Fechar</button></div><img src="${src}" alt="" style="width:100%;border-radius:14px">`)}
+
+/* ---------- área do paciente (dentro do app de treino) ---------- */
+async function loadMe(){S.meLoading=true;const r=aref(ROLE.user);
+  try{const [p,g]=await Promise.all([r.collection('fisio_protocolos').orderBy('ts','desc').get(),r.collection('fisio_registros').orderBy('ts','desc').limit(120).get()]);
+    S.me={pr:p.docs.map(d=>({...d.data(),id:d.id})),rg:g.docs.map(d=>({...d.data(),id:d.id}))}}catch(e){S.me={pr:[],rg:[],err:true}}
+  S.meLoading=false;if(tab==='fisio')window.render();}
+function vMeu(){
+  init();if(!S.me){if(!S.meLoading)loadMe();return '<div class="empty" style="min-height:50vh;align-content:center">Carregando seu protocolo...</div>'}
+  const pr=S.me.pr.filter(p=>p.ativo!==false),f=S.form&&S.form.kind==='rg'?S.form:null;
+  const top=`<div class="top"><div class="hello"><div class="eyebrow">${ATL&&ATL.fisioNome?(ATL.fisioUser==='admin'?'Acompanhamento: ':'Fisioterapeuta: ')+esc(ATL.fisioNome):'Fisioterapia'}</div><h2>Meus exercícios</h2></div><button class="iconbtn" id="openCfg" aria-label="Ajustes">${ic('gear')}</button></div>`;
+  if(f){const p=S.me.pr.find(x=>x.id===f.prot);if(p)return `<div class="stack">${top}<section class="panel stack"><div class="sec-h"><h3>${esc(p.nome)}</h3><button class="btn ghost sm" data-fx="cancelForm">Cancelar</button></div>
+     <div class="eyebrow">Marque o que você fez hoje</div>
+     ${p.ex.map((e,i)=>`<button class="fdone" data-fdone="${i}" aria-pressed="${f.feitos.includes(i)}"><span class="ck">${ic('check',16)}</span><span style="min-width:0;text-align:left"><b>${esc(e.nome)}</b><span class="muted" style="display:block;font-size:.78rem">${[e.series&&e.series+' séries',e.reps].filter(Boolean).map(esc).join(' · ')}</span></span></button>`).join('')}
+     <div class="eyebrow">Dor depois dos exercícios (0 = nenhuma, 10 = máxima)</div>${evaChips('eva',f.eva)}
+     ${area('Algum comentário para o fisioterapeuta?','obs',f.obs,'ex.: senti o joelho na ponte')}
+     <button class="btn wide" data-fx="saveRg">Salvar</button></section></div>`}
+  const rg=S.me.rg,w=rg.filter(r=>Date.now()-r.ts<7*DAY).length;
+  return `<div class="stack">${top}
+   ${S.me.err?'<div class="panel"><p class="muted">Sem conexão. Tente de novo em instantes.</p></div>':''}
+   ${pr.length?`<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${w}</b><span>sessões em casa nesta semana</span></div><div><b>${pr.reduce((a,p)=>a+(+p.freq||0),0)||'-'}</b><span>vezes por semana combinadas</span></div></div>`:''}
+   ${pr.length?pr.map(p=>`<section class="panel stack"><div><div class="eyebrow">${esc(p.fase||'')}${p.freq?' · '+esc(p.freq)+'x por semana':''}</div><h3 style="margin-top:4px">${esc(p.nome)}</h3>${p.objetivo?`<p class="muted" style="font-size:.85rem;margin-top:4px">${esc(p.objetivo)}</p>`:''}</div>
+     ${p.ex.map((e,i)=>exRow(e,i,true)).join('')}
+     <button class="btn wide" data-frg="${p.id}">${ic('check',18)} Fiz os exercícios hoje</button></section>`).join('')
+    :'<div class="panel empty"><h3>Nenhum protocolo ativo</h3><p>Quando seu fisioterapeuta montar os exercícios de casa, eles aparecem aqui.</p></div>'}
+   ${rg.length?`<section class="panel stack"><h3>Meus registros</h3>${rg.slice(0,S.showRg).map(r=>`<div class="trow"><span>${dBR(r.data)} · ${esc(r.nome||'')}<div class="muted" style="font-size:.78rem">${(r.feitos||[]).length} exercícios</div></span>${r.eva!=null?`<span class="pill ${evaCls(r.eva)}">dor ${r.eva}/10</span>`:''}</div>`).join('')}${more(rg.length,S.showRg,'moreRg')}</section>`:''}</div>`;
+}
+
+/* ---------- relatório para imprimir / salvar em PDF ---------- */
+function report(){
+  const p=S.cur,av=p.av[0],pr=p.pr.filter(x=>x.ativo!==false),ev=[...p.ev].sort((a,b)=>a.ts-b.ts);
+  const last={};p.med.forEach(m=>{const k=m.mov+'|'+m.lado;if(!last[k])last[k]=m});
+  const mine=p.fisioUser===ROLE.user,fis=mine?(ROLE.nome||''):(p.fisioNome||ROLE.nome||'');
+  const cref=mine&&ROLE.crefito?'CREFITO '+ROLE.crefito:'';
+  const sec=(t,b)=>b?`<h2>${t}</h2>${b}`:'';
+  const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de fisioterapia · ${esc(p.nome)}</title>
+  <style>body{font-family:Figtree,Arial,sans-serif;color:#111;margin:32px;font-size:12.5px;line-height:1.45}h1{font-size:22px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #1FAE72;text-transform:uppercase;letter-spacing:.04em}
+  table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left;vertical-align:top}th{background:#f2f5f4;font-size:11px;text-transform:uppercase}.muted{color:#666}.sig{margin-top:60px;text-align:center}.sig div{border-top:1px solid #111;width:280px;margin:0 auto;padding-top:6px}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{height:180px;border-radius:6px}@media print{body{margin:14mm}}</style></head><body>
+  <h1>Relatório de fisioterapia</h1><div class="muted">Emitido em ${dBR(new Date())}</div>
+  ${sec('Paciente',`<table><tr><td><b>${esc(p.nome)}</b></td><td>${IDADE(p.nascimento)?IDADE(p.nascimento)+' anos':''}</td><td>${esc(p.sexo||'')}</td><td>${esc(p.profissao||'')}</td></tr></table>`)}
+  ${av?sec('Avaliação ('+dBR(av.data)+')',`<p><b>Queixa principal:</b> ${esc(av.queixa||'')}</p>${av.hda?`<p><b>História:</b> ${esc(av.hda)}</p>`:''}${av.eva!=null?`<p><b>Dor (EVA):</b> ${av.eva}/10 ${(av.regioes||[]).length?'· '+esc(av.regioes.join(', ')):''}</p>`:''}
+    ${(av.testes||[]).length?`<p><b>Testes especiais:</b> ${av.testes.map(t=>esc(t.nome+' '+(t.lado||'')+' '+(t.res==='+'?'positivo':'negativo'))).join('; ')}</p>`:''}
+    ${(av.forca||[]).length?`<p><b>Força (Oxford):</b> ${av.forca.map(t=>esc(t.grupo+' '+(t.lado||'')+' '+t.grau+'/5')).join('; ')}</p>`:''}
+    ${av.diagnostico?`<p><b>Diagnóstico cinético-funcional:</b> ${esc(av.diagnostico)}</p>`:''}${av.objCurto||av.objLongo?`<p><b>Objetivos:</b> ${esc([av.objCurto,av.objLongo].filter(Boolean).join(' / '))}</p>`:''}`):''}
+  ${Object.keys(last).length?sec('Amplitude de movimento',`<table><tr><th>Movimento</th><th>Lado</th><th>Atual</th><th>Referência</th><th>%</th><th>Data</th></tr>${Object.values(last).map(m=>`<tr><td>${esc(movNm(m.mov))}</td><td>${ladoNm(m.lado)}</td><td>${m.valor}°</td><td>${MV(m.mov)[3]}°</td><td>${pct(m.valor,MV(m.mov)[3])}%</td><td>${dBR(m.data)}</td></tr>`).join('')}</table>`):''}
+  ${p.po[0]?sec('Avaliação postural ('+dBR(p.po[0].data)+')',`<div class="thumbs">${VISTAS.map(([k])=>{const v=(p.po[0].vistas||{})[k];return v&&v.thumb?`<img src="${v.thumb}" alt="">`:''}).join('')}</div>
+    <p>${VISTAS.map(([k,l])=>{const v=(p.po[0].vistas||{})[k];return v&&((v.achados||[]).length||(v.medidas||[]).length)?`<b>${l}:</b> ${esc([...(v.achados||[]),...(v.medidas||[])].join('; '))}`:''}).filter(Boolean).join('<br>')}</p>`):''}
+  ${ev.length?sec('Evolução',`<table><tr><th>Data</th><th>Dor início</th><th>Dor fim</th><th>Condutas</th></tr>${ev.slice(-15).map(e=>`<tr><td>${dBR(e.data)}</td><td>${e.evaA??''}</td><td>${e.evaD??''}</td><td>${esc((e.tecnicas||[]).join(', '))}</td></tr>`).join('')}</table>`):''}
+  ${pr.length?sec('Protocolo domiciliar',pr.map(x=>`<p><b>${esc(x.nome)}</b> · ${esc(x.freq||'')}x por semana</p><table><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Orientação</th></tr>${x.ex.map(e=>`<tr><td>${esc(e.nome)}</td><td>${esc(e.series||'')}</td><td>${esc(e.reps||'')}</td><td>${esc(e.obs||'')}</td></tr>`).join('')}</table>`).join('')):''}
+  <div class="sig"><div>${esc(fis)}<br><span class="muted">${p.fisioUser==='admin'?'Responsável pelo acompanhamento':'Fisioterapeuta'}${cref?' · '+esc(cref):''}</span></div></div>
+  <script>setTimeout(()=>print(),400)<\/script></body></html>`;
+  const w=window.open('','_blank');if(!w){toast('Permita pop-ups para gerar o relatório');return}w.document.open();w.document.write(html);w.document.close();
+}
+
+/* ---------- eventos ---------- */
+function setPath(obj,path,val){const k=path.split('.');let o=obj;for(let i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]=/^\d+$/.test(k[i+1])?[]:{};o=o[k[i]]}o[k[k.length-1]]=val}
+function getPath(obj,path){return path.split('.').reduce((o,k)=>o==null?o:o[k],obj)}
+function input(e){
+  const t=e.target;if(!t||!t.closest)return;
+  const fk=t.closest('[data-fk]');if(fk&&S.form){setPath(S.form,fk.dataset.fk,fk.value);return}
+  const pk=t.closest('[data-pk]');if(pk&&S.pedit){setPath(S.pedit,pk.dataset.pk,pk.value);return}
+  if(e.type!=='input')return;
+  if(t.id==='fxQ'){S.q=t.value;S.show=12;const pos=t.selectionStart;render();const n=$('#fxQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+  if(t.id==='fxChQ'){S.chQ=t.value;const pos=t.selectionStart;chooseUI();const n=$('#fxChQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+  if(t.id==='fxPkQ'){S.pkQ=t.value;S.pkShow=30;const pos=t.selectionStart;pickExUI();const n=$('#fxPkQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+}
+const rerender=()=>{if(MODE==='fisio')render();else window.render()};
+async function openPac(u){S.form=null;S.pedit=null;S.cmp=null;S.open={};S.pTab='resumo';tab='paciente';
+  $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Abrindo a ficha...</div>';
+  try{await loadPac(u);render();scrollTo(0,0)}catch(e){toast('Não foi possível abrir o paciente. Verifique a internet.');goT('pacientes')}}
+function click(e){
+  const t=e.target.closest('button,[data-fc]');if(!t)return;const d=t.dataset;
+  /* câmera */
+  if(d.fc){const a=d.fc;
+    if(a==='close'){camClose();return}
+    if(a==='flip'){CAM.facing=CAM.facing==='user'?'environment':'user';camStart();return}
+    if(a==='grid'){CAM.grid=!CAM.grid;camBar();return}
+    if(a==='timer'){CAM.timer=CAM.timer===0?3:CAM.timer===3?10:0;camBar();return}
+    if(a==='shot'){camShot();return}
+    if(a==='rec'){if(CAM.rec&&CAM.rec.state==='recording')stopRec();else startRec();return}
+    if(a==='gal'){const cb=CAM.opt.onVideo;camClose();galVideo(cb);return}
+    if(a==='zero'){CAM.ia.ema=CAM.ia.max=CAM.ia.min=null;const m=$('#fcMax');if(m)m.textContent='--°';return}
+    if(a==='iasave'){iaSave();return}
+    return}
+  /* editor */
+  if(d.fe){const a=d.fe;
+    if(a==='cancel'){edClose();return}if(a==='done'){edDone();return}
+    if(a==='tool'){ED.tool=d.v;ED.pend=[];edUI();return}if(a==='grid'){ED.grid=!ED.grid;edUI();return}
+    if(a==='undo'){if(ED.pend.length)ED.pend.pop();else ED.shapes.pop();edDraw();return}
+    if(a==='clear'){ED.shapes=[];ED.pend=[];edDraw();return}
+    if(a==='ia'){edIA();return}
+    return}
+  if(d.fpac){openPac(d.fpac);return}
+  if(d.fpt){S.pTab=d.fpt;S.form=null;render();return}
+  if(d.fopen){S.open[d.fopen]=!S.open[d.fopen];rerender();return}
+  if(d.feva&&S.form){const v=+d.v;setPath(S.form,d.feva,getPath(S.form,d.feva)===v?null:v);rerender();return}
+  if(d.fmul&&S.form){const arr=getPath(S.form,d.fmul)||[],v=d.v;setPath(S.form,d.fmul,arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]);rerender();return}
+  if(d.frm&&S.form){S.form[d.frm].splice(+d.i,1);render();return}
+  if(d.fchoose){const cb=CH_CB;CH_CB=null;closeSheet();loadPac(d.fchoose).then(()=>cb&&cb(S.cur)).catch(()=>toast('Não foi possível abrir o paciente'));return}
+  if(d.fpkg){S.pkG=d.fpkg;S.pkShow=30;pickExUI();return}
+  if(d.fpkadd){const ex=DBX.map[d.fpkadd];if(!ex)return;const i=S.pedit.ex.findIndex(x=>x.id===ex.id);
+    if(i>=0)S.pedit.ex.splice(i,1);else S.pedit.ex.push({k:uid(),src:'lib',id:ex.id,nome:ex.nome,series:'3',reps:'12',carga:'',descanso:'',obs:'',midia:null});pickExUI();rerender();return}
+  if(d.fusemod){const m=modById(d.fusemod);if(m){const keep={...S.pedit};newPE(keep.ctx,{...m,id:null,inicio:keep.inicio});if(!keep.nome)S.pedit.nome=m.nome;else S.pedit.nome=keep.nome}closeSheet();render();return}
+  if(d.fmv){const i=+d.fmv,j=i+ +d.d,a=S.pedit.ex;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render();return}
+  if(d.frmex){S.pedit.ex.splice(+d.frmex,1);render();return}
+  if(d.fvrec){const i=+d.fvrec,ex=S.pedit.ex[i];camOpen('video',{titulo:ex.nome||'Exercício',onVideo:b=>attachVideo(i,b)});return}
+  if(d.fvgal){const i=+d.fvgal;galVideo(b=>attachVideo(i,b));return}
+  if(d.fvrm){const i=+d.fvrm;S.pedit.ex[i].midia=null;render();return}
+  if(d.fvid){videoSheet(d.u,d.fvid);return}
+  if(d.fthumb){const m=S.cur.med.find(x=>x.id===d.fthumb);if(m&&m.thumb)thumbSheet(m.thumb);return}
+  if(d.fpe){const p=S.cur.pr.find(x=>x.id===d.fpe);if(p){newPE('pac',p);render();scrollTo(0,0)}return}
+  if(d.fptog){const p=S.cur.pr.find(x=>x.id===d.fptog);if(!p)return;p.ativo=p.ativo===false;saveSub('fisio_protocolos','pr',p).then(()=>{resumo();render();toast(p.ativo?'Protocolo reativado':'Protocolo encerrado')});return}
+  if(d.fsavemod){const p=S.cur.pr.find(x=>x.id===d.fsavemod);if(!p)return;t.disabled=true;saveMod({nome:p.nome,fase:p.fase,objetivo:p.objetivo,freq:p.freq,ex:p.ex}).then(()=>toast('Salvo na biblioteca de protocolos')).catch(()=>{t.disabled=false});return}
+  if(d.fdel){const map={av:['fisio_avaliacoes','av'],po:['fisio_posturais','po'],ev:['fisio_evolucoes','ev'],med:['fisio_medidas','med'],pr:['fisio_protocolos','pr']}[d.fdel];
+    if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar';return}
+    const doc=S.cur[map[1]].find(x=>x.id===d.id);
+    delSub(map[0],map[1],d.id).then(()=>{if(d.fdel==='po'&&doc)Object.values(doc.vistas||{}).forEach(v=>v.foto&&aref(S.cur.email).collection('fisio_fotos').doc(v.foto).delete().catch(()=>{}));
+      if(d.fdel==='pr'&&doc)doc.ex.forEach(x=>x.midia&&delVideo(S.cur.email,x.midia));if(['pr','ev'].includes(d.fdel))resumo();render();toast('Excluído')});return}
+  if(d.fedit){const L={av:'av',po:'po',ev:'ev'}[d.fedit],doc=S.cur[L].find(x=>x.id===d.id);if(!doc)return;
+    if(d.fedit==='av'){newAv(doc);S.form.tNome=TESTES[0];S.form.tLado='D';S.form.tRes='+';S.form.fLado='D';S.form.fGrau='5'}else if(d.fedit==='po')newPo(doc);else S.form={...JSON.parse(JSON.stringify(doc)),kind:'ev'};render();scrollTo(0,0);return}
+  if(d.fcmp){S.cmp=[d.fcmp,d.prev];render();scrollTo(0,0);return}
+  if(d.fview){const a=S.cur.po.find(x=>x.id===d.fview),v=a&&a.vistas[d.v];if(!v)return;const u=S.cur.email;toast('Abrindo a foto...');
+    getFoto(u,v.foto).then(src=>{if(!src){toast('Foto não encontrada');return}edOpen(src,{mode:'postural',shapes:v.shapes,titulo:VISTAS.find(x=>x[0]===d.v)[1]+' · '+dBR(a.data),
+      onDone:async out=>{v.shapes=out.shapes;v.thumb=out.thumb;const im=await loadImg(src);v.medidas=medidasTxt(out.shapes,im.naturalWidth,im.naturalHeight);await saveSub('fisio_posturais','po',a);render();toast('Marcações salvas')}})}).catch(()=>toast('Não foi possível abrir a foto'));return}
+  if(d.fpo){const k=d.v,f=S.form;if(!f)return;f.vistas[k]=f.vistas[k]||{achados:[]};const v=f.vistas[k],titulo=VISTAS.find(x=>x[0]===k)[1];
+    const setSrc=async src=>{v.src=src;v.foto=null;v.shapes=[];v.medidas=[];v.thumb=await annotThumb(src,[],420);render();edit()};
+    const edit=async()=>{const src=v.src||(v.foto&&await getFoto(S.cur.email,v.foto));if(!src){toast('Foto não encontrada');return}
+      edOpen(src,{mode:'postural',shapes:v.shapes,titulo,onDone:async out=>{v.shapes=out.shapes;v.thumb=out.thumb;const im=await loadImg(src);v.medidas=medidasTxt(out.shapes,im.naturalWidth,im.naturalHeight);render()}})};
+    if(d.fpo==='cam'){camOpen('foto',{titulo:'Vista '+titulo.toLowerCase(),onPhoto:setSrc});return}
+    if(d.fpo==='gal'){pickFile('image/*').then(fl=>fl&&fileURL(fl).then(u=>compress(u,1600,.85)).then(setSrc)).catch(()=>toast('Não foi possível ler a imagem'));return}
+    if(d.fpo==='edit'){edit();return}
+    if(d.fpo==='rm'){f.vistas[k]={achados:v.achados||[]};render();return}return}
+  if(d.frg){S.form={kind:'rg',prot:d.frg,feitos:[],eva:null,obs:''};window.render();scrollTo(0,0);return}
+  if(d.fdone&&S.form){const i=+d.fdone,a=S.form.feitos;S.form.feitos=a.includes(i)?a.filter(x=>x!==i):[...a,i];window.render();return}
+  if(d.freset){const user=d.freset,papel=d.papel,pass=genPass();const nm=papel==='atleta'?(S.cur&&S.cur.nome)||user:((S.fisios.find(x=>x.user===user)||{}).nome||user);
+    if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar: a senha atual deixa de funcionar';return}t.disabled=true;
+    createLogin(user,pass,papel,nm).then(()=>{if(papel==='atleta'&&S.cur&&S.cur.semAcesso)savePac({semAcesso:false});showCreds(nm,user,pass,'Nova senha provisória');rerender()}).catch(err=>{t.disabled=false;toast(AUTH_ERR(err))});return}
+  if(d.fftog){const f=S.fisios.find(x=>x.user===d.fftog);if(!f)return;const on=f.ativo===false;f.ativo=on;
+    fdb().collection('logins').doc(f.user).set({ativo:on},{merge:true}).catch(()=>{});fdb().collection('fisios').doc(f.user).set({ativo:on},{merge:true}).then(()=>{rerender();toast(on?'Acesso liberado':'Acesso bloqueado')}).catch(()=>{});return}
+  if(d.ffdel){if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar';return}const u=d.ffdel;removeLogin(u).catch(()=>{});
+    fdb().collection('fisios').doc(u).delete().then(()=>{S.fisios=S.fisios.filter(x=>x.user!==u);rerender();toast('Fisioterapeuta removido. Os pacientes dele continuam cadastrados.')}).catch(()=>{});return}
+  if(d.fvin){const u=d.fvin,fu=$('#fxVinF').value,fn=fu==='admin'?(ROLE.nome||'Administrador'):((S.fisios.find(x=>x.user===fu)||{}).nome||fu);t.disabled=true;
+    aref(u).set({fisioUser:fu,fisioNome:fn},{merge:true}).then(()=>{const a=S.todos.find(x=>x.email===u);if(a){a.fisioUser=fu;a.fisioNome=fn;S.pac.push(a);S.pac.sort(byNome)}vincularUI();render();toast('Aluno vinculado à fisioterapia')}).catch(()=>{t.disabled=false;toast('Não foi possível vincular')});return}
+  if(d.fmed){const m=S.modelos.find(x=>x.id===d.fmed);if(m){newPE('mod',m);render();scrollTo(0,0)}return}
+  if(d.fmcp){const m=modById(d.fmcp);if(m){newPE('mod',{...m,id:null,nome:m.nome+' (cópia)'});render();scrollTo(0,0)}return}
+  if(d.fmap){const m=modById(d.fmap);if(!m)return;choosePac(()=>{newPE('pac',{...m,id:null});S.pTab='prot';tab='paciente';render();scrollTo(0,0)});return}
+  if(d.fx)return act(d.fx,t);
+  if(t.id==='toFisio'){$('#layer').innerHTML='';enter();return}
+}
+function galVideo(cb){pickFile('video/*').then(f=>{if(!f)return;if(f.size>20*1024*1024){toast('Vídeo grande demais (máximo 20 MB). Grave um trecho mais curto.');return}cb&&cb(f)})}
+async function attachVideo(i,blob){
+  const ex=S.pedit&&S.pedit.ex[i];if(!ex)return;toast('Enviando o vídeo...');
+  try{const id=await saveVideo(S.cur.email,blob,{nome:ex.nome||'Exercício'});ex.midia=id;render();toast('Vídeo anexado. Salve o protocolo.')}catch(e){toast('Não foi possível enviar o vídeo. Verifique a internet.')}
+}
+async function saveMod(data){
+  const id=data.id||uid(),now=Date.now(),doc={nome:data.nome,fase:data.fase||'',objetivo:data.objetivo||'',freq:data.freq||'',ex:data.ex.map(e=>({src:e.src,id:e.id||null,nome:e.nome,series:e.series||'',reps:e.reps||'',carga:e.carga||'',descanso:e.descanso||'',obs:e.obs||''})),
+    autorUser:data.autorUser||ROLE.user,autorNome:data.autorNome||ROLE.nome||'',criado:data.criado||now,atualizado:now};
+  await fdb().collection('fisio_modelos').doc(id).set(doc);const i=S.modelos.findIndex(x=>x.id===id);const full={...doc,id};if(i>=0)S.modelos[i]=full;else S.modelos.unshift(full);return full;
+}
+async function act(a,t){
+  if(a==='backList'){S.cur=null;S.form=null;S.pedit=null;goT('pacientes');return}
+  if(a==='backPac'){S.form=null;tab='paciente';S.pTab='ficha';render();return}
+  if(a==='morePac'){S.show+=12;render();return}
+  if(a==='moreAv'){S.showAv+=5;render();return}if(a==='moreEv'){S.showEv+=6;render();return}if(a==='morePo'){S.showPo+=4;render();return}
+  if(a==='moreMed'){S.showMed+=8;render();return}if(a==='moreMod'){S.showMod+=10;render();return}if(a==='moreRg'){S.showRg+=10;rerender();return}
+  if(a==='morePk'){S.pkShow+=30;pickExUI();return}
+  if(a==='cancelForm'){S.form=null;rerender();return}
+  if(a==='closeCmp'){S.cmp=null;render();return}
+  if(a==='newPac'){S.form={kind:'pac',nome:'',user:'',pass:genPass(),fisioUser:ROLE.admin?'admin':ROLE.user,treinadorUser:''};goT('pacForm');return}
+  if(a==='editPac'){const p=S.cur;S.form={kind:'pac',email0:p.email,nome:p.nome||'',nascimento:p.nascimento||'',sexo:p.sexo||'',telefone:p.telefone||'',profissao:p.profissao||'',dominancia:p.dominancia||'',altura:p.altura||'',obs:p.obs||'',fisioUser:p.fisioUser||'',treinadorUser:p.treinadorUser||''};goT('pacForm');return}
+  if(a==='vincular'){vincularUI();return}
+  if(a==='savePac'){
+    const f=S.form,isNew=!f.email0,nome=String(f.nome||'').trim();if(!nome){toast('Informe o nome');return}
+    const data={nome,nascimento:f.nascimento||null,sexo:f.sexo||null,telefone:String(f.telefone||'').trim()||null,profissao:String(f.profissao||'').trim()||null,dominancia:f.dominancia||null,altura:num(f.altura),obs:String(f.obs||'').trim()||null};
+    if(ROLE.admin){data.fisioUser=f.fisioUser||'admin';data.fisioNome=data.fisioUser==='admin'?(ROLE.nome||'Administrador'):((S.fisios.find(x=>x.user===data.fisioUser)||{}).nome||data.fisioUser);data.treinadorUser=f.treinadorUser||''}
+    t.disabled=true;
+    try{
+      if(isNew){const user=normUser(f.user||sugUser(nome)),pass=String(f.pass||'').trim();
+        if(!validUser(user)){t.disabled=false;toast('Usuário inválido: use de 3 a 30 letras, números, ponto ou traço');return}
+        if(pass.length<6){t.disabled=false;toast('A senha provisória precisa ter pelo menos 6 caracteres');return}
+        let taken=true;try{taken=await userTaken(user)}catch(err){}
+        if(taken){t.disabled=false;toast('Este usuário já existe. Escolha outro.');return}
+        const full={...data,fisioUser:data.fisioUser||ROLE.user,fisioNome:data.fisioNome||ROLE.nome||'',treinadorUser:data.treinadorUser||'',criado:Date.now(),agenda:DESC7,treinos:[],
+          perfil:{objetivo:'Saúde geral',nivel:'Iniciante',inicio:hoje()},inicio:hoje()};
+        await aref(user).set(full);
+        S.pac.push({...full,email:user});S.pac.sort(byNome);if(ROLE.admin)S.todos.push({...full,email:user});
+        S.cur={...full,email:user,av:[],po:[],med:[],pr:[],ev:[],rg:[]};S.form=null;S.pTab='aval';tab='paciente';render();scrollTo(0,0);
+        try{await createLogin(user,pass,'atleta',nome);showCreds(nome,user,pass)}catch(err){savePac({semAcesso:true}).catch(()=>{});toast('Paciente salvo, mas o acesso não foi criado ('+AUTH_ERR(err)+'). Use "Gerar nova senha" no cadastro.')}
+      }else{await savePac(data);S.form=null;S.pTab='ficha';tab='paciente';render();toast('Cadastro salvo')}
+    }catch(err){t.disabled=false;toast('Não foi possível salvar. Verifique a internet.')}return}
+  if(a==='delPac'){
+    if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Toque de novo para excluir o paciente e todo o histórico';return}
+    const u=S.form.email0;t.disabled=true;
+    try{const r=aref(u);
+      for(const c of[...SUBS.map(s=>s[0]),'fisio_fotos','historico','medidas']){const s=await r.collection(c).get().catch(()=>({docs:[]}));await Promise.all(s.docs.map(x=>x.ref.delete()))}
+      const md=await r.collection('fisio_midia').get().catch(()=>({docs:[]}));for(const m of md.docs)await delVideo(u,m.id);
+      await removeLogin(u).catch(()=>{});await r.delete();
+      S.pac=S.pac.filter(x=>x.email!==u);S.todos=S.todos.filter(x=>x.email!==u);S.cur=null;S.form=null;goT('pacientes');toast('Paciente excluído')}
+    catch(e){t.disabled=false;toast('Não foi possível excluir')}return}
+  if(a==='unlinkPac'){const u=S.form.email0;if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar';return}
+    aref(u).set({fisioUser:'',fisioNome:''},{merge:true}).then(()=>{S.pac=S.pac.filter(x=>x.email!==u);const a=S.todos.find(x=>x.email===u);if(a)a.fisioUser='';S.cur=null;S.form=null;goT('pacientes');toast('Paciente retirado da fisioterapia')});return}
+  /* avaliação */
+  if(a==='newAv'){newAv();S.pTab='aval';render();scrollTo(0,0);return}
+  if(a==='addTeste'){const f=S.form;f.testes.push({nome:f.tNome||TESTES[0],lado:f.tLado||'D',res:f.tRes||'+'});render();return}
+  if(a==='addForca'){const f=S.form;if(!String(f.fGrupo||'').trim()){toast('Informe o grupo muscular');return}f.forca.push({grupo:f.fGrupo.trim(),lado:f.fLado||'D',grau:f.fGrau||'5'});f.fGrupo='';render();return}
+  if(a==='saveAv'){const f=S.form,doc={};['id','data','queixa','hda','historico','medicamentos','exames','eva','regioes','tipoDor','piora','melhora','testes','forca','funcional','diagnostico','objCurto','objLongo','conduta','ts'].forEach(k=>{if(f[k]!==undefined)doc[k]=f[k]});
+    doc.ts=tsD(doc.data);t.disabled=true;saveSub('fisio_avaliacoes','av',doc).then(()=>{S.form=null;S.pTab='aval';render();toast('Avaliação salva')}).catch(()=>{t.disabled=false});return}
+  /* postural */
+  if(a==='newPo'){newPo();S.pTab='post';render();scrollTo(0,0);return}
+  if(a==='savePo'){const f=S.form,u=S.cur.email;if(!Object.values(f.vistas).some(v=>v.src||v.foto)&&!Object.values(f.vistas).some(v=>(v.achados||[]).length)){toast('Adicione pelo menos uma foto ou achado');return}
+    t.disabled=true;t.textContent='Enviando fotos...';
+    try{const vistas={};for(const [k] of VISTAS){const v=f.vistas[k];if(!v)continue;let foto=v.foto||null;if(v.src)foto=await saveFoto(u,v.src);
+        if(!foto&&!(v.achados||[]).length)continue;vistas[k]={foto,thumb:v.thumb||null,shapes:v.shapes||[],medidas:v.medidas||[],achados:v.achados||[]};if(v.src)FOTO[u+'/'+foto]=v.src}
+      await saveSub('fisio_posturais','po',{id:f.id,data:f.data,obs:f.obs||'',vistas,ts:f.ts||tsD(f.data)});S.form=null;S.pTab='post';render();toast('Avaliação postural salva')}
+    catch(e){t.disabled=false;t.textContent='Salvar avaliação postural'}return}
+  /* goniometria */
+  if(a==='iaCam'){camOpen('ia',{pac:true});return}
+  if(a==='gFoto'){gonioFoto(true);return}
+  if(a==='gMan'){S.form={kind:'gm',mov:'joe_flex',lado:'D',valor:'',data:hoje()};render();return}
+  if(a==='saveGm'){const f=S.form,v=num(f.valor);if(v===null){toast('Informe a amplitude');return}
+    saveSub('fisio_medidas','med',{mov:f.mov,lado:f.lado,valor:r0(v),metodo:'manual',data:f.data,ts:tsD(f.data)}).then(()=>{S.form=null;render();toast('Medida salva')});return}
+  /* protocolos */
+  if(a==='newProt'){newPE('pac');tab='paciente';render();scrollTo(0,0);return}
+  if(a==='cancelPE'){const ctx=S.pedit&&S.pedit.ctx;S.pedit=null;if(ctx==='pac'){S.pTab='prot';tab='paciente'}render();scrollTo(0,0);return}
+  if(a==='pickEx'){S.pkQ='';S.pkShow=30;pickExUI();return}
+  if(a==='addLivre'){S.pedit.ex.push({k:uid(),src:'livre',id:null,nome:'',series:'3',reps:'12',carga:'',descanso:'',obs:'',midia:null});render();setTimeout(()=>{const i=document.querySelectorAll('[data-pk$=".nome"]');i.length&&i[i.length-1].focus()},50);return}
+  if(a==='useMod'){modPickUI();return}
+  if(a==='savePE'){const p=S.pedit;if(!String(p.nome).trim()){toast('Dê um nome ao protocolo');return}if(!p.ex.length){toast('Adicione pelo menos um exercício');return}
+    if(p.ex.some(e=>!String(e.nome).trim())){toast('Dê nome a todos os exercícios livres');return}
+    const ex=p.ex.map(({k,...e})=>e);t.disabled=true;
+    if(p.ctx==='mod'){const old=p.id&&S.modelos.find(x=>x.id===p.id);saveMod({...p,ex,autorUser:old&&old.autorUser,autorNome:old&&old.autorNome,criado:old&&old.criado}).then(()=>{S.pedit=null;render();toast('Modelo salvo')}).catch(()=>{t.disabled=false;toast('Não foi possível salvar o modelo')});return}
+    const doc={id:p.id,nome:p.nome.trim(),fase:p.fase,objetivo:p.objetivo,freq:p.freq,inicio:p.inicio,fim:p.fim||null,ativo:p.ativo,ex,ts:p.ts||Date.now()};
+    saveSub('fisio_protocolos','pr',doc).then(()=>{S.pedit=null;S.pTab='prot';resumo();render();scrollTo(0,0);toast('Protocolo salvo. O paciente já vê no app dele.')}).catch(()=>{t.disabled=false});return}
+  if(a==='delMod'){if(!t.dataset.sure){t.dataset.sure='1';t.textContent='Confirmar exclusão';return}const id=S.pedit.id;fdb().collection('fisio_modelos').doc(id).delete().then(()=>{S.modelos=S.modelos.filter(x=>x.id!==id);S.pedit=null;render();toast('Modelo excluído')});return}
+  if(a==='newMod'){newPE('mod');render();scrollTo(0,0);return}
+  /* evolução */
+  if(a==='newEv'){S.form={kind:'ev',data:hoje(),evaA:null,evaD:null,tecnicas:[],s:'',o:'',a:'',p:'',obs:''};S.pTab='evol';tab='paciente';render();scrollTo(0,0);return}
+  if(a==='saveEv'){const f=S.form,doc={id:f.id,data:f.data,evaA:f.evaA,evaD:f.evaD,tecnicas:f.tecnicas||[],s:f.s||'',o:f.o||'',a:f.a||'',p:f.p||'',obs:f.obs||'',ts:f.ts||tsD(f.data)};
+    t.disabled=true;saveSub('fisio_evolucoes','ev',doc).then(()=>{S.form=null;S.pTab='evol';resumo();render();toast('Sessão registrada')}).catch(()=>{t.disabled=false});return}
+  if(a==='report'){report();return}
+  /* ferramentas */
+  if(a==='tIA'){camOpen('ia',{});return}
+  if(a==='tFoto'){choosePac(()=>{S.pTab='gonio';tab='paciente';render();gonioFoto(true)});return}
+  if(a==='tPost'){choosePac(()=>{newPo();S.pTab='post';tab='paciente';render();scrollTo(0,0)});return}
+  if(a==='tVid'){choosePac(()=>{S.pTab='prot';tab='paciente';render();toast(S.cur.pr.length?'Abra o protocolo em Editar e toque em Gravar vídeo no exercício':'Monte um protocolo e grave o vídeo em cada exercício')});return}
+  /* equipe */
+  if(a==='fiAdd'){const nome=$('#fiNome').value.trim(),cref=$('#fiCref').value.trim(),user=normUser($('#fiUser').value),pass=$('#fiPass').value.trim();
+    if(!nome){toast('Informe o nome');return}if(!validUser(user)){toast('Usuário inválido: use de 3 a 30 letras, números, ponto ou traço');return}if(pass.length<6){toast('A senha provisória precisa ter pelo menos 6 caracteres');return}
+    t.disabled=true;try{if(await userTaken(user)){t.disabled=false;toast('Este usuário já existe. Escolha outro.');return}
+      await fdb().collection('fisios').doc(user).set({nome,crefito:cref||null,ativo:true,criado:Date.now()});S.fisios.push({nome,crefito:cref,ativo:true,user});S.fisios.sort(byNome);
+      await createLogin(user,pass,'fisio',nome);rerender();showCreds(nome,user,pass)}catch(err){t.disabled=false;toast('Não foi possível cadastrar: '+AUTH_ERR(err))}return}
+  /* paciente (app de treino) */
+  if(a==='saveRg'){const f=S.form,p=S.me.pr.find(x=>x.id===f.prot);if(!f.feitos.length){toast('Marque pelo menos um exercício');return}
+    const doc={data:hoje(),prot:f.prot,nome:p?p.nome:'',feitos:f.feitos,eva:f.eva,obs:String(f.obs||'').trim(),ts:Date.now()};t.disabled=true;
+    aref(ROLE.user).collection('fisio_registros').add(doc).then(r=>{S.me.rg.unshift({...doc,id:r.id});S.form=null;window.render();toast('Registrado. Bom trabalho!')}).catch(()=>{t.disabled=false;toast('Sem conexão. Tente de novo.')});return}
+}
+function gonioFoto(pac){
+  sheet('Goniometria por foto',`<div class="row between"><h2>Goniometria por foto</h2><button class="btn ghost sm" data-fsx="1">Fechar</button></div>
+   <p class="muted" style="font-size:.85rem">Foto do paciente na amplitude máxima, com a articulação de frente para a câmera.</p>
+   <button class="btn wide" id="fxGCam">${ic('cam',18)} Tirar foto</button><button class="btn ghost wide" id="fxGGal">${ic('img',18)} Escolher da galeria</button>`);
+  const go=src=>edOpen(src,{mode:'gonio',titulo:'Goniometria · '+firstName(S.cur.nome),onDone:out=>saveSub('fisio_medidas','med',{...out,data:hoje(),ts:Date.now()}).then(()=>{S.pTab='gonio';tab='paciente';render();toast(`${movNm(out.mov)} ${ladoNm(out.lado)}: ${out.valor}° salvo`)})});
+  $('#fxGCam').onclick=()=>{closeSheet();camOpen('foto',{titulo:'Foto para goniometria',onPhoto:go})};
+  $('#fxGGal').onclick=()=>{closeSheet();pickFile('image/*').then(f=>f&&fileURL(f).then(u=>compress(u,1600,.85)).then(go)).catch(()=>toast('Não foi possível ler a imagem'))};
+}
+/* ---------- entrada ---------- */
+async function enter(){
+  init();APP_READY=true;MODE='fisio';try{localStorage.setItem('mt_mode_'+ROLE.user,'fisio')}catch(e){}
+  if(typeof stopRest==='function')stopRest();session=null;tab='pacientes';S.cur=null;S.form=null;S.pedit=null;buildNav();
+  $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Carregando a fisioterapia...</div>';
+  try{await loadAll()}catch(e){S.loaded=true;toast('Não foi possível carregar os pacientes. Verifique a internet.')}
+  render();
+}
+function resetMe(){S.me=null;S.form=null}
+return {init,enter,render,nav,cfg,vMeu,equipe,resetMe,S};
+})();
+
+</script>
 <script>
 /* ---------- armazenamento local ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('mt_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mt_'+k,JSON.stringify(v))}catch(e){}}};
@@ -1144,10 +2233,12 @@ function openEx(id){
   $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});
 }
 function openCfg(){
+  if(MODE==='fisio'){FISIO.cfg();return}
   if(MODE==='coach'){$('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="in">
    <div class="row between"><h2>Ajustes</h2><button class="btn ghost sm" id="shx">Fechar</button></div>
    <p class="muted" style="font-size:.85rem">Conectado como ${ROLE.admin?'administrador (Google)':esc(ROLE.user)} · ${ROLE.admin?'Administrador':'Treinador'}</p>
    ${ROLE.atleta?`<button class="btn ghost wide" id="toAtleta">${ic('dumb',18)} Abrir meu treino</button>`:`<button class="btn ghost wide" id="selfAtl">${ic('dumb',18)} Criar meu treino</button>`}
+   ${ROLE.fisio?`<button class="btn ghost wide" id="toFisio">${ic('heart',18)} Abrir painel da fisioterapia</button>`:''}
    ${ROLE.google?'':'<button class="btn ghost wide" id="chPass">Trocar minha senha</button>'}
    ${isStandalone()?'':'<button class="btn wide" id="cfgInstall">Instalar o app no celular</button>'}
    <button class="btn ghost wide" id="logout">Sair da conta</button></div></div>`;
@@ -1159,6 +2250,7 @@ function openCfg(){
    <p class="muted" style="font-size:.85rem">${USER?`Conectado como ${ROLE.admin?'administrador':esc(ROLE.user)}. Seus dados ficam salvos na sua conta.`:'Modo local: os dados ficam só neste navegador.'}</p>
    ${USER&&!ROLE.google?'<button class="btn ghost wide" id="chPass">Trocar minha senha</button>':''}
    ${ROLE.treinador?`<button class="btn ghost wide" id="toCoach">${ic('body',18)} Abrir painel do treinador</button>`:''}
+   ${ROLE.fisio?`<button class="btn ghost wide" id="toFisio">${ic('heart',18)} Abrir painel da fisioterapia</button>`:''}
    ${isStandalone()?'':'<button class="btn wide" id="cfgInstall">Instalar o app no celular</button>'}
    ${DB.online?'<button class="btn ghost wide" id="logout">Sair da conta</button>':''}</div></div>`;
   $('#sh').addEventListener('click',ev=>{if(ev.target.id==='sh'||ev.target.id==='shx')$('#layer').innerHTML=''});
@@ -1389,7 +2481,7 @@ function vEquipe(){
      <label class="fld" for="trUser">Usuário<input id="trUser" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ex.: carlos.lima" value="${esc(L?sugUser(L.nome):'')}"></label>
      <label class="fld" for="trPass">Senha provisória<span class="pw"><input id="trPass" autocomplete="off" maxlength="30" value="${genPass()}"><button type="button" class="pwtog" id="trPassNew" aria-label="Gerar outra senha">${ic('bolt',16)}</button></span></label></div>
     <p class="muted" style="font-size:.8rem">O treinador entra com esse usuário e essa senha, cria a própria senha no primeiro acesso, cadastra os atletas dele e usa a biblioteca compartilhada.</p>
-    <button class="btn wide" id="trAdd">${L?'Criar acesso':'Cadastrar treinador'}</button>${L?'<button class="btn ghost wide" id="trLegCancel">Cancelar</button>':''}</section></div>`;
+    <button class="btn wide" id="trAdd">${L?'Criar acesso':'Cadastrar treinador'}</button>${L?'<button class="btn ghost wide" id="trLegCancel">Cancelar</button>':''}</section>${FISIO.equipe()}</div>`;
 }
 /* folha: atribuir um treino a um atleta */
 function openAssign(ref){
@@ -1420,6 +2512,8 @@ async function enterAtleta(){
   tab='hoje';DB.ref=fsdb().collection('atletas').doc(ROLE.user);buildNav();
   $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Carregando seus treinos...</div>';
   try{await DB.load()}catch(e){toast('Sem conexão. Mostrando dados deste aparelho.')}
+  FISIO.resetMe();buildNav();
+  if(ATL&&ATL.fisioUser&&!ATL.treinadorUser&&!(ATL.treinos||[]).length)tab='fisio';
   render();
 }
 /* cria o perfil de atleta do próprio treinador, trazendo os dados da conta antiga (usuarios/{uid}) */
@@ -1441,8 +2535,11 @@ async function createSelfAtleta(){
 }
 function buildNav(){
   const nav=document.querySelector('nav.tabs');
+  if(MODE==='fisio'){FISIO.nav(nav);return}
+  const fis=MODE==='atleta'&&ATL&&ATL.fisioUser;
   const items=MODE==='coach'?[['atletas','body','Atletas'],['biblioteca','dumb','Biblioteca'],['exercicios','grid','Exercícios'],...(ROLE.admin?[['equipe','gear','Equipe']]:[])]
-    :[['hoje','cal','Hoje'],['treinos','dumb','Treinos'],['corpo','body','Corpo'],['progresso','chart','Progresso'],['exercicios','grid','Exercícios']];
+    :fis&&!ATL.treinadorUser&&!(ATL.treinos||[]).length?[['fisio','heart','Fisio'],['progresso','chart','Progresso'],['exercicios','grid','Exercícios']]
+    :[['hoje','cal','Hoje'],['treinos','dumb','Treinos'],...(fis?[['fisio','heart','Fisio']]:[['corpo','body','Corpo']]),['progresso','chart','Progresso'],['exercicios','grid','Exercícios']];
   nav.style.gridTemplateColumns=`repeat(${items.length},1fr)`;
   nav.innerHTML=items.map(([k,i,l])=>`<button data-tab="${k}">${ic(i)} ${l}</button>`).join('');
 }
@@ -1459,6 +2556,8 @@ let APP_READY=false;
 function render(){
   if(DB.ready()&&!APP_READY)return;
   anims.forEach(id=>cancelAnimationFrame(id));anims.clear();
+  document.body.classList.toggle('fmode',MODE==='fisio');
+  if(MODE==='fisio'&&DB.online){FISIO.render();return}
   const nav=document.querySelector('nav.tabs');
   if(MODE==='coach'&&DB.online){nav.hidden=false;let html;
     if(edit&&tab==='montar')html=vMontar();else if(tab==='gerar')html=vGerar();else if(tab==='atlForm'&&atlEdit)html=vAtlForm();
@@ -1474,7 +2573,7 @@ function render(){
   else if(cardioRun&&tab==='cardio')html=vCardio();
   else if(edit&&tab==='montar')html=vMontar();
   else if(tab==='gerar')html=vGerar();
-  else html={hoje:vHoje,treinos:vTreinos,corpo:vCorpo,progresso:vProgresso,exercicios:vExercicios}[tab]();
+  else html=({hoje:vHoje,treinos:vTreinos,corpo:vCorpo,progresso:vProgresso,exercicios:vExercicios,fisio:FISIO.vMeu}[tab]||vHoje)();
   $('#app').innerHTML=html;
   const cur=tab==='sessao'||tab==='montar'||tab==='gerar'?'treinos':tab==='cardio'?'hoje':tab;
   nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===cur?'page':'false'));
@@ -1836,12 +2935,12 @@ function openChangePass(){
 }
 let CONTA=null;
 function routeAfterLogin(){
-  if(!ROLE.treinador&&!ROLE.atleta){blockedScreen();return}
+  if(!ROLE.treinador&&!ROLE.atleta&&!ROLE.fisio){blockedScreen();return}
   if(CONTA&&CONTA.trocar){newPassScreen(true);return}
   let m=null;try{m=localStorage.getItem('mt_mode_'+ROLE.user)}catch(e){}
-  if(m==='coach'&&!ROLE.treinador)m=null;if(m==='atleta'&&!ROLE.atleta)m=null;
-  if(!m)m=ROLE.treinador?'coach':'atleta';
-  if(m==='coach')enterCoach();else enterAtleta();
+  if(m==='coach'&&!ROLE.treinador)m=null;if(m==='atleta'&&!ROLE.atleta)m=null;if(m==='fisio'&&!ROLE.fisio)m=null;
+  if(!m)m=ROLE.treinador?'coach':ROLE.fisio?'fisio':'atleta';
+  if(m==='coach')enterCoach();else if(m==='fisio')FISIO.enter();else enterAtleta();
 }
 
 async function boot(){
@@ -1852,11 +2951,11 @@ async function boot(){
     if(!u){USER=null;DB.online=false;loginScreen();return}
     USER=u;DB.online=true;CONTA=null;const email=String(u.email||'').toLowerCase();
     const google=(u.providerData||[]).some(x=>x&&x.providerId==='google.com');
-    ROLE={admin:false,treinador:false,atleta:false,user:'',nome:u.displayName||'',google};
+    ROLE={admin:false,treinador:false,fisio:false,crefito:'',atleta:false,user:'',nome:u.displayName||'',google};
     $('#app').innerHTML='<div class="empty" style="min-height:60vh;align-content:center">Entrando...</div>';
     if(google&&email!==DONO){await firebase.auth().signOut();loginScreen('O login com Google é só para o administrador. Entre com seu usuário e senha.');return}
     try{
-      if(google){ROLE.admin=true;ROLE.treinador=true;ROLE.user='admin';ROLE.nome=u.displayName||'Administrador';
+      if(google){ROLE.admin=true;ROLE.treinador=true;ROLE.fisio=true;ROLE.user='admin';ROLE.nome=u.displayName||'Administrador';
         try{const n=await migrarAntigos();if(n)toast('Cadastros antigos atualizados')}catch(e){}}
       else{const c=await fsdb().collection('contas').doc(u.uid).get();
         if(!c.exists){blockedScreen('Este acesso foi substituído por uma senha nova ou removido. Entre com os dados mais recentes que seu treinador enviou.');return}
@@ -1864,16 +2963,18 @@ async function boot(){
         const lg=await fsdb().collection('logins').doc(CONTA.user).get();
         if(lg.exists&&lg.data().ativo===false){blockedScreen('Este acesso está bloqueado. Fale com o administrador.');return}
         if(lg.exists&&lg.data().nome)ROLE.nome=lg.data().nome;
-        if(CONTA.papel==='treinador'){const tr=await fsdb().collection('treinadores').doc(CONTA.user).get();ROLE.treinador=tr.exists&&tr.data().ativo!==false;if(tr.exists&&tr.data().nome)ROLE.nome=tr.data().nome}}
-      const at=await fsdb().collection('atletas').doc(ROLE.user).get();ROLE.atleta=at.exists;if(at.exists&&!ROLE.treinador&&at.data().nome)ROLE.nome=at.data().nome;
-      store.set('role',{uid:u.uid,user:ROLE.user,admin:ROLE.admin,treinador:ROLE.treinador,atleta:ROLE.atleta,nome:ROLE.nome,trocar:!!(CONTA&&CONTA.trocar)});
-    }catch(e){const r=store.get('role',null);if(r&&r.uid===u.uid){Object.assign(ROLE,{user:r.user,admin:r.admin,treinador:r.treinador,atleta:r.atleta,nome:r.nome});CONTA={user:r.user,trocar:r.trocar}}
+        if(CONTA.papel==='treinador'){const tr=await fsdb().collection('treinadores').doc(CONTA.user).get();ROLE.treinador=tr.exists&&tr.data().ativo!==false;if(tr.exists&&tr.data().nome)ROLE.nome=tr.data().nome}
+        if(CONTA.papel==='fisio'){const fi=await fsdb().collection('fisios').doc(CONTA.user).get();ROLE.fisio=fi.exists&&fi.data().ativo!==false;if(fi.exists){ROLE.nome=fi.data().nome||ROLE.nome;ROLE.crefito=fi.data().crefito||''}}}
+      const at=await fsdb().collection('atletas').doc(ROLE.user).get();ROLE.atleta=at.exists;if(at.exists&&!ROLE.treinador&&!ROLE.fisio&&at.data().nome)ROLE.nome=at.data().nome;
+      store.set('role',{uid:u.uid,user:ROLE.user,admin:ROLE.admin,treinador:ROLE.treinador,fisio:!!ROLE.fisio,crefito:ROLE.crefito||'',atleta:ROLE.atleta,nome:ROLE.nome,trocar:!!(CONTA&&CONTA.trocar)});
+    }catch(e){const r=store.get('role',null);if(r&&r.uid===u.uid){Object.assign(ROLE,{user:r.user,admin:r.admin,treinador:r.treinador,fisio:!!r.fisio,crefito:r.crefito||'',atleta:r.atleta,nome:r.nome});CONTA={user:r.user,trocar:r.trocar}}
       else{blockedScreen('Sem conexão com a internet. Conecte-se e tente de novo.');return}}
-    if(!ROLE.treinador&&!ROLE.atleta){blockedScreen(CONTA&&CONTA.papel==='treinador'?'Este acesso de treinador está bloqueado. Fale com o administrador.':'Seu cadastro de atleta não foi encontrado. Fale com o seu treinador.');return}
+    if(!ROLE.treinador&&!ROLE.atleta&&!ROLE.fisio){blockedScreen(CONTA&&['treinador','fisio'].includes(CONTA.papel)?'Este acesso está bloqueado. Fale com o administrador.':'Seu cadastro de atleta não foi encontrado. Fale com o seu treinador.');return}
     routeAfterLogin();
   });
 }
 (()=>{const q=new URLSearchParams(location.search).get('tab');if(q==='medidas'){tab='progresso';progTab='medidas'}else if(['hoje','treinos','corpo','progresso','exercicios'].includes(q))tab=q})();
+FISIO.init();
 buildNav();
 boot();
 loadDBX();

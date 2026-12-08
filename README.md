@@ -68,6 +68,45 @@ As regras em `firestore.rules` garantem: o administrador (Google) pode tudo; tre
 
 Na primeira entrada do administrador depois desta versão, os cadastros antigos (por e-mail Google) são convertidos para usuários. Treinadores antigos aparecem em Equipe com o botão **Criar acesso**.
 
+## Fisioterapia
+
+O MeuTreino tem um painel de fisioterapia no mesmo app e no mesmo cadastro de clientes: um aluno pode ter treinador e fisioterapeuta ao mesmo tempo.
+
+### Perfis
+- **Administrador**: cadastra fisioterapeutas em **Equipe** (nome, CREFITO, usuário e senha provisória), gera nova senha, bloqueia ou remove. Em Ajustes, **Abrir painel da fisioterapia**. Vê todos os pacientes, escolhe o fisioterapeuta responsável e o treinador de cada um, e usa **Vincular aluno do MeuTreino à fisioterapia** para levar um aluno de treino para a fisioterapia.
+- **Fisioterapeuta**: entra com usuário e senha e cai direto no painel. Cadastra os próprios pacientes (o app cria o usuário e a senha do paciente) e só vê esses pacientes. Não vê os treinos de academia de quem não é paciente dele.
+- **Paciente**: entra com usuário e senha e vê a aba **Fisio** com o protocolo de casa, fotos dos exercícios e vídeos. Marca o que fez e a dor depois. Se também tiver treinador, vê a aba Fisio junto com o treino.
+- O **treinador** não vê nenhum dado clínico da fisioterapia.
+
+### Ficha do paciente (abas em cartões)
+- **Resumo**: queixa e diagnóstico, gráfico da dor nas sessões, protocolo ativo com adesão em casa, amplitudes articulares e botão de **relatório para imprimir ou salvar em PDF**.
+- **Avaliação**: anamnese, dor (EVA 0 a 10, local e característica), testes especiais, força pela escala de Oxford, funcionalidade, diagnóstico cinético-funcional, objetivos e conduta.
+- **Postural**: quatro vistas (anterior, posterior e laterais) com câmera com grade e linha de prumo, temporizador de 3 ou 10 s, ou foto da galeria. No editor, marque **nivelamento** (inclinação em relação ao horizontal, ex.: ombros), **alinhamento vertical** e **ângulos** de 3 pontos. Achados por vista e **comparação** com a avaliação anterior.
+- **Goniometria**: 23 movimentos com referência AAOS. Três jeitos de medir: **IA ao vivo** (detecção de pose MediaPipe, roda no aparelho, guarda o ângulo máximo), **por foto** (3 pontos à mão ou marcados pela IA, ajustáveis) e **valor manual**. Histórico com gráfico e % da referência.
+- **Protocolos**: exercícios da biblioteca (com foto) ou livres, séries, repetições, carga, descanso, orientação e **vídeo** gravado no app (até 30 s) ou da galeria (até 20 MB). Encerrar, reativar, salvar como modelo.
+- **Evolução**: sessões no formato SOAP, dor no início e no fim, condutas.
+
+### Biblioteca de protocolos
+Seis modelos prontos (entorse de tornozelo, lombalgia, dor patelofemoral, manguito rotador, pós-operatório de LCA e cervicalgia) e os modelos criados pela equipe. Todos os fisioterapeutas usam; só o autor edita.
+
+### Estrutura dos dados da fisioterapia
+```
+fisios/{usuario}                         nome, crefito, ativo, criado
+fisio_modelos/{id}                       nome, fase, objetivo, freq, ex[], autorUser, autorNome
+atletas/{usuario}                        + fisioUser, fisioNome, fisioProt, fisioUlt, sexo, telefone, profissao, dominancia
+atletas/{usuario}/fisio_avaliacoes       anamnese, dor, testes, força, diagnóstico
+atletas/{usuario}/fisio_posturais        vistas{ant,pos,ld,le}: foto, thumb, shapes, medidas, achados
+atletas/{usuario}/fisio_fotos            img (JPEG comprimido, uma foto por documento)
+atletas/{usuario}/fisio_medidas          mov, lado, valor, metodo (ia | foto | manual), thumb
+atletas/{usuario}/fisio_protocolos       nome, fase, freq, inicio, fim, ativo, ex[] (com midia)
+atletas/{usuario}/fisio_midia/{id}       vídeo: mime, partes, bytes  +  /partes/{n} (pedaços de 700 kB)
+atletas/{usuario}/fisio_evolucoes        data, evaA, evaD, tecnicas, s, o, a, p
+atletas/{usuario}/fisio_registros        o que o paciente fez em casa: data, prot, feitos[], eva, obs
+```
+Fotos e vídeos ficam no próprio Firestore (sem Firebase Storage e sem plano pago). No plano gratuito são 1 GB: dá para centenas de vídeos curtos. Se crescer muito, dá para migrar os vídeos para o Storage.
+
+**Depois de publicar esta versão, cole o novo `firestore.rules` em Firestore > Regras e publique**, senão o painel da fisioterapia não consegue ler nem gravar.
+
 ## Biblioteca de exercícios (`exercicios.json`)
 
 782 exercícios da Free Exercise DB (domínio público, Unlicense), com nomes traduzidos para o português e organizados por grupo muscular: Peito, Costas, Ombros, Bíceps, Tríceps, Antebraço, Abdômen, Pernas, Glúteos, Panturrilhas, Pescoço, Cardio e Alongamento.
@@ -91,4 +130,4 @@ Coloque os arquivos em `gifs/` com o id do exercício (ex.: `gifs/legpress.gif`)
 
 ## Ao publicar uma nova versão
 
-Troque a versão (`meutreino-v7`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.
+Troque a versão (`meutreino-v8`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.
