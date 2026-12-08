@@ -130,4 +130,4 @@ Coloque os arquivos em `gifs/` com o id do exercício (ex.: `gifs/legpress.gif`)
 
 ## Ao publicar uma nova versão
 
-Troque a versão (`meutreino-v8`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.
+Troque a versão (`meutreino-v9`) no `sw.js` (v2, v3...) para os celulares baixarem a versão nova.

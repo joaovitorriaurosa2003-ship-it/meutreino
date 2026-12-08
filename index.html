@@ -323,7 +323,7 @@ textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1px sol
    ===================================================================== */
 const FISIO=(()=>{
 const S={pac:[],todos:[],fisios:[],treinadores:[],modelos:[],loaded:false,fisiosLoaded:false,cur:null,pTab:'resumo',q:'',show:12,
-  form:null,pedit:null,open:{},showEv:6,showAv:5,showMed:8,showPo:4,showRg:6,showMod:10,cmp:null,me:null,meLoading:false,pkQ:'',pkG:'Todos',pkShow:30,chQ:''};
+  form:null,pedit:null,open:{},showEv:6,showAv:5,showMed:8,showPo:4,showRg:6,showMod:10,cmp:null,me:null,meLoading:false,pkQ:'',pkG:'Todos',pkShow:30,chQ:'',showLk:8,lkQ:''};
 const fdb=()=>fsdb();
 const aref=u=>fdb().collection('atletas').doc(u);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -981,6 +981,7 @@ function tFicha(){const p=S.cur,tr=p.treinadorUser?(p.treinadorUser==='admin'?'a
   return `<section class="panel stack">${row('Usuário de acesso',p.email)}${row('Nascimento',dBR(p.nascimento))}${row('Sexo',p.sexo)}${row('Telefone',p.telefone)}${row('Profissão',p.profissao)}${row('Dominância',p.dominancia)}${row('Altura',p.altura?p.altura+' cm':'')}${row('Fisioterapeuta',p.fisioNome)}${row('Treinador',tr)}
    ${p.obs?`<p class="muted" style="white-space:pre-wrap">${esc(p.obs)}</p>`:''}
    <button class="btn ghost wide" data-fx="editPac">Editar cadastro</button>
+   <div class="row" style="gap:8px"><button class="btn ghost sm" data-flk="${esc(p.email)}" data-nome="${esc(p.nome||'')}" data-papel="atleta">Copiar link de acesso</button><button class="btn sm" data-fwa="${esc(p.email)}" data-nome="${esc(p.nome||'')}" data-papel="atleta" data-tel="${esc(p.telefone||'')}">Enviar no WhatsApp</button></div>
    <button class="btn ghost wide" data-freset="${esc(p.email)}" data-papel="atleta">${p.semAcesso?'Criar acesso':'Gerar nova senha para o paciente'}</button></section>`}
 
 /* biblioteca de modelos */
@@ -1009,10 +1010,34 @@ function vCamera(){
 }
 /* equipe */
 function vEquipeF(){return `<div class="stack">${head('Administrador','Equipe')}${equipe()}</div>`}
-function equipe(){
+/* links de acesso para copiar e enviar */
+const lkUrl=u=>SITE_URL+'/?u='+encodeURIComponent(u);
+const PAPEL_TXT={fisio:' (painel da fisioterapia)',treinador:' (painel do treinador)',atleta:''};
+function lkMsg(nome,user,papel){return `Olá, ${firstName(nome)||''}! Seu acesso ao MeuTreino${PAPEL_TXT[papel]||''}:\nLink: ${lkUrl(user)}\nUsuário: ${user}\nUse a senha que te enviei. Se não lembrar, me avise que eu gero uma nova.`}
+function lkPeople(){
+  const trs=(MODE==='coach'?COACH.treinadores.map(t=>({nome:t.nome,user:t.email})):S.treinadores.map(t=>({nome:t.nome,user:t.user}))).filter(t=>t.user&&!t.user.includes('@')).map(t=>({...t,papel:'treinador',tipo:'Treinador'}));
+  const fis=S.fisios.map(f=>({nome:f.nome,user:f.user,papel:'fisio',tipo:'Fisioterapeuta'}));
+  const al=(MODE==='coach'?COACH.atletas:S.todos).filter(a=>a.email&&a.email!=='admin'&&!a.email.includes('@')).map(a=>({nome:a.nome,user:a.email,papel:'atleta',tel:a.telefone,tipo:a.fisioUser&&a.treinadorUser?'Aluno e paciente':a.fisioUser?'Paciente':'Aluno'}));
+  return{equipe:[...fis,...trs].sort(byNome),al:al.sort(byNome)};
+}
+const lkRow=x=>`<div class="trow"><span style="min-width:0"><b>${esc(x.nome||x.user)}</b><div class="muted" style="font-size:.78rem">${esc(x.tipo)} · ${esc(x.user)}</div></span>
+  <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-flk="${esc(x.user)}" data-nome="${esc(x.nome||'')}" data-papel="${x.papel}">Copiar</button><button class="btn sm" data-fwa="${esc(x.user)}" data-nome="${esc(x.nome||'')}" data-papel="${x.papel}" data-tel="${esc(x.tel||'')}">WhatsApp</button></span></div>`;
+function links(){
+  const P=lkPeople(),q=norm(S.lkQ.trim()),al=P.al.filter(a=>!q||norm(a.nome+' '+a.user).includes(q)),vis=al.slice(0,S.showLk);
+  return `<section class="panel stack"><h3>Links de acesso</h3>
+   <div class="trow"><span style="min-width:0"><b>Link do app</b><div class="muted" style="font-size:.78rem;overflow-wrap:anywhere">${esc(SITE_URL.replace('https://',''))}</div></span>
+    <span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-flkapp="1">Copiar</button><button class="btn sm" data-fwaapp="1">WhatsApp</button></span></div>
+   <p class="muted" style="font-size:.8rem">O link de cada pessoa abre o app com o usuário dela já preenchido. A senha não vai no link: ela usa a que recebeu ao ser cadastrada, ou você gera uma nova.</p>
+   <div class="eyebrow">Equipe</div>${P.equipe.length?P.equipe.map(lkRow).join(''):'<p class="muted" style="font-size:.85rem">Nenhum treinador ou fisioterapeuta cadastrado.</p>'}
+   <div class="eyebrow" style="margin-top:6px">Alunos e pacientes (${P.al.length})</div>
+   ${P.al.length>8?`<input class="search" id="fxLkQ" type="search" placeholder="Buscar aluno ou paciente" value="${esc(S.lkQ)}">`:''}
+   ${vis.map(lkRow).join('')||'<p class="muted" style="font-size:.85rem">Nenhum encontrado.</p>'}
+   ${al.length>S.showLk?`<button class="btn ghost wide" data-fx="moreLk">Ver mais (${al.length-S.showLk})</button>`:''}</section>`;
+}
+function equipe(withLinks=true){
   if(!ROLE.admin)return'';if(!S.fisiosLoaded){loadFisios().then(()=>{if(['equipe','fequipe'].includes(tab))(MODE==='fisio'?render:window.render)()});return '<section class="panel"><p class="muted">Carregando fisioterapeutas...</p></section>'}
   const cnt=u=>S.pac.filter(p=>p.fisioUser===u).length;
-  return `<section class="panel stack"><h3>Fisioterapeutas</h3>
+  return `${withLinks?links():''}<section class="panel stack"><h3>Fisioterapeutas</h3>
     ${S.fisios.length?S.fisios.map(f=>`<div class="trow"><span style="min-width:0"><b>${esc(f.nome||f.user)}</b><div class="muted" style="font-size:.78rem">usuário: ${esc(f.user)}${f.crefito?' · CREFITO '+esc(f.crefito):''}${S.loaded?' · '+cnt(f.user)+' pacientes':''}</div></span>
       <span class="row" style="gap:6px;grid-column:1/-1"><button class="btn ghost sm" data-freset="${esc(f.user)}" data-papel="fisio">Nova senha</button><button class="btn ghost sm" data-fftog="${esc(f.user)}">${f.ativo===false?'Liberar':'Bloquear'}</button><button class="btn ghost sm" data-ffdel="${esc(f.user)}">Remover</button></span>
       ${f.ativo===false?'<span class="pill low" style="grid-column:1/-1;justify-self:start">bloqueado</span>':''}</div>`).join(''):'<p class="muted">Nenhum fisioterapeuta cadastrado.</p>'}</section>
@@ -1137,6 +1162,7 @@ function input(e){
   const pk=t.closest('[data-pk]');if(pk&&S.pedit){setPath(S.pedit,pk.dataset.pk,pk.value);return}
   if(e.type!=='input')return;
   if(t.id==='fxQ'){S.q=t.value;S.show=12;const pos=t.selectionStart;render();const n=$('#fxQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+  if(t.id==='fxLkQ'){S.lkQ=t.value;S.showLk=8;const pos=t.selectionStart;rerender();const n=$('#fxLkQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
   if(t.id==='fxChQ'){S.chQ=t.value;const pos=t.selectionStart;chooseUI();const n=$('#fxChQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
   if(t.id==='fxPkQ'){S.pkQ=t.value;S.pkShow=30;const pos=t.selectionStart;pickExUI();const n=$('#fxPkQ');if(n){n.focus();n.setSelectionRange(pos,pos)}return}
 }
@@ -1220,6 +1246,10 @@ function click(e){
   if(d.fmed){const m=S.modelos.find(x=>x.id===d.fmed);if(m){newPE('mod',m);render();scrollTo(0,0)}return}
   if(d.fmcp){const m=modById(d.fmcp);if(m){newPE('mod',{...m,id:null,nome:m.nome+' (cópia)'});render();scrollTo(0,0)}return}
   if(d.fmap){const m=modById(d.fmap);if(!m)return;choosePac(()=>{newPE('pac',{...m,id:null});S.pTab='prot';tab='paciente';render();scrollTo(0,0)});return}
+  if(d.flk){copyText(lkMsg(d.nome,d.flk,d.papel),'Mensagem com o link copiada');return}
+  if(d.fwa){const tel=String(d.tel||'').replace(/\D/g,''),num=tel?(tel.length<=11?'55'+tel:tel):'';window.open('https://wa.me/'+num+'?text='+encodeURIComponent(lkMsg(d.nome,d.fwa,d.papel)),'_blank');return}
+  if(d.flkapp){copyText(SITE_URL,'Link copiado');return}
+  if(d.fwaapp){window.open('https://wa.me/?text='+encodeURIComponent('MeuTreino: '+SITE_URL),'_blank');return}
   if(d.fx)return act(d.fx,t);
   if(t.id==='toFisio'){$('#layer').innerHTML='';enter();return}
 }
@@ -1239,6 +1269,7 @@ async function act(a,t){
   if(a==='morePac'){S.show+=12;render();return}
   if(a==='moreAv'){S.showAv+=5;render();return}if(a==='moreEv'){S.showEv+=6;render();return}if(a==='morePo'){S.showPo+=4;render();return}
   if(a==='moreMed'){S.showMed+=8;render();return}if(a==='moreMod'){S.showMod+=10;render();return}if(a==='moreRg'){S.showRg+=10;rerender();return}
+  if(a==='moreLk'){S.showLk+=8;rerender();return}
   if(a==='morePk'){S.pkShow+=30;pickExUI();return}
   if(a==='cancelForm'){S.form=null;rerender();return}
   if(a==='closeCmp'){S.cmp=null;render();return}
@@ -1347,7 +1378,7 @@ async function enter(){
   render();
 }
 function resetMe(){S.me=null;S.form=null}
-return {init,enter,render,nav,cfg,vMeu,equipe,resetMe,S};
+return {init,enter,render,nav,cfg,vMeu,equipe,links:()=>ROLE.admin?links():'',resetMe,S};
 })();
 
 </script>
@@ -2467,7 +2498,7 @@ function vBiblioteca(){
 }
 function vEquipe(){
   const leg=t=>t.email.includes('@'),cnt=u=>COACH.atletas.filter(a=>a.treinadorUser===u&&a.email!==u).length,L=trLegacy&&COACH.treinadores.find(x=>x.email===trLegacy)||null;
-  return `<div class="stack">${coachHeader('Administrador','Equipe')}
+  return `<div class="stack">${coachHeader('Administrador','Equipe')}${FISIO.links()}
    <section class="panel stack"><h3>Treinadores</h3>
     <div class="trow"><span style="min-width:0"><b>${esc(ROLE.nome||'Você')}</b><div class="muted" style="font-size:.78rem">entra com Google · ${cnt('admin')} atletas</div></span><span class="pill ok">Administrador</span></div>
     ${COACH.treinadores.map(t=>`<div class="trow"><span style="min-width:0"><b>${esc(t.nome||t.email)}</b><div class="muted" style="font-size:.78rem">${leg(t)?'cadastro antigo, ainda sem usuário':'usuário: '+esc(t.email)} · ${cnt(t.email)} atletas</div></span>
@@ -2481,7 +2512,7 @@ function vEquipe(){
      <label class="fld" for="trUser">Usuário<input id="trUser" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="ex.: carlos.lima" value="${esc(L?sugUser(L.nome):'')}"></label>
      <label class="fld" for="trPass">Senha provisória<span class="pw"><input id="trPass" autocomplete="off" maxlength="30" value="${genPass()}"><button type="button" class="pwtog" id="trPassNew" aria-label="Gerar outra senha">${ic('bolt',16)}</button></span></label></div>
     <p class="muted" style="font-size:.8rem">O treinador entra com esse usuário e essa senha, cria a própria senha no primeiro acesso, cadastra os atletas dele e usa a biblioteca compartilhada.</p>
-    <button class="btn wide" id="trAdd">${L?'Criar acesso':'Cadastrar treinador'}</button>${L?'<button class="btn ghost wide" id="trLegCancel">Cancelar</button>':''}</section>${FISIO.equipe()}</div>`;
+    <button class="btn wide" id="trAdd">${L?'Criar acesso':'Cadastrar treinador'}</button>${L?'<button class="btn ghost wide" id="trLegCancel">Cancelar</button>':''}</section>${FISIO.equipe(false)}</div>`;
 }
 /* folha: atribuir um treino a um atleta */
 function openAssign(ref){
@@ -2832,7 +2863,7 @@ async function createLogin(user,pass,papel,nome){
 }
 async function removeLogin(user){const ref=fsdb().collection('logins').doc(user),d=await ref.get();const b=fsdb().batch();
   if(d.exists&&d.data().uid)b.delete(fsdb().collection('contas').doc(d.data().uid));b.delete(ref);await b.commit()}
-function credText(nome,user,pass){return `MeuTreino\nSite: ${SITE_URL}\nUsuário: ${user}\nSenha provisória: ${pass}\nNo primeiro acesso você vai criar a sua própria senha.`}
+function credText(nome,user,pass){return `MeuTreino\nLink: ${SITE_URL}/?u=${encodeURIComponent(user)}\nUsuário: ${user}\nSenha provisória: ${pass}\nNo primeiro acesso você vai criar a sua própria senha.`}
 function showCreds(nome,user,pass,titulo){
   $('#layer').innerHTML=`<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-label="Acesso criado"><div class="in">
    <div class="row between" style="flex-wrap:nowrap"><div style="min-width:0"><div class="eyebrow">${esc(titulo||'Acesso criado')}</div><h2>${esc(nome)}</h2></div><button class="btn ghost sm" id="shx">Fechar</button></div>
@@ -2881,7 +2912,7 @@ function loginScreen(msg){
     <h1>Meu<span class="acc">Treino</span></h1>
     <p class="muted" style="font-size:1rem;max-width:32ch">Treinadores montam e acompanham. Atletas treinam, registram cargas e evoluem.</p>
     <form class="panel stack" id="lgForm" autocomplete="on">
-     <label class="fld" for="lgUser">Usuário<input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex.: maria.souza" required></label>
+     <label class="fld" for="lgUser">Usuário<input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex.: maria.souza" required value="${esc(new URLSearchParams(location.search).get('u')||'')}"></label>
      <label class="fld" for="lgPass">Senha<span class="pw"><input id="lgPass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtog" id="pwTog" aria-label="Mostrar senha">${ic('info',18)}</button></span></label>
      ${msg?`<div class="warn" id="lgMsg">${esc(msg)}</div>`:'<div id="lgMsg"></div>'}
      <button class="btn wide" id="lgGo" type="submit">Entrar</button>
